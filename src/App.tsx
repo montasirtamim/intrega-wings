@@ -1,7 +1,9 @@
+import { useCallback, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
 import { Footer } from './components/Footer';
+import { IntroPreloader } from './components/IntroPreloader';
 import { Navbar } from './components/Navbar';
 import { PageTransition } from './components/PageTransition';
 import { ScrollManager } from './components/ScrollManager';
@@ -141,13 +143,27 @@ function AnimatedRoutes() {
 }
 
 export function App() {
+  const [showPreloader, setShowPreloader] = useState(true);
+  const [introExiting, setIntroExiting] = useState(false);
+
+  const handleStartExit = useCallback(() => setIntroExiting(true), []);
+  const handleComplete = useCallback(() => setShowPreloader(false), []);
+
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
+        {showPreloader && (
+          <IntroPreloader onStartExit={handleStartExit} onComplete={handleComplete} />
+        )}
         <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ScrollManager />
           <GlobalAuthToast />
-          <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#070F1D] text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-300">
+          <motion.div
+            initial={{ scale: 0.97 }}
+            animate={{ scale: introExiting || !showPreloader ? 1 : 0.97 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#070F1D] text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-300"
+          >
             <Navbar />
 
             <main className="flex-1">
@@ -155,7 +171,7 @@ export function App() {
             </main>
 
             <Footer />
-          </div>
+          </motion.div>
         </BrowserRouter>
       </AppProvider>
     </MotionConfig>
