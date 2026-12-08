@@ -17,7 +17,7 @@ import { AVIATION_EASE } from '../components/PageTransition';
 import { TouristSpotsSection } from '../components/TouristSpotsSection';
 import { useApp } from '../context/AppContext';
 import { getAirportByCode } from '../data/airports';
-import { getMergedIntregaFleetRoutes } from '../data/intregaWingsFlights';
+import { getAllIntregaFleetRoutes } from '../data/intregaWingsFlights';
 import { TOUR_PACKAGES, type TourCategory, type TourPackage } from '../data/tourPackages';
 import type { Flight } from '../types';
 import { formatPrice } from '../utils/currency';
@@ -133,7 +133,7 @@ export const ToursPage: React.FC = () => {
     }
 
     const cabin = cabinSelections[pkg.id] ?? 'Economy';
-    const routes = getMergedIntregaFleetRoutes();
+    const routes = getAllIntregaFleetRoutes();
     const matchedRoute =
       routes.find((r) => r.flightNumber === pkg.flightNumber) ??
       routes.find(
