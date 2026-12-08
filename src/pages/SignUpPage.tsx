@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlertTriangle, Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
+import { AlertTriangle, Eye, EyeOff, Loader2, Lock, Mail, Phone, User } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { useApp } from '../context/AppContext';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const SignUpPage: React.FC = () => {
   const { signup } = useApp();
@@ -17,12 +19,23 @@ export const SignUpPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+
     if (fullName.trim().length < 2) {
       setError('Please enter your full name.');
+      return;
+    }
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (phone.trim().length < 7) {
+      setError('Please enter a valid phone number.');
       return;
     }
     if (password.length < 6) {
@@ -34,27 +47,31 @@ export const SignUpPage: React.FC = () => {
       return;
     }
 
-    const res = signup(fullName, email, phone, password);
-    if (!res.ok) {
-      setError(res.error || 'Could not create account.');
-      return;
-    }
-    navigate(fromPath, { replace: true });
+    setIsSubmitting(true);
+    window.setTimeout(() => {
+      const res = signup(fullName.trim(), email.trim(), phone.trim(), password);
+      setIsSubmitting(false);
+      if (!res.ok) {
+        setError(res.error || 'Could not create account. Please try again.');
+        return;
+      }
+      navigate(fromPath, { replace: true });
+    }, 220);
   };
 
   return (
     <div className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-14 bg-[#F8FAFC] dark:bg-[#070D19]">
       <motion.div
         aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.92 }}
-        animate={{ opacity: 0.45, scale: 1 }}
-        transition={{ duration: 1.1 }}
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 0.4, scale: 1 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#C5A059]/10 blur-3xl"
       />
       <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        initial={{ opacity: 0, y: 20, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-[#D4AF37]/25 shadow-2xl overflow-hidden"
       >
         {/* Top Luxury Aviation Header */}
@@ -64,23 +81,28 @@ export const SignUpPage: React.FC = () => {
               <BrandLogo inverted compact />
             </Link>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-medium">
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight">
             Join Intrega Wings
           </h1>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-300 leading-relaxed">
             Create your traveler profile for faster checkout, saved itineraries, and E-Ticket access.
           </p>
         </div>
 
         <div className="p-7 space-y-5">
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-xs text-red-700 dark:text-red-300 flex items-center gap-2">
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              role="alert"
+              className="p-3.5 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-xs text-red-700 dark:text-red-300 flex items-center gap-2"
+            >
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
-            </div>
+            </motion.div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div>
               <label
                 htmlFor="signup-name"
@@ -93,11 +115,15 @@ export const SignUpPage: React.FC = () => {
                 <input
                   id="signup-name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g., Montasir Tamim"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  onChange={(e) => {
+                    setFullName(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Enter your full name"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
               </div>
             </div>
@@ -114,11 +140,15 @@ export const SignUpPage: React.FC = () => {
                 <input
                   id="signup-email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@domain.com"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="name@domain.com"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
               </div>
             </div>
@@ -135,11 +165,15 @@ export const SignUpPage: React.FC = () => {
                 <input
                   id="signup-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (error) setError('');
+                  }}
                   placeholder="+880 1700 000000"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
               </div>
             </div>
@@ -156,17 +190,21 @@ export const SignUpPage: React.FC = () => {
                 <input
                   id="signup-password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
                   required
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 6 characters"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Enter your password"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#C5A059] cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#C5A059] transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -185,22 +223,35 @@ export const SignUpPage: React.FC = () => {
                 <input
                   id="signup-confirm-password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
                   required
                   value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter your password"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#D4AF37]"
+                  onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Confirm your password"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
               </div>
             </div>
 
-            <button
+            <motion.button
               id="signup-submit-btn"
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#D4AF37] dark:hover:bg-[#E0BE52] text-white dark:text-[#070D19] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              disabled={isSubmitting}
+              whileTap={{ scale: 0.98 }}
+              className="w-full py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#D4AF37] dark:hover:bg-[#E0BE52] disabled:opacity-70 text-white dark:text-[#070D19] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              Create Account
-            </button>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Creating Account...</span>
+                </>
+              ) : (
+                <span>Create Account</span>
+              )}
+            </motion.button>
           </form>
 
           <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">

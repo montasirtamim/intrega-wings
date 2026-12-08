@@ -14,7 +14,6 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  Sparkles,
   Ticket,
   Trash2,
   Users,
@@ -114,12 +113,6 @@ export const AdminPage: React.FC = () => {
     return getRegisteredUsers();
   }, [getRegisteredUsers, refreshTick]);
 
-  const handleAdminQuickFill = () => {
-    setAdminEmail('admin@intregawings.com');
-    setAdminPassword('Admin2026!');
-    setAuthError('');
-  };
-
   const handleAdminLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const res = login(adminEmail, adminPassword);
@@ -178,16 +171,6 @@ export const AdminPage: React.FC = () => {
                 <span>{authError}</span>
               </div>
             )}
-
-            <button
-              id="admin-demo-fill-btn"
-              type="button"
-              onClick={handleAdminQuickFill}
-              className="w-full py-2.5 px-4 rounded-xl border border-dashed border-[#C5A059] bg-[#C5A059]/10 text-[#9E7E3E] dark:text-[#D8B774] text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#C5A059]/15 transition-colors cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Admin Quick-Fill (admin@intregawings.com)</span>
-            </button>
 
             <form onSubmit={handleAdminLogin} className="space-y-4">
               <div>

@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   Armchair,
   ArrowLeft,
+  Award,
   Check,
   CheckCircle2,
   Clock,
@@ -18,7 +19,6 @@ import {
   Radio,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Wallet,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -738,7 +738,7 @@ export const BookingPage: React.FC = () => {
                     >
                       <div>
                         <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white inline-flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-[#C5A059]" />
+                          <Award className="w-4 h-4 text-[#C5A059]" />
                           Intrega Horizon Lounge Pass
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

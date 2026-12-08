@@ -4,9 +4,9 @@ import {
   Calendar,
   Check,
   Code2,
+  Compass,
   ExternalLink,
   MapPin,
-  Sparkles,
   Star,
   Users,
   X,
@@ -347,7 +347,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                 <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#070F1D] border border-[#0B1F3A]/10 dark:border-white/10 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D8B774]">
-                      <Sparkles className="w-3.5 h-3.5" />
+                      <Compass className="w-3.5 h-3.5" />
                       Pre-Filled Official Booking URL
                     </span>
                     <button

@@ -188,7 +188,7 @@ export const HomePage: React.FC = () => {
               onClick={() => handleFeaturedRouteClick(route.from, route.to)}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
               whileHover={{ y: -4 }}
               className="group text-left p-6 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10 hover:border-[#C5A059] transition-all shadow-sm hover:shadow-lg cursor-pointer flex flex-col justify-between"
@@ -240,7 +240,7 @@ export const HomePage: React.FC = () => {
                   key={pillar.title}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className="p-7 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10"
                 >

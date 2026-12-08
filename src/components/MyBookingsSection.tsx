@@ -87,7 +87,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                   key={booking.id}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: 0.2 }}
                   className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 overflow-hidden shadow-sm flex flex-col justify-between"
                 >
                   {/* Top Status Bar */}

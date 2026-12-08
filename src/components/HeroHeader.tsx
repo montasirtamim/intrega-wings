@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Compass, ShieldCheck, Sparkles } from 'lucide-react';
+import { Award, Compass, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { AviationGlobe3D } from './AviationGlobe3D';
 
@@ -165,7 +165,7 @@ export const HeroHeader: React.FC = () => {
                 <span>Verified Crypto &amp; Binance Pay Gate</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Sparkles className="w-4 h-4 text-[#C5A059]" />
+                <Award className="w-4 h-4 text-[#C5A059]" />
                 <span>Instant Official PDF E-Ticket Issuance</span>
               </div>
             </motion.div>

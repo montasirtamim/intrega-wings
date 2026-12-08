@@ -287,7 +287,7 @@ export const ContactAndSocialSection: React.FC = () => {
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               whileHover={{ y: -4 }}
               className="group p-4 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10 hover:border-[#C5A059] transition-all flex flex-col justify-between min-h-[132px]"
