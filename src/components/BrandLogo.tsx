@@ -23,26 +23,26 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
           y="1"
           width="42"
           height="42"
-          rx="10"
+          rx="4"
           className={
             inverted
-              ? 'fill-white/10 stroke-[#3B82F6]/45'
-              : 'fill-[#1B365D] dark:fill-[#1C1C1A] stroke-[#1D4ED8]/45 dark:stroke-[#3B82F6]/45'
+              ? 'fill-white/10 stroke-white/25'
+              : 'fill-[#0F2942] dark:fill-[#1C1C1A] stroke-[#0F2942]/30 dark:stroke-[#2E2E2B]'
           }
           strokeWidth="1.2"
         />
-        {/* Sculpted Triple Wing Feathers in Aviation Cobalt & Sky */}
+        {/* Sculpted Triple Wing Feathers in Crisp Alabaster & Muted Silver */}
         <path
           d="M9 26.5C15.5 23.5 23.5 18.5 34.5 11.5C31.2 16.8 25.8 21.8 18.5 25.5L9 26.5Z"
-          fill="#3B82F6"
+          fill="#F4F3EF"
         />
         <path
           d="M12.5 30.2C18.5 27.6 25.2 23.6 33.8 18.2C30.8 22.8 26.2 26.7 19.8 29.8L12.5 30.2Z"
-          fill="#60A5FA"
+          fill="#C2D1E0"
         />
         <path
           d="M17.5 33.2C22.2 31.3 27.2 28.4 32.5 24.8C30.2 28.2 26.8 30.9 22.4 33L17.5 33.2Z"
-          fill="#93C5FD"
+          fill="#8FA8C2"
           fillOpacity="0.85"
         />
       </svg>
@@ -51,7 +51,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
         <span
           className={`font-serif font-semibold tracking-[0.14em] ${
             compact ? 'text-base' : 'text-lg sm:text-xl'
-          } ${inverted ? 'text-white' : 'text-[#141413] dark:text-[#F2F0E9]'}`}
+          } ${inverted ? 'text-white' : 'text-[#141517] dark:text-[#F4F3EF]'}`}
         >
           INTREGA WINGS
         </span>

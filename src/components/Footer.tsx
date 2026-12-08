@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#3B82F6]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
                   Intrega Wings Cabin &amp; Ground Hospitality
                 </p>
                 <p className="font-serif text-lg sm:text-xl text-white mt-0.5">
@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
 
           {/* Interactive 5-Star "Rate our service" Widget */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
               Passenger Feedback
             </p>
             <h3 className="font-serif text-2xl text-[#141413] dark:text-[#F2F0E9] mt-1">
@@ -90,7 +90,7 @@ export const Footer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] hover:underline cursor-pointer"
                 >
                   Update Rating
                 </button>
@@ -115,15 +115,15 @@ export const Footer: React.FC = () => {
                           <Star
                             className={`w-7 h-7 transition-colors ${
                               active
-                                ? 'fill-[#1D4ED8] text-[#1D4ED8] dark:fill-[#3B82F6] dark:text-[#3B82F6]'
-                                : 'text-[#DCD9D0] dark:text-[#3A3935] hover:text-[#1D4ED8]'
+                                ? 'fill-[#0F2942] text-[#0F2942] dark:text-[#8FA8C2] dark:fill-[#8FA8C2] dark:text-[#0F2942] dark:text-[#8FA8C2]'
+                                : 'text-[#DCD9D0] dark:text-[#3A3935] hover:text-[#0F2942] dark:text-[#8FA8C2]'
                             }`}
                           />
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-xs text-[#1D4ED8] dark:text-[#3B82F6] font-medium h-4 mt-1.5">
+                  <p className="text-xs text-[#0F2942] dark:text-[#8FA8C2] font-medium h-4 mt-1.5">
                     {RATING_LABELS[hoverRating || rating]}
                   </p>
                 </div>
@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     placeholder="Optional short note for our crew..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-xs sm:text-sm text-[#141413] dark:text-[#F2F0E9] placeholder:text-[#575652] focus:outline-none focus:border-[#1D4ED8]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-xs sm:text-sm text-[#141413] dark:text-[#F2F0E9] placeholder:text-[#575652] focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                   />
                 </div>
 
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
                   id="submit-service-rating"
                   type="submit"
                   disabled={rating === 0}
-                  className="w-full py-2.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Submit Rating
                 </button>
@@ -169,26 +169,26 @@ export const Footer: React.FC = () => {
               Intrega Wings operates as an official international airline and accredited global air
               agency, uniting flagship long-haul aviation with direct destination access.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-[#1D4ED8] dark:text-[#3B82F6] pt-1 font-medium">
+            <div className="inline-flex items-center gap-2 text-xs text-[#0F2942] dark:text-[#8FA8C2] pt-1 font-medium">
               <ShieldCheck className="w-4 h-4" />
               <span>IATA Accredited Agency &bull; ISO 27001 Payment Security</span>
             </div>
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
               Book &amp; Fly
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">
               <li><Link to="/flights" className="hover:text-[#141413] dark:hover:text-white transition-colors">International Flights</Link></li>
               <li><Link to="/tours" className="hover:text-[#141413] dark:hover:text-white transition-colors">Tours &amp; Expeditions</Link></li>
               <li><Link to="/my-bookings" className="hover:text-[#141413] dark:hover:text-white transition-colors">My Bookings</Link></li>
-              <li><Link to="/profile" className="text-[#1D4ED8] dark:text-[#3B82F6] font-medium hover:underline transition-colors">Traveler Profile</Link></li>
+              <li><Link to="/profile" className="text-[#0F2942] dark:text-[#8FA8C2] font-medium hover:underline transition-colors">Traveler Profile</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
               Settlement &amp; Compliance
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">
@@ -200,7 +200,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
               Global Support
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">

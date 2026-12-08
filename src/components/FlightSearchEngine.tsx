@@ -60,7 +60,7 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
           setOpen((prev) => !prev);
           setQuery('');
         }}
-        className="w-full text-left px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+        className="w-full text-left px-3.5 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors flex items-center justify-between gap-2 cursor-pointer"
       >
         <div className="min-w-0">
           <div className="flex items-baseline gap-2">
@@ -75,11 +75,11 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
             {selected.country} &bull; {selected.name}
           </p>
         </div>
-        <MapPin className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] shrink-0" />
+        <MapPin className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] shrink-0" />
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 mt-2 z-50 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] shadow-2xl overflow-hidden">
+        <div className="absolute left-0 right-0 mt-2 z-50 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A]  overflow-hidden">
           <div className="p-2.5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -89,7 +89,7 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search city, country, or IATA code..."
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
+                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
               />
             </div>
           </div>
@@ -108,7 +108,7 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
                       setOpen(false);
                     }}
                     className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-[#1B365D]/5 dark:hover:bg-white/5 transition-colors cursor-pointer ${
-                      airport.code === value ? 'bg-[#1D4ED8]/10' : ''
+                      airport.code === value ? 'bg-[#0F2942]/10' : ''
                     }`}
                   >
                     <div className="min-w-0">
@@ -119,7 +119,7 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
                         {airport.name}
                       </p>
                     </div>
-                    <span className="px-2 py-0.5 text-xs font-bold tracking-wider rounded bg-[#1B365D]/8 dark:bg-[#3B82F6]/15 text-[#141413] dark:text-[#3B82F6] shrink-0">
+                    <span className="px-2 py-0.5 text-xs font-bold tracking-wider rounded bg-[#1B365D]/8 dark:bg-[#8FA8C2]/15 text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] shrink-0">
                       {airport.code}
                     </span>
                   </button>
@@ -243,12 +243,12 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl bg-white dark:bg-[#1C1C1A] border border-slate-200 dark:border-neutral-800 shadow-lg p-5 sm:p-8"
+          className="rounded-xl bg-white dark:bg-[#1C1C1A] border border-slate-200 dark:border-neutral-800  p-5 sm:p-8"
         >
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Trip Type Tabs & Cabin Quick Summary */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
-            <div className="inline-flex rounded-xl bg-[#F6F5F0] dark:bg-[#141413] p-1 border border-[#E2DFD7] dark:border-[#2B2A27]">
+            <div className="inline-flex rounded-[4px] bg-[#EAE8E1] dark:bg-[#242422] p-1 border border-[#D4D2CA] dark:border-[#2E2E2B]">
               {(
                 [
                   { id: 'round-trip', label: 'Round-Trip' },
@@ -261,10 +261,10 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                   id={`trip-tab-${tab.id}`}
                   type="button"
                   onClick={() => setTripType(tab.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                  className={`px-4 h-9 text-sm font-medium tracking-[-0.01em] rounded-[4px] transition-colors duration-150 cursor-pointer ${
                     tripType === tab.id
-                      ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-[#141413] dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#141517] text-[#141517] dark:text-[#F4F3EF] border border-[#D4D2CA] dark:border-[#2E2E2B]'
+                      : 'text-[#575652] dark:text-[#A5A39B] hover:text-[#141517] dark:hover:text-[#F4F3EF] border border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -273,7 +273,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
             </div>
 
             <div className="hidden md:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-medium uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6]">
+              <span className="font-medium uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2]">
                 Popular:
               </span>
               {POPULAR_ROUTES.map((route) => (
@@ -281,7 +281,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                   key={route.label}
                   type="button"
                   onClick={() => handleQuickRoute(route.origin, route.destination)}
-                  className="px-2.5 py-1 rounded-md border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#1D4ED8] dark:border-[#3B82F6] text-slate-600 dark:text-slate-300 hover:text-[#141413] dark:hover:text-white transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-md border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] text-slate-600 dark:text-slate-300 hover:text-[#141413] dark:hover:text-white transition-colors cursor-pointer"
                 >
                   {route.label}
                 </button>
@@ -308,7 +308,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                   type="button"
                   onClick={handleSwap}
                   aria-label="Swap Origin and Destination"
-                  className="p-2.5 rounded-full border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-[#3B82F6] hover:border-[#1D4ED8] dark:border-[#3B82F6] hover:rotate-180 transition-all duration-300 cursor-pointer"
+                  className="p-2.5 rounded-full border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:border-[#0F2942] dark:border-[#8FA8C2] hover:rotate-180 transition-all duration-300 cursor-pointer"
                 >
                   <ArrowLeftRight className="w-4 h-4" />
                 </button>
@@ -333,14 +333,14 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                   Departure
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="flight-departure-date"
                     type="date"
                     required
                     value={departureDate}
                     onChange={(e) => setDepartureDate(e.target.value)}
-                    className="w-full pl-10 pr-3 py-3.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] tabular-nums"
+                    className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
                   />
                 </div>
               </div>
@@ -355,7 +355,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                     Return
                   </label>
                   <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="flight-return-date"
                       type="date"
@@ -363,7 +363,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                       min={departureDate}
                       value={returnDate}
                       onChange={(e) => setReturnDate(e.target.value)}
-                      className="w-full pl-10 pr-3 py-3.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] tabular-nums"
+                      className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
                     />
                   </div>
                 </div>
@@ -416,7 +416,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                           )
                         )
                       }
-                      className="w-full px-3.5 py-3.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] tabular-nums"
+                      className="w-full px-3.5 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
                     />
                   </div>
                   <div className="md:col-span-1 flex justify-end pb-2">
@@ -437,7 +437,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                 <button
                   type="button"
                   onClick={handleAddLeg}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] hover:underline cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Another International Flight Leg
@@ -457,13 +457,13 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                 id="passengers-cabin-trigger"
                 type="button"
                 onClick={() => setPaxOpen((prev) => !prev)}
-                className="w-full px-4 py-3.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors flex items-center justify-between text-left cursor-pointer"
+                className="w-full px-4 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors flex items-center justify-between text-left cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <Users className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                  <Users className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2]" />
                   <span className="text-sm font-semibold text-[#141413] dark:text-white">
                     {totalPassengers} Passenger{totalPassengers > 1 ? 's' : ''} &bull;{' '}
-                    <span className="text-[#1D4ED8] dark:text-[#3B82F6]">{cabinClass}</span>
+                    <span className="text-[#0F2942] dark:text-[#8FA8C2]">{cabinClass}</span>
                   </span>
                 </div>
                 <ChevronDown
@@ -472,7 +472,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
               </button>
 
               {paxOpen && (
-                <div className="absolute left-0 right-0 mt-2 z-50 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] shadow-2xl p-5 space-y-5">
+                <div className="absolute left-0 right-0 mt-2 z-50 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A]  p-5 space-y-5">
                   <div className="space-y-3">
                     {(
                       [
@@ -492,7 +492,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                           <button
                             type="button"
                             onClick={() => updatePax(item.key, -1)}
-                            className="w-8 h-8 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] flex items-center justify-center text-[#141413] dark:text-white hover:border-[#1D4ED8] dark:border-[#3B82F6] cursor-pointer"
+                            className="w-8 h-8 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] flex items-center justify-center text-[#141413] dark:text-white hover:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
@@ -502,7 +502,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                           <button
                             type="button"
                             onClick={() => updatePax(item.key, 1)}
-                            className="w-8 h-8 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] flex items-center justify-center text-[#141413] dark:text-white hover:border-[#1D4ED8] dark:border-[#3B82F6] cursor-pointer"
+                            className="w-8 h-8 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] flex items-center justify-center text-[#141413] dark:text-white hover:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -523,8 +523,8 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                           onClick={() => setCabinClass(cabin)}
                           className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
                             cabinClass === cabin
-                              ? 'bg-[#1B365D] text-white border-[#0B1F3A] dark:bg-[#1D4ED8] dark:text-white dark:border-[#1D4ED8] dark:border-[#3B82F6]'
-                              : 'border-[#DCD9D0] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#1D4ED8] dark:border-[#3B82F6]'
+                              ? 'bg-[#1B365D] text-white border-[#0B1F3A] dark:bg-[#F4F3EF] dark:text-[#141517] dark:border-[#0F2942] dark:border-[#8FA8C2]'
+                              : 'border-[#DCD9D0] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2]'
                           }`}
                         >
                           {cabin}
@@ -543,10 +543,10 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                   key={cabin}
                   type="button"
                   onClick={() => setCabinClass(cabin)}
-                  className={`flex-1 py-3.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
+                  className={`flex-1 h-11 px-2 text-xs font-medium rounded-[4px] border transition-colors duration-150 cursor-pointer ${
                     cabinClass === cabin
-                      ? 'border-[#1D4ED8] dark:border-[#3B82F6] bg-[#1D4ED8]/12 text-[#141413] dark:text-[#3B82F6]'
-                      : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-500 dark:text-slate-400 hover:border-[#1D4ED8] dark:border-[#3B82F6]/50'
+                      ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#EAE8E1] dark:bg-[#242422] text-[#141517] dark:text-[#F4F3EF]'
+                      : 'border-[#D4D2CA] dark:border-[#2E2E2B] text-[#575652] dark:text-[#A5A39B] hover:border-[#0F2942] dark:hover:border-[#8FA8C2]'
                   }`}
                 >
                   {cabin}
@@ -560,10 +560,10 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                 id="search-flights-submit"
                 type="submit"
                 disabled={isSearching}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white font-semibold text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-lg shadow-[#0B1F3A]/15 dark:shadow-black/30 transition-all cursor-pointer disabled:opacity-60"
+                className="w-full h-11 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] border border-[#141517] dark:border-[#F4F3EF] font-medium text-sm tracking-[-0.01em] flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-60"
               >
                 <PlaneTakeoff className="w-4 h-4" />
-                <span>{isSearching ? 'Searching Global GDS...' : 'Search Flights'}</span>
+                <span>{isSearching ? 'Searching flights...' : 'Search flights'}</span>
               </button>
             </div>
           </div>

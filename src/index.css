@@ -8,13 +8,10 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
   --color-alabaster: #F6F5F0;
-  --color-navy: #1B365D;
-  --color-navy-deep: #142947;
-  --color-obsidian: #141413;
+  --color-alabaster-ink: #F4F3EF;
+  --color-heritage-navy: #0F2942;
+  --color-obsidian: #141517;
   --color-slate-surface: #1C1C1A;
-  --color-cobalt: #1D4ED8;
-  --color-cobalt-hover: #1E40AF;
-  --color-sky-cobalt: #3B82F6;
 }
 
 @layer base {
@@ -50,11 +47,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 20, 19, 0.2);
-  border-radius: 999px;
+  background: rgba(20, 21, 23, 0.22);
+  border-radius: 4px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.3);
+  background: rgba(244, 243, 239, 0.22);
 }
 
 /* Hero Airplane flight arc & atmospheric cloud drift */

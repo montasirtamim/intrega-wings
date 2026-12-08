@@ -148,13 +148,13 @@ export const FlightsPage: React.FC = () => {
   return (
     <div className="min-h-screen pb-20">
       {/* Editorial Page Header with Subtle Gliding Aircraft Motif */}
-      <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-28 border-b border-[#1D4ED8] dark:border-[#3B82F6]/25">
+      <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-28 border-b border-[#0F2942] dark:border-[#8FA8C2]/25">
         <motion.div
           aria-hidden="true"
           initial={{ x: '-10%', opacity: 0 }}
           animate={{ x: '110%', opacity: [0, 0.14, 0.14, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-10 left-0 pointer-events-none text-[#3B82F6]"
+          className="absolute top-10 left-0 pointer-events-none text-[#0F2942] dark:text-[#8FA8C2]"
         >
           <Plane className="w-12 h-12 rotate-12" strokeWidth={1.2} />
         </motion.div>
@@ -164,7 +164,7 @@ export const FlightsPage: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3B82F6]"
+            className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0F2942] dark:text-[#8FA8C2]"
           >
             International Ticketing &amp; Live GDS Inventory
           </motion.p>
@@ -199,7 +199,7 @@ export const FlightsPage: React.FC = () => {
       {/* Quick Global International Corridors Strip */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D4ED8] dark:text-[#3B82F6] mr-1">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0F2942] dark:text-[#8FA8C2] mr-1">
             Global Routes:
           </span>
           {[
@@ -224,7 +224,7 @@ export const FlightsPage: React.FC = () => {
                   destination: corridor.to,
                 })
               }
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#1D4ED8] dark:border-[#3B82F6] hover:text-[#141413] dark:hover:text-[#3B82F6] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2] hover:text-[#141413] dark:hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors cursor-pointer"
             >
               {corridor.label}
             </button>
@@ -243,7 +243,7 @@ export const FlightsPage: React.FC = () => {
             className="lg:col-span-3 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-5 space-y-6 lg:sticky lg:top-24"
           >
             <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-3.5">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#141413] dark:text-[#3B82F6]">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]">
                 <Filter className="w-3.5 h-3.5" />
                 Refine Flights
               </span>
@@ -254,7 +254,7 @@ export const FlightsPage: React.FC = () => {
                   setAirlineFilter('ALL');
                   setMaxPriceUsd(maxAvailablePriceUsd);
                 }}
-                className="text-[11px] font-semibold text-slate-500 hover:text-[#1D4ED8] dark:text-[#3B82F6] cursor-pointer"
+                className="text-[11px] font-semibold text-slate-500 hover:text-[#0F2942] dark:text-[#8FA8C2] cursor-pointer"
               >
                 Reset
               </button>
@@ -279,7 +279,7 @@ export const FlightsPage: React.FC = () => {
                     onClick={() => setStopsFilter(opt.id)}
                     className={`w-full px-3 py-2 rounded-lg text-left text-xs font-semibold transition-colors cursor-pointer ${
                       stopsFilter === opt.id
-                        ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white'
+                        ? 'bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517]'
                         : 'text-slate-600 dark:text-slate-300 hover:bg-[#1B365D]/5 dark:hover:bg-white/5'
                     }`}
                   >
@@ -306,7 +306,7 @@ export const FlightsPage: React.FC = () => {
                 step={25}
                 value={maxPriceUsd}
                 onChange={(e) => setMaxPriceUsd(Number(e.target.value))}
-                className="w-full accent-[#1D4ED8] cursor-pointer"
+                className="w-full accent-[#0F2942] cursor-pointer"
               />
             </div>
 
@@ -321,7 +321,7 @@ export const FlightsPage: React.FC = () => {
                   onClick={() => setAirlineFilter('ALL')}
                   className={`w-full px-3 py-2 rounded-lg text-left text-xs font-semibold transition-colors cursor-pointer ${
                     airlineFilter === 'ALL'
-                      ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white'
+                      ? 'bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517]'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-[#1B365D]/5 dark:hover:bg-white/5'
                   }`}
                 >
@@ -332,8 +332,8 @@ export const FlightsPage: React.FC = () => {
                   onClick={() => setAirlineFilter('INTREGA_ONLY')}
                   className={`w-full px-3 py-2 rounded-lg text-left text-xs font-semibold transition-colors cursor-pointer ${
                     airlineFilter === 'INTREGA_ONLY'
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'text-[#1D4ED8] dark:text-[#3B82F6] hover:bg-[#1D4ED8]/10'
+                      ? 'bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517]'
+                      : 'text-[#0F2942] dark:text-[#8FA8C2] hover:bg-[#0F2942]/10'
                   }`}
                 >
                   Official Intrega Wings Only
@@ -347,7 +347,7 @@ export const FlightsPage: React.FC = () => {
                       onClick={() => setAirlineFilter(airline)}
                       className={`w-full px-3 py-2 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${
                         airlineFilter === airline
-                          ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white font-semibold'
+                          ? 'bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517] font-semibold'
                           : 'text-slate-600 dark:text-slate-300 hover:bg-[#1B365D]/5 dark:hover:bg-white/5'
                       }`}
                     >
@@ -376,12 +376,12 @@ export const FlightsPage: React.FC = () => {
               </div>
 
               <div className="relative flex items-center">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3 pointer-events-none" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3 pointer-events-none" />
                 <select
                   aria-label="Sort flights"
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
-                  className="pl-8 pr-3 py-2 text-xs font-semibold rounded-xl border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] cursor-pointer"
+                  className="pl-8 pr-3 py-2 text-xs font-semibold rounded-xl border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
                 >
                   <option value="RECOMMENDED">Sort: Recommended</option>
                   <option value="PRICE_ASC">Sort: Lowest Fare</option>
@@ -412,7 +412,7 @@ export const FlightsPage: React.FC = () => {
                     setAirlineFilter('ALL');
                     setMaxPriceUsd(maxAvailablePriceUsd);
                   }}
-                  className="mt-4 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-xl bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white cursor-pointer"
+                  className="mt-4 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-xl bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517] cursor-pointer"
                 >
                   Clear All Filters
                 </button>
@@ -431,13 +431,13 @@ export const FlightsPage: React.FC = () => {
                       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.25) }}
                       className={`rounded-2xl bg-white dark:bg-[#1C1C1A] transition-all overflow-hidden ${
                         flight.isOfficialIntrega
-                          ? 'border border-[#1D4ED8] dark:border-[#3B82F6]/65 dark:border-[#3B82F6]/45 shadow-[0_10px_28px_-14px_rgba(197,160,89,0.28)]'
+                          ? 'border border-[#0F2942] dark:border-[#8FA8C2]/65 dark:border-[#0F2942] dark:border-[#8FA8C2]/45 shadow-[0_10px_28px_-14px_rgba(197,160,89,0.28)]'
                           : 'border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0B1F3A]/25'
                       }`}
                     >
                       {flight.isOfficialIntrega && (
-                        <div className="px-5 py-2 bg-[#1B365D] dark:bg-[#0A1629] border-b border-[#1D4ED8] dark:border-[#3B82F6]/30 flex flex-wrap items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-2 text-[#3B82F6] text-xs font-semibold tracking-[0.14em] uppercase">
+                        <div className="px-5 py-2 bg-[#1B365D] dark:bg-[#0A1629] border-b border-[#0F2942] dark:border-[#8FA8C2]/30 flex flex-wrap items-center justify-between gap-2">
+                          <div className="inline-flex items-center gap-2 text-[#0F2942] dark:text-[#8FA8C2] text-xs font-semibold tracking-[0.14em] uppercase">
                             <Award className="w-3.5 h-3.5" />
                             <span>Official Intrega Wings Flight</span>
                           </div>
@@ -454,7 +454,7 @@ export const FlightsPage: React.FC = () => {
                             <div
                               className={`w-11 h-11 rounded-xl flex items-center justify-center font-serif font-bold text-sm shrink-0 ${
                                 flight.isOfficialIntrega
-                                  ? 'bg-[#1B365D] text-[#3B82F6] border border-[#1D4ED8] dark:border-[#3B82F6]/40'
+                                  ? 'bg-[#1B365D] text-[#0F2942] dark:text-[#8FA8C2] border border-[#0F2942] dark:border-[#8FA8C2]/40'
                                   : 'bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-slate-200 border border-[#E2DFD7] dark:border-[#2B2A27]'
                               }`}
                             >
@@ -483,21 +483,21 @@ export const FlightsPage: React.FC = () => {
 
                             <div className="flex-1 flex flex-col items-center px-2">
                               <span className="text-[11px] font-medium text-slate-500 inline-flex items-center gap-1 tabular-nums">
-                                <Clock className="w-3 h-3 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                                <Clock className="w-3 h-3 text-[#0F2942] dark:text-[#8FA8C2]" />
                                 {formatDuration(flight.durationMinutes)}
                               </span>
                               <div className="w-full flex items-center gap-1 my-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] dark:bg-[#3B82F6]" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#0F2942] dark:bg-[#8FA8C2]" />
                                 <div className="flex-1 h-[1.5px] bg-[#1B365D]/20 dark:bg-white/20 relative">
-                                  <Plane className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-[#1C1C1A] px-0.5" />
+                                  <Plane className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-[#1C1C1A] px-0.5" />
                                 </div>
-                                <span className="w-1.5 h-1.5 rounded-full border-2 border-[#0B1F3A] dark:border-[#3B82F6]" />
+                                <span className="w-1.5 h-1.5 rounded-full border-2 border-[#0B1F3A] dark:border-[#0F2942] dark:border-[#8FA8C2]" />
                               </div>
                               <span
                                 className={`text-[11px] font-semibold ${
                                   flight.stops === 0
                                     ? 'text-emerald-700 dark:text-emerald-400'
-                                    : 'text-[#1D4ED8] dark:text-[#3B82F6]'
+                                    : 'text-[#0F2942] dark:text-[#8FA8C2]'
                                 }`}
                               >
                                 {flight.stops === 0 ? 'Non-Stop' : `1 Stop (${flight.stopoverCity})`}
@@ -508,7 +508,7 @@ export const FlightsPage: React.FC = () => {
                               <p className="font-display text-xl sm:text-2xl font-bold text-[#141413] dark:text-white tabular-nums">
                                 {flight.arrivalTime}
                                 {flight.nextDayArrival && (
-                                  <sup className="text-[10px] font-semibold text-[#1D4ED8] dark:text-[#3B82F6] ml-0.5">
+                                  <sup className="text-[10px] font-semibold text-[#0F2942] dark:text-[#8FA8C2] ml-0.5">
                                     +1
                                   </sup>
                                 )}
@@ -535,7 +535,7 @@ export const FlightsPage: React.FC = () => {
                                 type="button"
                                 onClick={() => setExpandedId(isExpanded ? null : flight.id)}
                                 aria-label="Toggle flight details"
-                                className="p-2 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#1D4ED8] dark:border-[#3B82F6] cursor-pointer"
+                                className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
                               >
                                 <ChevronDown
                                   className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
@@ -547,8 +547,8 @@ export const FlightsPage: React.FC = () => {
                                 onClick={() => handleSelectFlight(flight)}
                                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                                   flight.isOfficialIntrega
-                                    ? 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white'
-                                    : 'bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-white dark:hover:bg-slate-200 text-white dark:text-[#070F1D]'
+                                    ? 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
+                                    : 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
                                 }`}
                               >
                                 Book Flight
@@ -577,7 +577,7 @@ export const FlightsPage: React.FC = () => {
                                   <p className="text-[#141413] dark:text-slate-200">
                                     Arr: {flight.destination.name} ({flight.terminalArr})
                                   </p>
-                                  <p className="inline-flex items-center gap-1.5 text-[#1D4ED8] dark:text-[#3B82F6] font-medium pt-1">
+                                  <p className="inline-flex items-center gap-1.5 text-[#0F2942] dark:text-[#8FA8C2] font-medium pt-1">
                                     <Luggage className="w-3.5 h-3.5" />
                                     {flight.baggageAllowance}
                                   </p>
@@ -588,7 +588,7 @@ export const FlightsPage: React.FC = () => {
                                   </p>
                                   {flight.amenities.map((a) => (
                                     <p key={a} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                                      <Check className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                                      <Check className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                                       {a}
                                     </p>
                                   ))}
@@ -598,7 +598,7 @@ export const FlightsPage: React.FC = () => {
                                     Source Feed
                                   </p>
                                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300">
-                                    <Server className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                                    <Server className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                                     {flight.source === 'INTREGA_FLEET'
                                       ? 'Intrega Wings Fleet Config'
                                       : 'External Global GDS API'}

@@ -56,14 +56,13 @@ export const HeroHeader: React.FC = () => {
           </p>
 
           <div className="mt-7">
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.99 }}
               onClick={handleBookNowClick}
-              className="bg-white text-slate-900 hover:bg-slate-100 rounded-full px-7 py-3 text-sm font-semibold transition-colors cursor-pointer shadow-sm"
+              className="bg-white text-[#141517] hover:bg-[#F4F3EF] rounded-[4px] h-11 px-6 text-sm font-medium tracking-[-0.01em] border border-white transition-colors duration-150 cursor-pointer"
             >
               Book now
-            </motion.button>
+            </button>
           </div>
         </motion.div>
       </div>

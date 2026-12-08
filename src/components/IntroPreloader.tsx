@@ -99,7 +99,7 @@ export function IntroPreloader({ onStartExit, onComplete }: IntroPreloaderProps)
         className="pointer-events-none absolute w-[min(92vw,960px)] h-[min(46vw,440px)] rounded-full blur-3xl"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(56,189,248,0.42) 0%, rgba(29,78,216,0.28) 48%, rgba(11,13,17,0) 75%)',
+            'radial-gradient(ellipse at center, rgba(56,189,248,0.42) 0%, rgba(15,41,66,0.35) 48%, rgba(11,13,17,0) 75%)',
         }}
         animate={{
           scale: [1, 1.15, 1],
@@ -270,7 +270,7 @@ export function IntroPreloader({ onStartExit, onComplete }: IntroPreloaderProps)
         >
           <div className="h-[2px] flex-1 bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-sky-400 via-[#3B82F6] to-[#1D4ED8] transition-[width] duration-75 ease-linear"
+              className="h-full bg-gradient-to-r from-[#8FA8C2] via-[#F4F3EF] to-[#0F2942] transition-[width] duration-75 ease-linear"
               style={{ width: `${progress}%` }}
             />
           </div>

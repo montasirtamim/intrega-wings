@@ -203,7 +203,7 @@ export const ProfilePage: React.FC = () => {
   const inputClass = (editable: boolean) =>
     `w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors ${
       editable
-        ? 'border-[#DCD9D0] dark:border-white/20 bg-white dark:bg-[#141413] text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]'
+        ? 'border-[#DCD9D0] dark:border-white/20 bg-white dark:bg-[#141413] text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]'
         : 'border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#0A1322] text-slate-700 dark:text-slate-200 cursor-default'
     }`;
 
@@ -215,10 +215,10 @@ export const ProfilePage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl bg-[#1B365D] text-white border border-[#1D4ED8] dark:border-[#3B82F6]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="p-4 rounded-xl bg-[#1B365D] text-white border border-[#0F2942] dark:border-[#8FA8C2]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 text-xs sm:text-sm">
-              <ShieldCheck className="w-5 h-5 text-[#3B82F6] shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2] shrink-0" />
               <span>
                 Account created. Add your passport and seating preferences below for faster ticket
                 checkout.
@@ -226,7 +226,7 @@ export const ProfilePage: React.FC = () => {
             </div>
             <Link
               to="/flights"
-              className="text-xs font-semibold uppercase tracking-wider text-[#3B82F6] hover:underline shrink-0"
+              className="text-xs font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] hover:underline shrink-0"
             >
               Browse Flights &rarr;
             </Link>
@@ -261,10 +261,10 @@ export const ProfilePage: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl bg-[#1B365D] dark:bg-[#1C1C1A] text-white border border-[#1D4ED8] dark:border-[#3B82F6]/35 overflow-hidden shadow-xl"
+          className="rounded-2xl bg-[#1B365D] dark:bg-[#1C1C1A] text-white border border-[#0F2942] dark:border-[#8FA8C2]/35 overflow-hidden shadow-xl"
         >
           <div className="px-6 sm:px-8 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#071426]/60">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3B82F6]">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
               <Plane className="w-3.5 h-3.5" />
               <span>Intrega Wings Traveler Pass</span>
             </div>
@@ -285,10 +285,10 @@ export const ProfilePage: React.FC = () => {
                   <img
                     src={avatarDataUrl}
                     alt={user.fullName}
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-[#1D4ED8] dark:border-[#3B82F6]/60"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-[#0F2942] dark:border-[#8FA8C2]/60"
                   />
                 ) : (
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#1D4ED8] text-white font-serif text-2xl sm:text-3xl font-bold flex items-center justify-center border border-white/20">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517] font-serif text-2xl sm:text-3xl font-bold flex items-center justify-center border border-white/20">
                     {initials}
                   </div>
                 )}
@@ -304,7 +304,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-label="Upload profile photo"
-                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white text-[#141413] border border-[#DCD9D0] shadow-md flex items-center justify-center hover:bg-[#1D4ED8] hover:text-white transition-colors cursor-pointer"
+                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white text-[#141413] border border-[#DCD9D0] shadow-md flex items-center justify-center hover:bg-[#141517] dark:bg-[#F4F3EF] hover:text-white transition-colors cursor-pointer"
                 >
                   <Camera className="w-3.5 h-3.5" />
                 </button>
@@ -315,7 +315,7 @@ export const ProfilePage: React.FC = () => {
                   {user.fullName}
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-300 flex items-center gap-1.5 mt-1 truncate">
-                  <Mail className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2] shrink-0" />
                   <span>{user.email}</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
@@ -335,9 +335,9 @@ export const ProfilePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/my-bookings"
-                className="px-4 py-2.5 rounded-xl border border-white/20 hover:border-[#3B82F6] text-xs font-semibold uppercase tracking-wider text-white inline-flex items-center gap-2 transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-white/20 hover:border-[#0F2942] dark:border-[#8FA8C2] text-xs font-semibold uppercase tracking-wider text-white inline-flex items-center gap-2 transition-colors"
               >
-                <Ticket className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <Ticket className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                 <span>My Bookings ({activeBookingsCount})</span>
               </Link>
 
@@ -351,7 +351,7 @@ export const ProfilePage: React.FC = () => {
                     setError('');
                     setIsEditing(true);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit Profile</span>
@@ -373,14 +373,14 @@ export const ProfilePage: React.FC = () => {
             >
               <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-[#3B82F6]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
                     01 &bull; Identity
                   </p>
                   <h2 className="font-serif text-xl font-medium text-[#141413] dark:text-white mt-0.5">
                     Personal Details
                   </h2>
                 </div>
-                <User className="w-5 h-5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                <User className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2]" />
               </div>
 
               <div className="space-y-4">
@@ -419,7 +419,7 @@ export const ProfilePage: React.FC = () => {
                     Phone Number (with Country Code) *
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Phone className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="tel"
                       readOnly={!isEditing}
@@ -470,7 +470,7 @@ export const ProfilePage: React.FC = () => {
                     City &amp; Country
                   </label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <MapPin className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       readOnly={!isEditing}
@@ -493,14 +493,14 @@ export const ProfilePage: React.FC = () => {
             >
               <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-[#3B82F6]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
                     02 &bull; Flight Manifest
                   </p>
                   <h2 className="font-serif text-xl font-medium text-[#141413] dark:text-white mt-0.5">
                     Aviation &amp; Passport Details
                   </h2>
                 </div>
-                <Globe className="w-5 h-5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                <Globe className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2]" />
               </div>
 
               <div className="space-y-4">
@@ -581,9 +581,9 @@ export const ProfilePage: React.FC = () => {
                           onClick={() => setSeatPreference(seat)}
                           className={`py-2.5 px-2 rounded-xl border text-xs font-semibold transition-colors ${
                             active
-                              ? 'border-[#1D4ED8] dark:border-[#3B82F6] bg-[#1D4ED8]/15 text-[#141413] dark:text-[#3B82F6]'
+                              ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/15 text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]'
                               : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-500 dark:text-slate-400'
-                          } ${isEditing ? 'cursor-pointer hover:border-[#1D4ED8] dark:border-[#3B82F6]/60' : 'cursor-default'}`}
+                          } ${isEditing ? 'cursor-pointer hover:border-[#0F2942] dark:border-[#8FA8C2]/60' : 'cursor-default'}`}
                         >
                           {seat}
                         </button>
@@ -601,7 +601,7 @@ export const ProfilePage: React.FC = () => {
                 type="button"
                 whileTap={{ scale: 0.98 }}
                 onClick={handleCancel}
-                className="px-5 py-3 rounded-xl border border-[#DCD9D0] dark:border-white/20 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-5 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-white/20 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
                 <span>Cancel</span>
@@ -610,7 +610,7 @@ export const ProfilePage: React.FC = () => {
                 id="save-profile-btn"
                 type="submit"
                 whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Changes</span>

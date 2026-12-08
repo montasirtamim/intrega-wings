@@ -164,7 +164,7 @@ export const HomePage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
               Flagship International Corridors
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
@@ -173,7 +173,7 @@ export const HomePage: React.FC = () => {
           </div>
           <Link
             to="/flights"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#3B82F6] hover:text-[#1D4ED8] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors"
           >
             <span>Explore All Flights</span>
             <ArrowRight className="w-4 h-4" />
@@ -191,10 +191,10 @@ export const HomePage: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
               whileTap={{ scale: 0.985 }}
-              className="group text-left p-6 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-all shadow-sm hover:shadow-lg cursor-pointer flex flex-col justify-between"
+              className="group text-left p-6 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-all shadow-sm hover: cursor-pointer flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6] tabular-nums">
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] tabular-nums">
                   <span>{route.flightNo} &bull; Non-Stop</span>
                   <span>{route.duration}</span>
                 </div>
@@ -202,7 +202,7 @@ export const HomePage: React.FC = () => {
                   <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
                     {route.from}
                   </span>
-                  <Plane className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] group-hover:translate-x-1 transition-transform" />
+                  <Plane className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] group-hover:translate-x-1 transition-transform" />
                   <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
                     {route.to}
                   </span>
@@ -220,7 +220,7 @@ export const HomePage: React.FC = () => {
                     {formatPrice(route.fromUsd, currency)}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#141413] dark:text-white group-hover:text-[#1D4ED8] dark:text-[#3B82F6] inline-flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#141413] dark:text-white group-hover:text-[#0F2942] dark:text-[#8FA8C2] inline-flex items-center gap-1">
                   Book <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -234,7 +234,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
                 Operational Standards
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2 leading-tight">
@@ -262,7 +262,7 @@ export const HomePage: React.FC = () => {
                       <span className="text-xs font-mono font-semibold text-slate-400 tabular-nums">
                         0{idx + 1}
                       </span>
-                      <div className="w-10 h-10 rounded-xl bg-[#1B365D] dark:bg-[#1D4ED8]/15 text-[#3B82F6] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-[#1B365D] dark:bg-[#0F2942]/15 text-[#0F2942] dark:text-[#8FA8C2] flex items-center justify-center">
                         <Icon className="w-4 h-4" />
                       </div>
                     </div>
@@ -286,10 +286,10 @@ export const HomePage: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 p-7 sm:p-8 rounded-2xl bg-[#1B365D] text-white border border-[#1D4ED8] dark:border-[#3B82F6]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+            className="mt-10 p-7 sm:p-8 rounded-2xl bg-[#1B365D] text-white border border-[#0F2942] dark:border-[#8FA8C2]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#3B82F6] inline-flex items-center gap-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2] inline-flex items-center gap-2">
                 <Compass className="w-4 h-4" />
                 Direct-to-Official Partner Access
               </p>
@@ -303,7 +303,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/tours"
-              className="px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="px-6 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Explore Tours &amp; Spots</span>
               <ArrowRight className="w-4 h-4" />

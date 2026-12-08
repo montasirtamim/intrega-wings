@@ -55,16 +55,16 @@ export const LoginPage: React.FC = () => {
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 0.4, scale: 1 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#1D4ED8]/10 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#0F2942]/10 blur-3xl"
       />
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-2xl overflow-hidden"
+        className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27]  overflow-hidden"
       >
         {/* Top Luxury Aviation Header */}
-        <div className="px-7 py-7 bg-[#1B365D] text-white border-b border-[#1D4ED8] dark:border-[#3B82F6]/30 text-center space-y-3">
+        <div className="px-7 py-7 bg-[#1B365D] text-white border-b border-[#0F2942] dark:border-[#8FA8C2]/30 text-center space-y-3">
           <div className="flex justify-center">
             <Link to="/" aria-label="Intrega Wings Home" className="hover:opacity-90 transition-opacity">
               <BrandLogo inverted compact />
@@ -80,7 +80,7 @@ export const LoginPage: React.FC = () => {
 
         <div className="p-7 space-y-5">
           {authMessage && !error && (
-            <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-[#1D4ED8]/15 border border-blue-200 dark:border-[#3B82F6]/35 text-xs font-medium text-[#1E40AF] dark:text-[#93C5FD] flex items-center gap-2">
+            <div className="p-3.5 rounded-xl bg-[#EAE8E1] dark:bg-[#0F2942]/15 border border-[#D4D2CA] dark:border-[#0F2942] dark:border-[#8FA8C2]/35 text-xs font-medium text-[#0F2942] dark:text-[#C2D1E0] flex items-center gap-2">
               <Lock className="w-4 h-4 shrink-0" />
               <span>{authMessage}</span>
             </div>
@@ -106,7 +106,7 @@ export const LoginPage: React.FC = () => {
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="login-email"
                   type="email"
@@ -118,7 +118,7 @@ export const LoginPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="name@domain.com"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] transition-colors"
                 />
               </div>
             </div>
@@ -131,7 +131,7 @@ export const LoginPage: React.FC = () => {
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
@@ -143,13 +143,13 @@ export const LoginPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
+                  className="w-full pl-10 pr-10 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D4ED8] dark:text-[#3B82F6] transition-colors cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -162,13 +162,13 @@ export const LoginPage: React.FC = () => {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded accent-[#1D4ED8]"
+                  className="rounded accent-[#0F2942]"
                 />
                 <span>Remember me</span>
               </label>
               <Link
                 to="/contact"
-                className="text-[#1D4ED8] dark:text-[#3B82F6] hover:underline font-medium"
+                className="text-[#0F2942] dark:text-[#8FA8C2] hover:underline font-medium"
               >
                 Need assistance?
               </Link>
@@ -179,7 +179,7 @@ export const LoginPage: React.FC = () => {
               type="submit"
               disabled={isSubmitting}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] disabled:opacity-70 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] disabled:opacity-70 text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -197,7 +197,7 @@ export const LoginPage: React.FC = () => {
             <Link
               to="/signup"
               state={{ from: fromPath }}
-              className="font-semibold text-[#141413] dark:text-[#3B82F6] hover:underline"
+              className="font-semibold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:underline"
             >
               Create an Account
             </Link>

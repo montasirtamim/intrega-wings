@@ -85,7 +85,7 @@ export const ContactAndSocialSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
               24/7 Global Aviation Concierge
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
@@ -97,10 +97,10 @@ export const ContactAndSocialSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#1B365D] text-white space-y-3 border border-[#1D4ED8] dark:border-[#3B82F6]/30">
+          <div className="p-5 rounded-2xl bg-[#1B365D] text-white space-y-3 border border-[#0F2942] dark:border-[#8FA8C2]/30">
             <div className="flex items-center gap-3">
-              <Headphones className="w-5 h-5 text-[#3B82F6]" />
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3B82F6]">
+              <Headphones className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2]" />
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
                 24/7 Priority Helpline
               </span>
             </div>
@@ -109,11 +109,11 @@ export const ContactAndSocialSection: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 pt-1">
               <span className="inline-flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                <Mail className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                 concierge@intregawings.com
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                <Clock className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                 Avg. Response: 4 mins
               </span>
             </div>
@@ -126,13 +126,13 @@ export const ContactAndSocialSection: React.FC = () => {
                 className="p-4 rounded-xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27]"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#141413] dark:text-white">
-                  <Building2 className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
+                  <Building2 className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                   <span>{office.city}</span>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
                   {office.address}
                 </p>
-                <p className="text-xs font-medium text-[#1D4ED8] dark:text-[#3B82F6] mt-2 inline-flex items-center gap-1 tabular-nums">
+                <p className="text-xs font-medium text-[#0F2942] dark:text-[#8FA8C2] mt-2 inline-flex items-center gap-1 tabular-nums">
                   <Phone className="w-3 h-3" />
                   {office.phone}
                 </p>
@@ -167,7 +167,7 @@ export const ContactAndSocialSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#3B82F6] underline cursor-pointer"
+                className="text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] underline cursor-pointer"
               >
                 Send Another Message
               </button>
@@ -189,7 +189,7 @@ export const ContactAndSocialSection: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full px-4 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
+                    className="w-full px-4 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                   />
                 </div>
                 <div>
@@ -206,7 +206,7 @@ export const ContactAndSocialSection: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full px-4 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
+                    className="w-full px-4 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                   />
                 </div>
               </div>
@@ -222,7 +222,7 @@ export const ContactAndSocialSection: React.FC = () => {
                   id="contact-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
+                  className="w-full px-4 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                 >
                   <option>General Concierge Inquiry</option>
                   <option>Global Offices &amp; Partnerships</option>
@@ -245,14 +245,14 @@ export const ContactAndSocialSection: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="How can our international concierge team assist you today?"
-                  className="w-full px-4 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] resize-none"
+                  className="w-full px-4 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] resize-none"
                 />
               </div>
 
               <button
                 id="contact-submit-btn"
                 type="submit"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Send to Global Concierge
@@ -266,7 +266,7 @@ export const ContactAndSocialSection: React.FC = () => {
       <div className="pt-12 border-t border-[#E2DFD7] dark:border-[#2B2A27]">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
               Global Community &amp; Fleet Dispatches
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#141413] dark:text-white mt-1.5">
@@ -290,13 +290,13 @@ export const ContactAndSocialSection: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               whileHover={{ y: -4 }}
-              className="group p-4 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-all flex flex-col justify-between min-h-[132px]"
+              className="group p-4 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-all flex flex-col justify-between min-h-[132px]"
             >
               <div className="flex items-center justify-between">
-                <span className="w-9 h-9 rounded-xl bg-[#1B365D]/6 dark:bg-[#3B82F6]/12 text-[#141413] dark:text-[#3B82F6] font-display font-bold text-xs flex items-center justify-center group-hover:bg-[#1D4ED8] group-hover:text-white transition-colors">
+                <span className="w-9 h-9 rounded-xl bg-[#1B365D]/6 dark:bg-[#8FA8C2]/12 text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] font-display font-bold text-xs flex items-center justify-center group-hover:bg-[#141517] dark:bg-[#F4F3EF] group-hover:text-white transition-colors">
                   {social.abbr}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#1D4ED8] dark:text-[#3B82F6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0F2942] dark:text-[#8FA8C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
 
               <div className="mt-4">
@@ -306,7 +306,7 @@ export const ContactAndSocialSection: React.FC = () => {
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                   {social.handle}
                 </p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6] mt-1.5">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] mt-1.5">
                   {social.followers}
                 </p>
               </div>
