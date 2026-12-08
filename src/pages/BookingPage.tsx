@@ -712,7 +712,7 @@ export const BookingPage: React.FC = () => {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <Luggage className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6]" />
-                          <span className="text-xs font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                          <span className="text-xs font-bold text-[#0F172A] dark:text-white tabular-nums">
                             {bag.price === 0 ? 'Included' : `+${formatPrice(bag.price, currency)}`}
                           </span>
                         </div>
@@ -745,7 +745,7 @@ export const BookingPage: React.FC = () => {
                           Fine dining, showers &amp; quiet workspaces
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums shrink-0">
+                      <span className="text-xs font-bold text-[#0F172A] dark:text-white tabular-nums shrink-0">
                         +{formatPrice(65, currency)}
                       </span>
                     </button>
@@ -767,7 +767,7 @@ export const BookingPage: React.FC = () => {
                           Dedicated security &amp; Zone 1 boarding
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums shrink-0">
+                      <span className="text-xs font-bold text-[#0F172A] dark:text-white tabular-nums shrink-0">
                         +{formatPrice(28, currency)}
                       </span>
                     </button>
@@ -866,7 +866,7 @@ export const BookingPage: React.FC = () => {
                             <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               Exact Amount Due
                             </p>
-                            <p className="font-display text-2xl sm:text-3xl font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                            <p className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white tabular-nums">
                               {cryptoAmount} {methodMeta.symbol}
                             </p>
                             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -998,7 +998,7 @@ export const BookingPage: React.FC = () => {
                           <p className="text-[11px] uppercase tracking-wider text-slate-500">
                             Verification Window
                           </p>
-                          <p className="font-mono text-lg font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                          <p className="font-mono text-lg font-bold text-[#0F172A] dark:text-white tabular-nums">
                             {minutesStr}:{secsStr}
                           </p>
                         </div>
@@ -1221,7 +1221,7 @@ export const BookingPage: React.FC = () => {
                 <span className="font-bold uppercase tracking-wider text-[#141413] dark:text-white">
                   Total Payable
                 </span>
-                <span className="font-display text-2xl font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                <span className="font-display text-2xl font-bold text-[#0F172A] dark:text-white tabular-nums">
                   {formatPrice(grandTotalUsd, currency)}
                 </span>
               </div>

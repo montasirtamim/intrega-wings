@@ -208,8 +208,8 @@ export const ProfilePage: React.FC = () => {
     }`;
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-[#F6F5F0] dark:bg-[#141413] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <div className="min-h-[calc(100vh-5rem)] bg-[#F6F5F0] dark:bg-[#141413] py-12 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Onboarding / Save Banners */}
         {locationState?.justSignedUp && !savedNotice && (
           <motion.div

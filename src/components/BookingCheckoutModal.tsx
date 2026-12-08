@@ -497,7 +497,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 </div>
                 <div className="text-right">
                   <p className="text-slate-500 dark:text-slate-400">Total Payable</p>
-                  <p className="font-display text-lg font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                  <p className="font-display text-lg font-bold text-[#0F172A] dark:text-white tabular-nums">
                     {formatPrice(totalPriceUsd, currency)}
                   </p>
                 </div>
@@ -591,7 +591,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Exact Amount Due
                       </p>
-                      <p className="font-display text-2xl sm:text-3xl font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                      <p className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white tabular-nums">
                         {cryptoAmount} {methodMeta.symbol}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -730,7 +730,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                         <p className="text-[11px] uppercase tracking-wider text-slate-500">
                           Verification Window
                         </p>
-                        <p className="font-mono text-lg font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                        <p className="font-mono text-lg font-bold text-[#0F172A] dark:text-white tabular-nums">
                           {minutesStr}:{secsStr}
                         </p>
                       </div>

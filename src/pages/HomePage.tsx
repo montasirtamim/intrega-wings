@@ -216,7 +216,7 @@ export const HomePage: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex items-end justify-between">
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-slate-400">From</p>
-                  <p className="font-display text-xl font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                  <p className="font-display text-xl font-bold text-[#0F172A] dark:text-white tabular-nums">
                     {formatPrice(route.fromUsd, currency)}
                   </p>
                 </div>

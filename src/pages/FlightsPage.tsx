@@ -295,7 +295,7 @@ export const FlightsPage: React.FC = () => {
                 <span className="font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Max Fare / Pax
                 </span>
-                <span className="font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
+                <span className="font-bold text-[#0F172A] dark:text-white tabular-nums">
                   {formatPrice(maxPriceUsd, currency)}
                 </span>
               </div>

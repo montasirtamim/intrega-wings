@@ -237,13 +237,14 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
   };
 
   return (
-    <section id="flights" className="relative z-30 -mt-20 sm:-mt-24 px-4 sm:px-6 lg:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55 }}
-        className="max-w-7xl mx-auto rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-[0_24px_60px_-20px_rgba(11,31,58,0.22)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] p-5 sm:p-8"
-      >
+    <section id="flights" className="relative z-30 -mt-20 sm:-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-[0_24px_60px_-20px_rgba(11,31,58,0.18)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] p-5 sm:p-8"
+        >
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Trip Type Tabs & Cabin Quick Summary */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
@@ -567,7 +568,8 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
             </div>
           </div>
         </form>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 };

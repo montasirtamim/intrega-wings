@@ -335,7 +335,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                             {pkg.perks.join(' • ')}
                           </p>
                         </div>
-                        <p className="font-display font-bold text-base text-[#141413] dark:text-[#3B82F6] tabular-nums shrink-0">
+                        <p className="font-display font-bold text-base text-[#0F172A] dark:text-white tabular-nums shrink-0">
                           {formatPrice(pkg.priceUsd, currency)}
                         </p>
                       </button>
