@@ -37,21 +37,21 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0B1F3A] dark:bg-[#050B16] text-slate-200 border-t border-[#C5A059]/30">
+    <footer className="bg-[#EFECE4] dark:bg-[#181816] text-[#141413] dark:text-[#F2F0E9] border-t border-[#E2DFD7] dark:border-[#2B2A27] transition-colors duration-300">
       {/* Signature Aviation Staff Banner + Interactive "Rate Our Service" Widget */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
-        <div className="rounded-2xl overflow-hidden bg-[#102849] dark:bg-[#0D1729] border border-[#C5A059]/25 grid grid-cols-1 lg:grid-cols-12">
+        <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] grid grid-cols-1 lg:grid-cols-12">
           {/* Two Friendly Intrega Wings Aviation Staff Banner */}
-          <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[320px] overflow-hidden">
+          <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[320px] overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E2DFD7] dark:border-[#2B2A27]">
             <img
               src={`${import.meta.env.BASE_URL}images/intrega-staff-banner.jpg`}
-              alt="Two friendly Intrega Wings aviation cabin managers wearing official deep navy and gold Intrega Wings uniforms in the airport lounge"
+              alt="Intrega Wings cabin managers in official uniform"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070F1D]/85 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#102849] dark:lg:to-[#0D1729]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B774]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D08A64]">
                   Intrega Wings Cabin &amp; Ground Hospitality
                 </p>
                 <p className="font-serif text-lg sm:text-xl text-white mt-0.5">
@@ -63,33 +63,34 @@ export const Footer: React.FC = () => {
 
           {/* Interactive 5-Star "Rate our service" Widget */}
           <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8B774]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D08A64]">
               Passenger Feedback
             </p>
-            <h3 className="font-serif text-2xl text-white mt-1">Rate our service</h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              Your impressions help our flight crew and international concierge team uphold
-              five-star standards.
+            <h3 className="font-serif text-2xl text-[#141413] dark:text-[#F2F0E9] mt-1">
+              Rate our service
+            </h3>
+            <p className="text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B] mt-1.5 leading-relaxed">
+              Your impressions help our flight crew and international concierge team maintain
+              reliable cabin standards.
             </p>
 
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-5 p-5 rounded-xl bg-emerald-500/12 border border-emerald-400/30 space-y-2.5"
+                className="mt-5 p-5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/30 space-y-2.5"
               >
-                <div className="flex items-center gap-2 text-emerald-300 text-sm font-semibold">
+                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 text-sm font-semibold">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>Thank you for your {rating}-star rating!</span>
+                  <span>Thank you for your {rating}-star rating.</span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  We deeply appreciate your feedback and look forward to welcoming you aboard
-                  Intrega Wings.
+                <p className="text-xs text-[#575652] dark:text-[#A5A39B] leading-relaxed">
+                  We appreciate your feedback and look forward to welcoming you aboard Intrega Wings.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="text-[11px] font-semibold uppercase tracking-wider text-[#D8B774] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D08A64] hover:underline cursor-pointer"
                 >
                   Update Rating
                 </button>
@@ -114,15 +115,15 @@ export const Footer: React.FC = () => {
                           <Star
                             className={`w-7 h-7 transition-colors ${
                               active
-                                ? 'fill-[#C5A059] text-[#C5A059]'
-                                : 'text-slate-500 hover:text-[#D8B774]'
+                                ? 'fill-[#A85A32] text-[#A85A32] dark:fill-[#D08A64] dark:text-[#D08A64]'
+                                : 'text-[#DCD9D0] dark:text-[#3A3935] hover:text-[#A85A32]'
                             }`}
                           />
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-xs text-[#D8B774] font-medium h-4 mt-1.5">
+                  <p className="text-xs text-[#A85A32] dark:text-[#D08A64] font-medium h-4 mt-1.5">
                     {RATING_LABELS[hoverRating || rating]}
                   </p>
                 </div>
@@ -134,7 +135,7 @@ export const Footer: React.FC = () => {
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     placeholder="Optional short note for our crew..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#071426] dark:bg-[#070F1D] border border-white/15 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-xs sm:text-sm text-[#141413] dark:text-[#F2F0E9] placeholder:text-[#575652] focus:outline-none focus:border-[#A85A32]"
                   />
                 </div>
 
@@ -142,7 +143,7 @@ export const Footer: React.FC = () => {
                   id="submit-service-rating"
                   type="submit"
                   disabled={rating === 0}
-                  className="w-full py-2.5 px-5 rounded-xl bg-[#C5A059] hover:bg-[#D8B774] text-[#070F1D] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-5 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#D08A64] dark:hover:bg-[#DDA07E] text-white dark:text-[#141413] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Submit Rating
                 </button>
@@ -153,7 +154,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Footer Navigation Columns */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#E2DFD7] dark:border-[#2B2A27]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4 space-y-4">
             <Link
@@ -162,36 +163,36 @@ export const Footer: React.FC = () => {
               aria-label="Intrega Wings Home"
               className="inline-block hover:opacity-90 transition-opacity"
             >
-              <BrandLogo inverted />
+              <BrandLogo />
             </Link>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B] leading-relaxed max-w-sm">
               Intrega Wings operates as an official international airline and accredited global air
               agency, uniting flagship long-haul aviation with direct destination access.
             </p>
-            <div className="inline-flex items-center gap-2 text-xs text-[#D8B774] pt-1">
+            <div className="inline-flex items-center gap-2 text-xs text-[#A85A32] dark:text-[#D08A64] pt-1 font-medium">
               <ShieldCheck className="w-4 h-4" />
               <span>IATA Accredited Agency &bull; ISO 27001 Payment Security</span>
             </div>
           </div>
 
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D8B774]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A85A32] dark:text-[#D08A64]">
               Book &amp; Fly
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
-              <li><Link to="/flights" className="hover:text-white transition-colors">International Flights</Link></li>
-              <li><Link to="/tours" className="hover:text-white transition-colors">Tours &amp; Attractions</Link></li>
-              <li><Link to="/my-bookings" className="hover:text-white transition-colors">My Bookings</Link></li>
-              <li><Link to="/profile" className="text-[#D8B774] hover:text-white transition-colors">Traveler Profile</Link></li>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">
+              <li><Link to="/flights" className="hover:text-[#141413] dark:hover:text-white transition-colors">International Flights</Link></li>
+              <li><Link to="/tours" className="hover:text-[#141413] dark:hover:text-white transition-colors">Tours &amp; Expeditions</Link></li>
+              <li><Link to="/my-bookings" className="hover:text-[#141413] dark:hover:text-white transition-colors">My Bookings</Link></li>
+              <li><Link to="/profile" className="text-[#1B365D] dark:text-[#D08A64] font-medium hover:underline transition-colors">Traveler Profile</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D8B774]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A85A32] dark:text-[#D08A64]">
               Settlement &amp; Compliance
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
-              <li>Binance Pay (UID: 570428214)</li>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">
+              <li className="tabular-nums">Binance Pay (UID: 570428214)</li>
               <li>USDT (TRC20 / BEP20), BTC &amp; ETH</li>
               <li>Strict Payment Verification Gate</li>
               <li>Verified PDF E-Ticket Issuance</li>
@@ -199,12 +200,12 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D8B774]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A85A32] dark:text-[#D08A64]">
               Global Support
             </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
-              <li><Link to="/contact" className="hover:text-white transition-colors">24/7 Concierge Desk</Link></li>
-              <li>Zurich &bull; Dubai &bull; Singapore &bull; London</li>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B]">
+              <li><Link to="/contact" className="hover:text-[#141413] dark:hover:text-white transition-colors">24/7 Concierge Desk</Link></li>
+              <li>Dhaka &bull; Dubai &bull; Singapore &bull; London</li>
               <li className="tabular-nums">+41 44 580 92 00</li>
               <li>concierge@intregawings.com</li>
             </ul>
@@ -213,13 +214,13 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div className="border-t border-[#E2DFD7] dark:border-[#2B2A27]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#575652] dark:text-[#A5A39B]">
           <p>&copy; {new Date().getFullYear()} Intrega Wings International Air Agency &amp; Airline. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/flights" className="hover:text-white transition-colors">Conditions of Carriage</Link>
-            <Link to="/contact" className="hover:text-white transition-colors">Partner API Terms</Link>
+            <Link to="/" className="hover:text-[#141413] dark:hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/flights" className="hover:text-[#141413] dark:hover:text-white transition-colors">Conditions of Carriage</Link>
+            <Link to="/contact" className="hover:text-[#141413] dark:hover:text-white transition-colors">Partner API Terms</Link>
           </div>
         </div>
       </div>

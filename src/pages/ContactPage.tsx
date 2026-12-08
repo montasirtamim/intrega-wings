@@ -8,7 +8,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Dedicated Contact Page Header (No Ticketing System) */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] dark:bg-[#070F1D] text-white pt-12 pb-14 border-b border-[#C5A059]/25">
+      <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-14 border-b border-[#C5A059]/25">
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.9 }}

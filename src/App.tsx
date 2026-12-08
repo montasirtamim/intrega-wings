@@ -30,10 +30,10 @@ function GlobalAuthToast() {
           exit={{ opacity: 0, y: -16, scale: 0.98 }}
           transition={{ duration: 0.25 }}
           role="alert"
-          className="fixed top-24 right-4 left-4 sm:left-auto sm:max-w-md z-50 px-4 py-3.5 rounded-xl bg-[#0B1F3A] text-white border border-[#C5A059]/60 shadow-2xl flex items-center justify-between gap-3"
+          className="fixed top-24 right-4 left-4 sm:left-auto sm:max-w-md z-50 px-4 py-3.5 rounded-xl bg-[#1B365D] dark:bg-[#1C1C1A] text-white border border-[#E2DFD7]/30 dark:border-[#2B2A27] shadow-lg flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
-            <Lock className="w-4 h-4 text-[#D8B774] shrink-0" />
+            <Lock className="w-4 h-4 text-[#D08A64] shrink-0" />
             <span>{toastMessage}</span>
           </div>
           <button
@@ -162,7 +162,7 @@ export function App() {
             initial={{ scale: 0.97 }}
             animate={{ scale: introExiting || !showPreloader ? 1 : 0.97 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#070F1D] text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-300"
+            className="min-h-screen flex flex-col bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-[#F2F0E9] transition-colors duration-300"
           >
             <Navbar />
 

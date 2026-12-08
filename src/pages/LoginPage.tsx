@@ -49,7 +49,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-14 bg-[#F8FAFC] dark:bg-[#070D19]">
+    <div className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-14 bg-[#F6F5F0] dark:bg-[#141413]">
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.94 }}
@@ -61,10 +61,10 @@ export const LoginPage: React.FC = () => {
         initial={{ opacity: 0, y: 20, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-[#D4AF37]/25 shadow-2xl overflow-hidden"
+        className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-2xl overflow-hidden"
       >
         {/* Top Luxury Aviation Header */}
-        <div className="px-7 py-7 bg-[#070D19] text-white border-b border-[#D4AF37]/30 text-center space-y-3">
+        <div className="px-7 py-7 bg-[#1B365D] text-white border-b border-[#D4AF37]/30 text-center space-y-3">
           <div className="flex justify-center">
             <Link to="/" aria-label="Intrega Wings Home" className="hover:opacity-90 transition-opacity">
               <BrandLogo inverted compact />
@@ -118,7 +118,7 @@ export const LoginPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="name@domain.com"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
               </div>
             </div>
@@ -143,7 +143,7 @@ export const LoginPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070D19] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
                 />
                 <button
                   type="button"
@@ -168,7 +168,7 @@ export const LoginPage: React.FC = () => {
               </label>
               <Link
                 to="/contact"
-                className="text-[#9E7E3E] dark:text-[#D8B774] hover:underline font-medium"
+                className="text-[#A85A32] dark:text-[#D8B774] hover:underline font-medium"
               >
                 Need assistance?
               </Link>
@@ -179,7 +179,7 @@ export const LoginPage: React.FC = () => {
               type="submit"
               disabled={isSubmitting}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#D4AF37] dark:hover:bg-[#E0BE52] disabled:opacity-70 text-white dark:text-[#070D19] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#D4AF37] dark:hover:bg-[#E0BE52] disabled:opacity-70 text-white dark:text-[#070D19] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -197,7 +197,7 @@ export const LoginPage: React.FC = () => {
             <Link
               to="/signup"
               state={{ from: fromPath }}
-              className="font-semibold text-[#0B1F3A] dark:text-[#D4AF37] hover:underline"
+              className="font-semibold text-[#141413] dark:text-[#D4AF37] hover:underline"
             >
               Create an Account
             </Link>

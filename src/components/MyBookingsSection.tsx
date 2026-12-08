@@ -39,30 +39,30 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
   return (
     <section
       id="my-bookings"
-      className="py-20 bg-[#F1F5F9]/70 dark:bg-[#0A1424] border-y border-[#0B1F3A]/10 dark:border-white/10"
+      className="py-20 bg-[#EFECE4]/70 dark:bg-[#181816] border-y border-[#E2DFD7] dark:border-[#2B2A27]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9E7E3E] dark:text-[#D8B774]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D8B774]">
               Passenger Vault &amp; Verification Ledger
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0B1F3A] dark:text-white mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
               My Bookings &amp; E-Tickets
             </h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md">
-            Every reservation starts in <strong className="text-[#0B1F3A] dark:text-white">PENDING_VERIFICATION</strong>.
+            Every reservation starts in <strong className="text-[#141413] dark:text-white">PENDING_VERIFICATION</strong>.
             Downloadable PDF E-Tickets unlock strictly after payment confirmation.
           </p>
         </div>
 
         {bookings.length === 0 ? (
-          <div className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10 p-12 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#0B1F3A]/6 dark:bg-[#D8B774]/10 text-[#9E7E3E] dark:text-[#D8B774] flex items-center justify-center mx-auto mb-4">
+          <div className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-12 text-center">
+            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#D8B774]/10 text-[#A85A32] dark:text-[#D8B774] flex items-center justify-center mx-auto mb-4">
               <Ticket className="w-7 h-7" />
             </div>
-            <h3 className="font-serif text-xl text-[#0B1F3A] dark:text-white">
+            <h3 className="font-serif text-xl text-[#141413] dark:text-white">
               No Reservations Yet
             </h3>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
@@ -71,7 +71,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
             </p>
             <a
               href="#flights"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#0B1F3A] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#1B365D] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider"
             >
               <Plane className="w-3.5 h-3.5" />
               Browse International Flights
@@ -88,7 +88,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 overflow-hidden shadow-sm flex flex-col justify-between"
+                  className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm flex flex-col justify-between"
                 >
                   {/* Top Status Bar */}
                   <div
@@ -113,10 +113,10 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                   <div className="p-5 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D8B774]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D8B774]">
                           {booking.flight.airline} &bull; {booking.flight.flightNumber}
                         </p>
-                        <h3 className="font-serif text-2xl text-[#0B1F3A] dark:text-white mt-0.5">
+                        <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
                           {booking.flight.origin.code} &rarr; {booking.flight.destination.code}
                         </h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -125,7 +125,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-display text-lg font-bold text-[#0B1F3A] dark:text-white tabular-nums">
+                        <p className="font-display text-lg font-bold text-[#141413] dark:text-white tabular-nums">
                           {formatPrice(booking.totalPriceUsd, currency)}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -134,16 +134,16 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#070F1D] border border-[#0B1F3A]/8 dark:border-white/8 text-xs">
+                    <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-white/8 text-xs">
                       <div>
                         <p className="text-slate-500">Passenger</p>
-                        <p className="font-semibold text-[#0B1F3A] dark:text-white mt-0.5">
+                        <p className="font-semibold text-[#141413] dark:text-white mt-0.5">
                           {booking.primaryPassenger.firstName} {booking.primaryPassenger.lastName}
                         </p>
                       </div>
                       <div>
                         <p className="text-slate-500">Payment Ref ({booking.payment.method.replace('_', ' ')})</p>
-                        <p className="font-mono text-[#0B1F3A] dark:text-slate-200 mt-0.5 truncate">
+                        <p className="font-mono text-[#141413] dark:text-slate-200 mt-0.5 truncate">
                           {booking.payment.txId}
                         </p>
                       </div>
@@ -151,7 +151,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                   </div>
 
                   {/* Action Footer */}
-                  <div className="px-5 py-4 bg-[#F8FAFC]/80 dark:bg-[#0B1628] border-t border-[#0B1F3A]/8 dark:border-white/8 flex flex-wrap items-center justify-between gap-3">
+                  <div className="px-5 py-4 bg-[#F6F5F0]/80 dark:bg-[#141413] border-t border-[#E2DFD7] dark:border-white/8 flex flex-wrap items-center justify-between gap-3">
                     {isConfirmed ? (
                       <>
                         <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
@@ -177,7 +177,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenVerification(booking)}
-                          className="px-4 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider cursor-pointer"
                         >
                           Open Verification Gate
                         </button>

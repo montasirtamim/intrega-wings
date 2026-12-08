@@ -203,19 +203,19 @@ export const ProfilePage: React.FC = () => {
   const inputClass = (editable: boolean) =>
     `w-full px-3.5 py-2.5 rounded-xl border text-sm transition-colors ${
       editable
-        ? 'border-[#0B1F3A]/20 dark:border-white/20 bg-white dark:bg-[#070D19] text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]'
-        : 'border-[#0B1F3A]/10 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0A1322] text-slate-700 dark:text-slate-200 cursor-default'
+        ? 'border-[#DCD9D0] dark:border-white/20 bg-white dark:bg-[#141413] text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]'
+        : 'border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#0A1322] text-slate-700 dark:text-slate-200 cursor-default'
     }`;
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] bg-[#F8FAFC] dark:bg-[#070D19] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-5rem)] bg-[#F6F5F0] dark:bg-[#141413] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
         {/* Top Onboarding / Save Banners */}
         {locationState?.justSignedUp && !savedNotice && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-4 rounded-xl bg-[#0B1F3A] text-white border border-[#C5A059]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="p-4 rounded-xl bg-[#1B365D] text-white border border-[#C5A059]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 text-xs sm:text-sm">
               <ShieldCheck className="w-5 h-5 text-[#D8B774] shrink-0" />
@@ -261,7 +261,7 @@ export const ProfilePage: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl bg-[#0B1F3A] dark:bg-[#0D1729] text-white border border-[#C5A059]/35 overflow-hidden shadow-xl"
+          className="rounded-2xl bg-[#1B365D] dark:bg-[#1C1C1A] text-white border border-[#C5A059]/35 overflow-hidden shadow-xl"
         >
           <div className="px-6 sm:px-8 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-[#071426]/60">
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8B774]">
@@ -304,7 +304,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-label="Upload profile photo"
-                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white text-[#0B1F3A] border border-[#0B1F3A]/20 shadow-md flex items-center justify-center hover:bg-[#D8B774] transition-colors cursor-pointer"
+                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white text-[#141413] border border-[#DCD9D0] shadow-md flex items-center justify-center hover:bg-[#D8B774] transition-colors cursor-pointer"
                 >
                   <Camera className="w-3.5 h-3.5" />
                 </button>
@@ -369,14 +369,14 @@ export const ProfilePage: React.FC = () => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 p-6 sm:p-7 space-y-5"
+              className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-7 space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
+              <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E7E3E] dark:text-[#D8B774]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85A32] dark:text-[#D8B774]">
                     01 &bull; Identity
                   </p>
-                  <h2 className="font-serif text-xl font-medium text-[#0B1F3A] dark:text-white mt-0.5">
+                  <h2 className="font-serif text-xl font-medium text-[#141413] dark:text-white mt-0.5">
                     Personal Details
                   </h2>
                 </div>
@@ -489,14 +489,14 @@ export const ProfilePage: React.FC = () => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 p-6 sm:p-7 space-y-5"
+              className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-7 space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
+              <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E7E3E] dark:text-[#D8B774]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85A32] dark:text-[#D8B774]">
                     02 &bull; Flight Manifest
                   </p>
-                  <h2 className="font-serif text-xl font-medium text-[#0B1F3A] dark:text-white mt-0.5">
+                  <h2 className="font-serif text-xl font-medium text-[#141413] dark:text-white mt-0.5">
                     Aviation &amp; Passport Details
                   </h2>
                 </div>
@@ -581,8 +581,8 @@ export const ProfilePage: React.FC = () => {
                           onClick={() => setSeatPreference(seat)}
                           className={`py-2.5 px-2 rounded-xl border text-xs font-semibold transition-colors ${
                             active
-                              ? 'border-[#C5A059] bg-[#C5A059]/15 text-[#0B1F3A] dark:text-[#D8B774]'
-                              : 'border-[#0B1F3A]/12 dark:border-white/12 text-slate-500 dark:text-slate-400'
+                              ? 'border-[#C5A059] bg-[#C5A059]/15 text-[#141413] dark:text-[#D8B774]'
+                              : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-500 dark:text-slate-400'
                           } ${isEditing ? 'cursor-pointer hover:border-[#C5A059]/60' : 'cursor-default'}`}
                         >
                           {seat}
@@ -601,7 +601,7 @@ export const ProfilePage: React.FC = () => {
                 type="button"
                 whileTap={{ scale: 0.98 }}
                 onClick={handleCancel}
-                className="px-5 py-3 rounded-xl border border-[#0B1F3A]/20 dark:border-white/20 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-5 py-3 rounded-xl border border-[#DCD9D0] dark:border-white/20 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:border-slate-400 inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
                 <span>Cancel</span>
@@ -610,7 +610,7 @@ export const ProfilePage: React.FC = () => {
                 id="save-profile-btn"
                 type="submit"
                 whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Changes</span>

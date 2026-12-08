@@ -51,14 +51,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
         <span
           className={`font-serif font-semibold tracking-[0.14em] ${
             compact ? 'text-base' : 'text-lg sm:text-xl'
-          } ${inverted ? 'text-white' : 'text-[#0B1F3A] dark:text-[#F8FAFC]'}`}
+          } ${inverted ? 'text-white' : 'text-[#141413] dark:text-[#F8FAFC]'}`}
         >
           INTREGA WINGS
         </span>
         {!compact && (
           <span
             className={`text-[10px] uppercase tracking-[0.26em] font-medium mt-1 ${
-              inverted ? 'text-[#D8B774]' : 'text-[#9E7E3E] dark:text-[#D8B774]'
+              inverted ? 'text-[#D8B774]' : 'text-[#A85A32] dark:text-[#D8B774]'
             }`}
           >
             International Air Agency

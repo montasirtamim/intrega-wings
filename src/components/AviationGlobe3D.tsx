@@ -60,29 +60,29 @@ interface Palette {
 function getPalette(theme: ThemeMode): Palette {
   if (theme === 'dark') {
     return {
-      coreColor: 0x061326,
-      wireColor: 0x264873,
-      wireOpacity: 0.24,
-      dotColor: 0x94b8e0,
-      arcColor: 0xeab308, // Champagne gold
-      arcOpacity: 0.52,
-      jetColor: 0xfef08a,
-      trailColor: 0xeab308,
+      coreColor: 0x181816,
+      wireColor: 0x3a3935,
+      wireOpacity: 0.34,
+      dotColor: 0xa5a39b,
+      arcColor: 0xd08a64, // Warm terracotta
+      arcOpacity: 0.62,
+      jetColor: 0xf4f3ee,
+      trailColor: 0xd08a64,
       beaconColor: 0xeab308,
-      atmosphereColor: new THREE.Color(0xd8b774),
+      atmosphereColor: new THREE.Color(0xd08a64),
     };
   }
   return {
-    coreColor: 0x0f2b52,
-    wireColor: 0x38bdf8, // Crisp sky-blue grid
-    wireOpacity: 0.34,
-    dotColor: 0x7dd3fc,
-    arcColor: 0xf59e0b, // Rich amber-gold routes
-    arcOpacity: 0.65,
-    jetColor: 0xfef3c7,
-    trailColor: 0xf59e0b,
-    beaconColor: 0xfbbf24,
-    atmosphereColor: new THREE.Color(0x60a5fa),
+    coreColor: 0x1b365d, // Classic aviation navy
+    wireColor: 0x6483ab,
+    wireOpacity: 0.32,
+    dotColor: 0xd6e1ef,
+    arcColor: 0xd97745, // Warm terracotta-amber routes
+    arcOpacity: 0.72,
+    jetColor: 0xf6f5f0,
+    trailColor: 0xd97745,
+    beaconColor: 0xeab308,
+    atmosphereColor: new THREE.Color(0x94b8e0),
   };
 }
 

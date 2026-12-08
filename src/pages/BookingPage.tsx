@@ -299,7 +299,7 @@ export const BookingPage: React.FC = () => {
   if (!activeFlight) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-5">
-        <h1 className="font-serif text-3xl text-[#0B1F3A] dark:text-white">
+        <h1 className="font-serif text-3xl text-[#141413] dark:text-white">
           No Flight Selected
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -307,7 +307,7 @@ export const BookingPage: React.FC = () => {
         </p>
         <Link
           to="/flights"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0B1F3A] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1B365D] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider"
         >
           <Plane className="w-4 h-4" />
           Browse Flights
@@ -422,7 +422,7 @@ export const BookingPage: React.FC = () => {
   return (
     <div className="min-h-screen pb-20">
       {/* Page Header */}
-      <section className="bg-[#0B1F3A] dark:bg-[#070F1D] text-white py-10 border-b border-[#C5A059]/25">
+      <section className="bg-[#1B365D] dark:bg-[#141413] text-white py-10 border-b border-[#C5A059]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <button
             type="button"
@@ -497,11 +497,11 @@ export const BookingPage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 onSubmit={handleStep1Next}
-                className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 p-6 sm:p-8 space-y-6"
+                className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-8 space-y-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                   <div>
-                    <h2 className="font-serif text-2xl text-[#0B1F3A] dark:text-white">
+                    <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
                       Step 1: Passenger &amp; Passport Details
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -512,7 +512,7 @@ export const BookingPage: React.FC = () => {
                     <Link
                       to="/login"
                       state={{ from: location.pathname }}
-                      className="text-xs font-semibold text-[#9E7E3E] dark:text-[#D8B774] hover:underline"
+                      className="text-xs font-semibold text-[#A85A32] dark:text-[#D8B774] hover:underline"
                     >
                       Have an account? Sign in to auto-fill &rarr;
                     </Link>
@@ -531,7 +531,7 @@ export const BookingPage: React.FC = () => {
                       value={passenger.firstName}
                       onChange={(e) => setPassenger({ ...passenger, firstName: e.target.value })}
                       placeholder="e.g., Elena"
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                     />
                   </div>
                   <div>
@@ -545,7 +545,7 @@ export const BookingPage: React.FC = () => {
                       value={passenger.lastName}
                       onChange={(e) => setPassenger({ ...passenger, lastName: e.target.value })}
                       placeholder="e.g., Lindqvist"
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                     />
                   </div>
                   <div>
@@ -559,7 +559,7 @@ export const BookingPage: React.FC = () => {
                       value={passenger.email}
                       onChange={(e) => setPassenger({ ...passenger, email: e.target.value })}
                       placeholder="elena@example.com"
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                     />
                   </div>
                   <div>
@@ -575,7 +575,7 @@ export const BookingPage: React.FC = () => {
                         setPassenger({ ...passenger, passportNumber: e.target.value.toUpperCase() })
                       }
                       placeholder="e.g., GBR8492014"
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059] uppercase"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059] uppercase"
                     />
                   </div>
                   <div>
@@ -587,7 +587,7 @@ export const BookingPage: React.FC = () => {
                       value={passenger.phone}
                       onChange={(e) => setPassenger({ ...passenger, phone: e.target.value })}
                       placeholder="+44 20 7946 0192"
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                     />
                   </div>
                   <div>
@@ -598,7 +598,7 @@ export const BookingPage: React.FC = () => {
                       type="text"
                       value={passenger.nationality}
                       onChange={(e) => setPassenger({ ...passenger, nationality: e.target.value })}
-                      className="w-full px-3.5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-[#F8FAFC] dark:bg-[#070F1D] text-sm text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                     />
                   </div>
                 </div>
@@ -607,7 +607,7 @@ export const BookingPage: React.FC = () => {
                   <button
                     id="booking-step1-next"
                     type="submit"
-                    className="px-7 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider cursor-pointer"
+                    className="px-7 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider cursor-pointer"
                   >
                     Continue to Seat &amp; Add-ons
                   </button>
@@ -620,10 +620,10 @@ export const BookingPage: React.FC = () => {
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 p-6 sm:p-8 space-y-8"
+                className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-8 space-y-8"
               >
-                <div className="border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
-                  <h2 className="font-serif text-2xl text-[#0B1F3A] dark:text-white">
+                <div className="border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
+                  <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
                     Step 2: Cabin Seat &amp; Journey Add-ons
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -635,7 +635,7 @@ export const BookingPage: React.FC = () => {
                 {/* Visual Cabin Seat Picker */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-[#D8B774]">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#141413] dark:text-[#D8B774]">
                       <Armchair className="w-4 h-4" />
                       Selected Seat: {selectedSeat}
                     </span>
@@ -652,7 +652,7 @@ export const BookingPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#070F1D] border border-[#0B1F3A]/10 dark:border-white/10 overflow-x-auto">
+                  <div className="p-5 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-x-auto">
                     <div className="space-y-2.5 min-w-[280px] max-w-md mx-auto">
                       {seatConfig.rows.map((row) => (
                         <div key={row} className="flex items-center justify-center gap-2">
@@ -673,7 +673,7 @@ export const BookingPage: React.FC = () => {
                                       ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                                       : isSelected
                                         ? 'bg-[#C5A059] text-[#070F1D] shadow-md scale-105 cursor-pointer'
-                                        : 'bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/15 dark:border-white/15 text-[#0B1F3A] dark:text-slate-200 hover:border-[#C5A059] cursor-pointer'
+                                        : 'bg-white dark:bg-[#1C1C1A] border border-[#DCD9D0] dark:border-[#2B2A27] text-[#141413] dark:text-slate-200 hover:border-[#C5A059] cursor-pointer'
                                   }`}
                                 >
                                   {code}
@@ -707,16 +707,16 @@ export const BookingPage: React.FC = () => {
                         className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                           extraBaggageKg === bag.kg
                             ? 'border-[#C5A059] bg-[#C5A059]/10'
-                            : 'border-[#0B1F3A]/12 dark:border-white/10 hover:border-[#C5A059]/50'
+                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#C5A059]/50'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <Luggage className="w-4 h-4 text-[#C5A059]" />
-                          <span className="text-xs font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums">
+                          <span className="text-xs font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
                             {bag.price === 0 ? 'Included' : `+${formatPrice(bag.price, currency)}`}
                           </span>
                         </div>
-                        <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white mt-2">
+                        <p className="text-sm font-semibold text-[#141413] dark:text-white mt-2">
                           {bag.label}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -733,11 +733,11 @@ export const BookingPage: React.FC = () => {
                       className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                         loungeAccess
                           ? 'border-[#C5A059] bg-[#C5A059]/10'
-                          : 'border-[#0B1F3A]/12 dark:border-white/10 hover:border-[#C5A059]/50'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#C5A059]/50'
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white inline-flex items-center gap-1.5">
+                        <p className="text-sm font-semibold text-[#141413] dark:text-white inline-flex items-center gap-1.5">
                           <Award className="w-4 h-4 text-[#C5A059]" />
                           Intrega Horizon Lounge Pass
                         </p>
@@ -745,7 +745,7 @@ export const BookingPage: React.FC = () => {
                           Fine dining, showers &amp; quiet workspaces
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums shrink-0">
+                      <span className="text-xs font-bold text-[#141413] dark:text-[#D8B774] tabular-nums shrink-0">
                         +{formatPrice(65, currency)}
                       </span>
                     </button>
@@ -756,18 +756,18 @@ export const BookingPage: React.FC = () => {
                       className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                         priorityBoarding
                           ? 'border-[#C5A059] bg-[#C5A059]/10'
-                          : 'border-[#0B1F3A]/12 dark:border-white/10 hover:border-[#C5A059]/50'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#C5A059]/50'
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white">
+                        <p className="text-sm font-semibold text-[#141413] dark:text-white">
                           Priority Fast-Track Boarding
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                           Dedicated security &amp; Zone 1 boarding
                         </p>
                       </div>
-                      <span className="text-xs font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums shrink-0">
+                      <span className="text-xs font-bold text-[#141413] dark:text-[#D8B774] tabular-nums shrink-0">
                         +{formatPrice(28, currency)}
                       </span>
                     </button>
@@ -778,7 +778,7 @@ export const BookingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="px-5 py-2.5 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer"
                   >
                     Back
                   </button>
@@ -789,7 +789,7 @@ export const BookingPage: React.FC = () => {
                       setStep(3);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="px-7 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider cursor-pointer"
+                    className="px-7 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider cursor-pointer"
                   >
                     Proceed to Binance Pay / Crypto Checkout
                   </button>
@@ -802,12 +802,12 @@ export const BookingPage: React.FC = () => {
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 p-6 sm:p-8 space-y-6"
+                className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-8 space-y-6"
               >
                 {!paymentSubmitted ? (
                   <form onSubmit={handleSubmitPendingPayment} className="space-y-6">
-                    <div className="border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
-                      <h2 className="font-serif text-2xl text-[#0B1F3A] dark:text-white">
+                    <div className="border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
+                      <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
                         Step 3: Binance Pay &amp; Crypto Settlement
                       </h2>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -825,8 +825,8 @@ export const BookingPage: React.FC = () => {
                           onClick={() => setSelectedMethod(m.id)}
                           className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                             selectedMethod === m.id
-                              ? 'border-[#C5A059] bg-[#C5A059]/12 text-[#0B1F3A] dark:text-white'
-                              : 'border-[#0B1F3A]/12 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-[#C5A059]/50'
+                              ? 'border-[#C5A059] bg-[#C5A059]/12 text-[#141413] dark:text-white'
+                              : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#C5A059]/50'
                           }`}
                         >
                           <p className="text-xs font-bold">{m.label}</p>
@@ -836,7 +836,7 @@ export const BookingPage: React.FC = () => {
                     </div>
 
                     {/* QR + UID + Live Binance Launcher */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#070F1D] border border-[#0B1F3A]/12 dark:border-[#D8B774]/20">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27]">
                       <div className="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-3 border border-slate-200">
                         {selectedMethod === 'BINANCE_PAY' ? (
                           <img
@@ -866,14 +866,14 @@ export const BookingPage: React.FC = () => {
                             <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               Exact Amount Due
                             </p>
-                            <p className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums">
+                            <p className="font-display text-2xl sm:text-3xl font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
                               {cryptoAmount} {methodMeta.symbol}
                             </p>
                             <p className="text-xs text-slate-500 dark:text-slate-400">
                               Equivalent to {formatPrice(grandTotalUsd, currency)} ({orderRef})
                             </p>
                           </div>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-[#D8B774] text-xs font-bold tabular-nums">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B365D] text-[#D8B774] text-xs font-bold tabular-nums">
                             <Clock className="w-3.5 h-3.5" />
                             {minutesStr}:{secsStr}
                           </div>
@@ -884,13 +884,13 @@ export const BookingPage: React.FC = () => {
                             {methodMeta.targetLabel}
                           </p>
                           <div className="flex items-center gap-2">
-                            <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 text-sm font-mono font-bold text-[#0B1F3A] dark:text-[#D8B774] break-all">
+                            <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#D8B774] break-all">
                               {methodMeta.depositTarget}
                             </code>
                             <button
                               type="button"
                               onClick={handleCopyTarget}
-                              className="px-3 py-2.5 rounded-lg border border-[#0B1F3A]/15 dark:border-[#D8B774]/25 bg-white dark:bg-[#111C2E] text-xs font-semibold text-[#0B1F3A] dark:text-[#D8B774] hover:border-[#C5A059] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                              className="px-3 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#D8B774] hover:border-[#C5A059] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                             >
                               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                               {copied ? 'Copied' : 'Copy UID'}
@@ -901,7 +901,7 @@ export const BookingPage: React.FC = () => {
                         {selectedMethod === 'BINANCE_PAY' && (
                           <div className="p-3.5 rounded-xl bg-[#FCD535]/15 dark:bg-[#FCD535]/10 border border-[#FCD535]/50 space-y-2.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-[#FCD535]">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#141413] dark:text-[#FCD535]">
                                 Live Binance Pay Checkout
                               </span>
                               <span className="text-[11px] font-mono text-slate-600 dark:text-slate-300">
@@ -915,7 +915,7 @@ export const BookingPage: React.FC = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setBinanceLaunched(true)}
-                                className="flex-1 min-w-[180px] px-4 py-2.5 rounded-lg bg-[#FCD535] hover:bg-[#f0c71e] text-[#0B1F3A] text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+                                className="flex-1 min-w-[180px] px-4 py-2.5 rounded-lg bg-[#FCD535] hover:bg-[#f0c71e] text-[#141413] text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
                               >
                                 <span>Open Live Binance Pay</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -924,7 +924,7 @@ export const BookingPage: React.FC = () => {
                                 id="open-live-binance-app"
                                 href={BINANCE_APP_DEEP_LINK}
                                 onClick={() => setBinanceLaunched(true)}
-                                className="px-3.5 py-2.5 rounded-lg border border-[#0B1F3A]/20 dark:border-[#FCD535]/40 bg-white dark:bg-[#111C2E] text-[#0B1F3A] dark:text-[#FCD535] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:border-[#FCD535] transition-colors"
+                                className="px-3.5 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#FCD535]/40 bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#FCD535] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:border-[#FCD535] transition-colors"
                               >
                                 <Smartphone className="w-3.5 h-3.5" />
                                 <span>Binance App</span>
@@ -953,7 +953,7 @@ export const BookingPage: React.FC = () => {
                             value={txIdInput}
                             onChange={(e) => setTxIdInput(e.target.value)}
                             placeholder="e.g., BNP-20261125-8841 or 0x9f3a84..."
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-white dark:bg-[#111C2E] text-sm font-mono text-[#0B1F3A] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-sm font-mono text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
                           />
                         </div>
                       </div>
@@ -963,14 +963,14 @@ export const BookingPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="px-5 py-2.5 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer"
                       >
                         Back
                       </button>
                       <button
                         id="submit-pending-payment-btn"
                         type="submit"
-                        className="px-6 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                        className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
                       >
                         <Wallet className="w-4 h-4" />
                         Submit Payment Reference (Pending Verification)
@@ -979,7 +979,7 @@ export const BookingPage: React.FC = () => {
                   </form>
                 ) : activeBooking && activeBooking.status === 'PENDING_VERIFICATION' ? (
                   <div className="space-y-6">
-                    <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#070F1D] border border-amber-400/50 space-y-4">
+                    <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-amber-400/50 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-600 dark:text-amber-400">
@@ -989,7 +989,7 @@ export const BookingPage: React.FC = () => {
                             <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300">
                               STATUS: PENDING_VERIFICATION
                             </span>
-                            <h3 className="font-serif text-2xl text-[#0B1F3A] dark:text-white mt-0.5">
+                            <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
                               Waiting for Payment Detection...
                             </h3>
                           </div>
@@ -998,39 +998,39 @@ export const BookingPage: React.FC = () => {
                           <p className="text-[11px] uppercase tracking-wider text-slate-500">
                             Verification Window
                           </p>
-                          <p className="font-mono text-lg font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums">
+                          <p className="font-mono text-lg font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
                             {minutesStr}:{secsStr}
                           </p>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#0B1F3A]/10 dark:border-white/10 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E2DFD7] dark:border-[#2B2A27] text-xs">
                         <div>
                           <p className="text-slate-500">PNR Hold Reference</p>
-                          <p className="font-mono font-bold text-[#0B1F3A] dark:text-white mt-0.5">
+                          <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5">
                             {activeBooking.pnr}
                           </p>
                         </div>
                         <div>
                           <p className="text-slate-500">Submitted TxID</p>
-                          <p className="font-mono font-bold text-[#0B1F3A] dark:text-white mt-0.5 truncate">
+                          <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5 truncate">
                             {activeBooking.payment.txId}
                           </p>
                         </div>
                         <div>
                           <p className="text-slate-500">Expected Deposit</p>
-                          <p className="font-mono font-bold text-[#0B1F3A] dark:text-[#D8B774] mt-0.5">
+                          <p className="font-mono font-bold text-[#141413] dark:text-[#D8B774] mt-0.5">
                             {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-[#2B2A27] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
                         <Lock className="w-5 h-5 text-slate-400 shrink-0" />
                         <div>
-                          <p className="font-semibold text-[#0B1F3A] dark:text-white">
+                          <p className="font-semibold text-[#141413] dark:text-white">
                             E-Ticket PDF Generation is Locked
                           </p>
                           <p>
@@ -1050,7 +1050,7 @@ export const BookingPage: React.FC = () => {
 
                     <div className="p-5 rounded-2xl border border-dashed border-[#C5A059] bg-[#C5A059]/8 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9E7E3E] dark:text-[#D8B774]">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A85A32] dark:text-[#D8B774]">
                           Verification Trigger (Frontend Webhook Simulator)
                         </p>
                         <span className="text-[10px] font-mono text-slate-500">
@@ -1068,7 +1068,7 @@ export const BookingPage: React.FC = () => {
                           type="button"
                           disabled={isVerifying}
                           onClick={handleSimulateWebhookVerification}
-                          className="px-6 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                          className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           {isVerifying
@@ -1077,7 +1077,7 @@ export const BookingPage: React.FC = () => {
                         </button>
                         <Link
                           to="/my-bookings"
-                          className="px-5 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
+                          className="px-5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
                         >
                           View Pending in My Bookings
                         </Link>
@@ -1095,7 +1095,7 @@ export const BookingPage: React.FC = () => {
                           <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-600 text-white">
                             STATUS: CONFIRMED &bull; PAYMENT VERIFIED
                           </span>
-                          <h3 className="font-serif text-2xl text-[#0B1F3A] dark:text-white mt-1">
+                          <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-1">
                             Your Intrega Wings E-Ticket is Issued
                           </h3>
                         </div>
@@ -1104,20 +1104,20 @@ export const BookingPage: React.FC = () => {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-emerald-200 dark:border-emerald-500/20 text-xs">
                         <div>
                           <p className="text-slate-500">PNR Code</p>
-                          <p className="font-mono font-bold text-base text-[#0B1F3A] dark:text-white">
+                          <p className="font-mono font-bold text-base text-[#141413] dark:text-white">
                             {activeBooking.pnr}
                           </p>
                         </div>
                         <div>
                           <p className="text-slate-500">Passenger</p>
-                          <p className="font-semibold text-[#0B1F3A] dark:text-white">
+                          <p className="font-semibold text-[#141413] dark:text-white">
                             {activeBooking.primaryPassenger.firstName}{' '}
                             {activeBooking.primaryPassenger.lastName}
                           </p>
                         </div>
                         <div>
                           <p className="text-slate-500">Seat</p>
-                          <p className="font-bold text-[#0B1F3A] dark:text-white">
+                          <p className="font-bold text-[#141413] dark:text-white">
                             {activeBooking.seatNumber} ({activeBooking.flight.cabinClass})
                           </p>
                         </div>
@@ -1133,7 +1133,7 @@ export const BookingPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <Link
                         to="/my-bookings"
-                        className="px-6 py-3 rounded-xl border border-[#0B1F3A]/15 dark:border-[#D8B774]/30 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-[#D8B774] hover:border-[#C5A059]"
+                        className="px-6 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#D8B774]/30 text-xs font-bold uppercase tracking-wider text-[#141413] dark:text-[#D8B774] hover:border-[#C5A059]"
                       >
                         View in My Bookings
                       </Link>
@@ -1159,13 +1159,13 @@ export const BookingPage: React.FC = () => {
             initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, delay: 0.12 }}
-            className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-[#D8B774]/20 p-6 space-y-5 lg:sticky lg:top-24"
+            className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 space-y-5 lg:sticky lg:top-24"
           >
-            <div className="border-b border-[#0B1F3A]/10 dark:border-white/10 pb-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E7E3E] dark:text-[#D8B774]">
+            <div className="border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85A32] dark:text-[#D8B774]">
                 Itinerary Summary
               </p>
-              <h3 className="font-serif text-2xl text-[#0B1F3A] dark:text-white mt-1">
+              <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-1">
                 {activeFlight.origin.code} &rarr; {activeFlight.destination.code}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1176,52 +1176,52 @@ export const BookingPage: React.FC = () => {
             <div className="space-y-2.5 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Carrier</span>
-                <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                <span className="font-semibold text-[#141413] dark:text-white">
                   {activeFlight.airline} ({activeFlight.flightNumber})
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Departure</span>
-                <span className="font-semibold text-[#0B1F3A] dark:text-white tabular-nums">
+                <span className="font-semibold text-[#141413] dark:text-white tabular-nums">
                   {activeFlight.departureDate} &bull; {activeFlight.departureTime}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Duration</span>
-                <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                <span className="font-semibold text-[#141413] dark:text-white">
                   {formatDuration(activeFlight.durationMinutes)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Cabin &amp; Seat</span>
-                <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                <span className="font-semibold text-[#141413] dark:text-white">
                   {activeFlight.cabinClass} &bull; {selectedSeat}
                 </span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#0B1F3A]/10 dark:border-white/10 space-y-2 text-xs">
+            <div className="pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">
                   Base Fare ({totalPassengers} pax)
                 </span>
-                <span className="font-semibold text-[#0B1F3A] dark:text-white tabular-nums">
+                <span className="font-semibold text-[#141413] dark:text-white tabular-nums">
                   {formatPrice(baseFareTotalUsd, currency)}
                 </span>
               </div>
               {addOnsTotalUsd > 0 && (
                 <div className="flex justify-between">
                   <span className="text-slate-500">Seat / Baggage / Lounge Add-ons</span>
-                  <span className="font-semibold text-[#0B1F3A] dark:text-white tabular-nums">
+                  <span className="font-semibold text-[#141413] dark:text-white tabular-nums">
                     +{formatPrice(addOnsTotalUsd, currency)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between items-baseline pt-3 border-t border-[#0B1F3A]/10 dark:border-white/10">
-                <span className="font-bold uppercase tracking-wider text-[#0B1F3A] dark:text-white">
+              <div className="flex justify-between items-baseline pt-3 border-t border-[#E2DFD7] dark:border-[#2B2A27]">
+                <span className="font-bold uppercase tracking-wider text-[#141413] dark:text-white">
                   Total Payable
                 </span>
-                <span className="font-display text-2xl font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums">
+                <span className="font-display text-2xl font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
                   {formatPrice(grandTotalUsd, currency)}
                 </span>
               </div>
