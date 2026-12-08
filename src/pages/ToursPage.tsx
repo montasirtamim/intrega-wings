@@ -36,7 +36,7 @@ const HERO_PILLARS: Array<{
     subtitle: 'Sajek & Chittagong Ridges',
     category: 'Hills & Peaks',
     image: `${import.meta.env.BASE_URL}images/spot-sajek-valley.jpg`,
-    offsetClass: 'md:translate-y-8',
+    offsetClass: 'md:translate-y-7',
   },
   {
     num: '02',
@@ -44,7 +44,7 @@ const HERO_PILLARS: Array<{
     subtitle: "Cox's Bazar & Coral Islands",
     category: 'Sea & Islands',
     image: `${import.meta.env.BASE_URL}images/spot-coxs-bazar.jpg`,
-    offsetClass: 'md:-translate-y-4',
+    offsetClass: 'md:-translate-y-3',
   },
   {
     num: '03',
@@ -52,7 +52,7 @@ const HERO_PILLARS: Array<{
     subtitle: 'Sundarbans & Sylhet Canopy',
     category: 'Forest & Nature',
     image: `${import.meta.env.BASE_URL}images/spot-sundarbans.jpg`,
-    offsetClass: 'md:translate-y-10',
+    offsetClass: 'md:translate-y-9',
   },
 ];
 
@@ -74,12 +74,12 @@ const pillarGridVariants = {
 };
 
 const pillarItemVariants = {
-  hidden: { opacity: 0, y: 48 },
+  hidden: { opacity: 0, y: 44 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.8,
+      duration: 0.78,
       ease: AVIATION_EASE,
     },
   },
@@ -180,51 +180,70 @@ export const ToursPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#070D19]">
-      {/* 1. Full-Bleed Dark Staggered 3-Pillar Hero Showcase */}
-      <section className="relative min-h-[88vh] bg-[#070B12] text-white overflow-hidden flex flex-col justify-between pt-12 pb-10 border-b border-[#C5A059]/25">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 75% 55% at 50% 45%, rgba(197,160,89,0.09) 0%, rgba(7,11,18,0.92) 70%, #070B12 100%)',
-          }}
-        />
+    <div className="relative min-h-screen bg-[#F6F5F0] dark:bg-[#161615] text-[#141413] dark:text-[#F4F3EE] transition-colors duration-300">
+      {/* Ultra-fine editorial paper/linen texture overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E\")",
+        }}
+      />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center">
-          {/* 3 Staggered Vertical Pillars */}
+      {/* 1. Editorial Daylight Staggered 3-Pillar Hero Showcase */}
+      <section className="relative z-10 border-b border-[#E2E0D8] dark:border-[#262624] pt-10 sm:pt-14 pb-12 sm:pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Editorial Top Rule */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: AVIATION_EASE }}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-8 sm:mb-10 border-b border-[#E2E0D8] dark:border-[#262624]"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#A85A32] dark:text-[#D08A64]">
+              Intrega Wings Expeditions
+            </p>
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#5C5B57] dark:text-[#A5A39B] tabular-nums">
+              Vol. IV &middot; Seasonal Flight &amp; Ground Editions
+            </p>
+          </motion.div>
+
+          {/* 3 Staggered Editorial Expedition Plates */}
           <motion.div
             variants={pillarGridVariants}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 items-center"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-start pb-6 md:pb-10"
           >
             {HERO_PILLARS.map((pillar) => (
               <motion.button
                 key={pillar.num}
                 type="button"
                 variants={pillarItemVariants}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.985 }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => scrollToCatalog(pillar.category)}
-                className={`group relative h-64 sm:h-80 md:h-[420px] w-full rounded-2xl overflow-hidden border border-white/15 hover:border-[#C5A059]/70 transition-colors text-left cursor-pointer ${pillar.offsetClass}`}
+                className={`group w-full rounded-xl overflow-hidden bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624] hover:border-[#A85A32] dark:hover:border-[#D08A64] transition-colors text-left cursor-pointer ${pillar.offsetClass}`}
               >
-                <img
-                  src={pillar.image}
-                  alt={pillar.subtitle}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-75 group-hover:opacity-90"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B12] via-[#070B12]/40 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-[11px] font-mono tracking-[0.26em] text-[#D8B774] uppercase">
-                    {pillar.num} &middot; {pillar.label}
-                  </p>
-                  <p className="font-serif text-xl sm:text-2xl text-white mt-1">
-                    {pillar.subtitle}
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300 group-hover:text-[#D8B774] transition-colors">
-                    <span>Filter Packages</span>
+                <div className="relative h-56 sm:h-64 md:h-72 overflow-hidden border-b border-[#E2E0D8] dark:border-[#262624]">
+                  <img
+                    src={pillar.image}
+                    alt={pillar.subtitle}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-mono tracking-[0.24em] text-[#A85A32] dark:text-[#D08A64] uppercase">
+                      {pillar.num} &middot; {pillar.label}
+                    </p>
+                    <p className="font-serif text-xl text-[#141413] dark:text-[#F4F3EE] mt-1">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1E3A5F] dark:text-[#D08A64] shrink-0 pb-1">
+                    <span>Filter</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
@@ -232,75 +251,68 @@ export const ToursPage: React.FC = () => {
             ))}
           </motion.div>
 
-          {/* Centered Editorial Headline Overlay */}
+          {/* Centered Editorial Headline */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: AVIATION_EASE }}
-            className="mt-10 md:mt-14 text-center max-w-3xl mx-auto"
+            transition={{ duration: 0.65, delay: 0.42, ease: AVIATION_EASE }}
+            className="mt-10 md:mt-14 pt-8 border-t border-[#E2E0D8] dark:border-[#262624] text-center max-w-3xl mx-auto"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D8B774]">
-              Intrega Wings Expeditions
-            </p>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight text-white mt-3 leading-[1.12]">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight text-[#141413] dark:text-[#F4F3EE] leading-[1.12]">
               Eight divisions. Six seasons. Forty-eight living worlds.
             </h1>
+            <p className="mt-4 text-sm sm:text-base text-[#5C5B57] dark:text-[#A5A39B] max-w-xl mx-auto leading-relaxed">
+              Scheduled Intrega Wings departures paired with vetted mountain lodges, coastal
+              vessels, and international city circuits.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => scrollToCatalog()}
+              className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#A85A32] dark:text-[#D08A64] hover:text-[#1E3A5F] dark:hover:text-[#F4F3EE] transition-colors cursor-pointer"
+            >
+              <span>Explore Full Packages</span>
+              <motion.span
+                animate={{ y: [0, 3, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <ArrowDown className="w-3.5 h-3.5" />
+              </motion.span>
+            </button>
           </motion.div>
         </div>
-
-        {/* Animated Scroll-Down Cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.75 }}
-          className="relative z-10 mt-8 flex justify-center"
-        >
-          <button
-            type="button"
-            onClick={() => scrollToCatalog()}
-            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-300 hover:text-[#D8B774] transition-colors cursor-pointer"
-          >
-            <span>Explore Full Packages</span>
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <ArrowDown className="w-3.5 h-3.5 text-[#D8B774]" />
-            </motion.span>
-          </button>
-        </motion.div>
       </section>
 
       {/* 2. Animated Full Tour Details Catalog */}
       <section
         id="tour-packages-catalog"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20"
       >
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: AVIATION_EASE }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#0B1F3A]/10 dark:border-white/10"
+          transition={{ duration: 0.5, ease: AVIATION_EASE }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E2E0D8] dark:border-[#262624]"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9E7E3E] dark:text-[#D8B774]">
-              Flight + Stay Packages
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A85A32] dark:text-[#D08A64]">
+              Flight + Stay Dispatch
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0B1F3A] dark:text-white mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-[#F4F3EE] mt-2">
               Complete Tour Packages &amp; Itineraries
             </h2>
           </div>
 
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#5C5B57] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search destination or airport (DAC, DXB...)"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#0B1F3A]/15 dark:border-white/15 bg-white dark:bg-[#111C2E] text-sm text-[#0B1F3A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C5A059] transition-colors"
+              placeholder="Search destination or IATA (DAC, DXB...)"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#262624] bg-white dark:bg-[#1E1E1C] text-sm text-[#141413] dark:text-[#F4F3EE] placeholder:text-[#5C5B57] dark:placeholder:text-[#A5A39B] focus:outline-none focus:border-[#A85A32] dark:focus:border-[#D08A64] transition-colors"
             />
           </div>
         </motion.div>
@@ -316,15 +328,15 @@ export const ToursPage: React.FC = () => {
                 onClick={() => setActiveCategory(category)}
                 className={`relative px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
                   active
-                    ? 'text-[#070F1D]'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-[#0B1F3A] dark:hover:text-white border border-[#0B1F3A]/12 dark:border-white/12'
+                    ? 'text-white dark:text-[#161615]'
+                    : 'text-[#5C5B57] dark:text-[#A5A39B] hover:text-[#141413] dark:hover:text-[#F4F3EE] bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="tour-category-pill"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#C5A059]"
+                    className="absolute inset-0 rounded-full bg-[#1E3A5F] dark:bg-[#D08A64]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -333,11 +345,11 @@ export const ToursPage: React.FC = () => {
           })}
         </div>
 
-        {/* Asymmetric Editorial Tour Package List */}
+        {/* Structured Itinerary Sheets */}
         <div className="mt-10 space-y-6">
           {filteredPackages.length === 0 ? (
-            <div className="p-12 rounded-2xl border border-[#0B1F3A]/10 dark:border-white/10 bg-white dark:bg-[#111C2E] text-center">
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+            <div className="p-12 rounded-xl border border-[#E2E0D8] dark:border-[#262624] bg-white dark:bg-[#1E1E1C] text-center">
+              <p className="text-sm text-[#5C5B57] dark:text-[#A5A39B]">
                 No tour packages match your current filter.
               </p>
               <button
@@ -346,7 +358,7 @@ export const ToursPage: React.FC = () => {
                   setActiveCategory('All Packages');
                   setSearchQuery('');
                 }}
-                className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D8B774] hover:underline cursor-pointer"
+                className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D08A64] hover:underline cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -365,37 +377,31 @@ export const ToursPage: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: idx * 0.05, ease: AVIATION_EASE }}
-                  className="rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/12 dark:border-white/10 overflow-hidden"
+                  className="rounded-xl bg-white dark:bg-[#1E1E1C] border border-[#E2E0D8] dark:border-[#262624] overflow-hidden"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Destination Photo */}
-                    <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full overflow-hidden">
+                    <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E2E0D8] dark:border-[#262624]">
                       <img
                         src={pkg.image}
                         alt={pkg.title}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070F1D]/80 via-transparent to-transparent" />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 rounded-full bg-[#070F1D]/85 backdrop-blur-sm border border-[#C5A059]/40 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D8B774]">
+                        <span className="px-3 py-1 rounded-md bg-[#F6F5F0]/95 dark:bg-[#161615]/95 border border-[#DCD9D0] dark:border-[#262624] text-[10px] font-bold uppercase tracking-[0.2em] text-[#A85A32] dark:text-[#D08A64]">
                           {pkg.category}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-                        <span className="inline-flex items-center gap-1.5 font-medium">
-                          <MapPin className="w-3.5 h-3.5 text-[#D8B774]" />
-                          {pkg.location}
                         </span>
                       </div>
                     </div>
 
-                    {/* Package Summary & Controls */}
+                    {/* Package Summary & Boarding-Pass Metadata */}
                     <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
                       <div>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#9E7E3E] dark:text-[#D8B774] tabular-nums">
-                          <span className="inline-flex items-center gap-1.5 font-mono">
+                        {/* Boarding-Pass Metadata Strip */}
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-3 border-b border-[#E2E0D8] dark:border-[#262624] text-xs font-medium text-[#5C5B57] dark:text-[#A5A39B] tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1E3A5F] dark:text-[#D08A64]">
                             <Plane className="w-3.5 h-3.5" />
-                            {pkg.routeLabel} ({pkg.flightNumber})
+                            {pkg.routeLabel} &middot; {pkg.flightNumber}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5" />
@@ -407,20 +413,25 @@ export const ToursPage: React.FC = () => {
                           </span>
                         </div>
 
-                        <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#0B1F3A] dark:text-white mt-3">
+                        <div className="mt-4 flex items-center gap-1.5 text-xs text-[#5C5B57] dark:text-[#A5A39B]">
+                          <MapPin className="w-3.5 h-3.5 text-[#A85A32] dark:text-[#D08A64] shrink-0" />
+                          <span>{pkg.location}</span>
+                        </div>
+
+                        <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[#141413] dark:text-[#F4F3EE] mt-1.5">
                           {pkg.title}
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                        <p className="text-sm text-[#5C5B57] dark:text-[#A5A39B] mt-2.5 leading-relaxed">
                           {pkg.summary}
                         </p>
                       </div>
 
-                      <div className="pt-5 border-t border-[#0B1F3A]/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="pt-5 border-t border-[#E2E0D8] dark:border-[#262624] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#5C5B57] dark:text-[#A5A39B]">
                             Per Person ({selectedCabin})
                           </p>
-                          <p className="font-display text-2xl font-bold text-[#0B1F3A] dark:text-[#D8B774] tabular-nums">
+                          <p className="font-display text-2xl font-bold text-[#141413] dark:text-[#F4F3EE] tabular-nums">
                             {formatPrice(displayPrice, currency)}
                           </p>
                         </div>
@@ -429,7 +440,7 @@ export const ToursPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setExpandedId(isExpanded ? null : pkg.id)}
-                            className="px-4 py-2.5 rounded-xl border border-[#0B1F3A]/18 dark:border-white/18 text-xs font-semibold uppercase tracking-wider text-[#0B1F3A] dark:text-white hover:border-[#C5A059] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="px-4 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#262624] text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#F4F3EE] hover:border-[#A85A32] dark:hover:border-[#D08A64] inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <span>{isExpanded ? 'Hide Details' : 'View Full Details'}</span>
                             <ChevronDown
@@ -443,7 +454,7 @@ export const ToursPage: React.FC = () => {
                             type="button"
                             whileTap={{ scale: 0.98 }}
                             onClick={() => handleBookTour(pkg)}
-                            className="px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#132E54] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="px-5 py-2.5 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] dark:bg-[#D08A64] dark:hover:bg-[#DDA07E] text-white dark:text-[#161615] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <span>Book This Tour</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -453,7 +464,7 @@ export const ToursPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Expandable Full Itinerary, Inclusions & Cabin Option */}
+                  {/* Expandable Full Itinerary Sheet */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
@@ -461,25 +472,25 @@ export const ToursPage: React.FC = () => {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: AVIATION_EASE }}
-                        className="overflow-hidden border-t border-[#0B1F3A]/10 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#0A1424]"
+                        className="overflow-hidden border-t border-[#E2E0D8] dark:border-[#262624] bg-[#FAF9F6] dark:bg-[#191917]"
                       >
                         <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                           {/* Day-by-Day Itinerary */}
                           <div className="lg:col-span-7 space-y-4">
-                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7E3E] dark:text-[#D8B774]">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D08A64]">
                               Day-by-Day Itinerary
                             </p>
-                            <div className="divide-y divide-[#0B1F3A]/10 dark:divide-white/10 border-y border-[#0B1F3A]/10 dark:border-white/10">
+                            <div className="divide-y divide-[#E2E0D8] dark:divide-[#262624] border-y border-[#E2E0D8] dark:border-[#262624]">
                               {pkg.itinerary.map((step) => (
                                 <div key={step.day} className="py-3.5 flex gap-4">
-                                  <span className="text-xs font-mono font-bold text-[#9E7E3E] dark:text-[#D8B774] shrink-0 pt-0.5 tabular-nums">
+                                  <span className="text-xs font-mono font-bold text-[#A85A32] dark:text-[#D08A64] shrink-0 pt-0.5 tabular-nums">
                                     {step.day}
                                   </span>
                                   <div>
-                                    <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white">
+                                    <p className="text-sm font-semibold text-[#141413] dark:text-[#F4F3EE]">
                                       {step.title}
                                     </p>
-                                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                                    <p className="text-xs sm:text-sm text-[#5C5B57] dark:text-[#A5A39B] mt-1 leading-relaxed">
                                       {step.detail}
                                     </p>
                                   </div>
@@ -491,7 +502,7 @@ export const ToursPage: React.FC = () => {
                           {/* Inclusions, Exclusions & Flight Cabin Option */}
                           <div className="lg:col-span-5 space-y-6">
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7E3E] dark:text-[#D8B774] mb-3">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D08A64] mb-3">
                                 Flight &amp; Cabin Option
                               </p>
                               <div className="grid grid-cols-2 gap-2.5">
@@ -507,16 +518,16 @@ export const ToursPage: React.FC = () => {
                                           [pkg.id]: cabin,
                                         }))
                                       }
-                                      className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                                      className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                                         active
-                                          ? 'border-[#C5A059] bg-[#C5A059]/12 text-[#0B1F3A] dark:text-white'
-                                          : 'border-[#0B1F3A]/12 dark:border-white/12 text-slate-600 dark:text-slate-400 hover:border-[#C5A059]/50'
+                                          ? 'border-[#1E3A5F] dark:border-[#D08A64] bg-white dark:bg-[#1E1E1C] text-[#141413] dark:text-[#F4F3EE]'
+                                          : 'border-[#DCD9D0] dark:border-[#262624] text-[#5C5B57] dark:text-[#A5A39B] hover:border-[#A85A32]'
                                       }`}
                                     >
                                       <p className="text-xs font-bold uppercase tracking-wider">
                                         {cabin}
                                       </p>
-                                      <p className="text-[11px] mt-0.5 tabular-nums text-[#9E7E3E] dark:text-[#D8B774]">
+                                      <p className="text-[11px] mt-0.5 tabular-nums text-[#A85A32] dark:text-[#D08A64]">
                                         {cabin === 'Economy'
                                           ? 'Included Base Fare'
                                           : `+${formatPrice(pkg.businessUpgradeUsd, currency)}`}
@@ -528,16 +539,16 @@ export const ToursPage: React.FC = () => {
                             </div>
 
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400 mb-2.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E3A5F] dark:text-[#D08A64] mb-2.5">
                                 What&apos;s Included
                               </p>
                               <ul className="space-y-1.5">
                                 {pkg.included.map((item) => (
                                   <li
                                     key={item}
-                                    className="text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2"
+                                    className="text-xs text-[#141413] dark:text-[#F4F3EE] flex items-start gap-2"
                                   >
-                                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                    <Check className="w-3.5 h-3.5 text-[#1E3A5F] dark:text-[#D08A64] shrink-0 mt-0.5" />
                                     <span>{item}</span>
                                   </li>
                                 ))}
@@ -545,16 +556,16 @@ export const ToursPage: React.FC = () => {
                             </div>
 
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-2.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5C5B57] dark:text-[#A5A39B] mb-2.5">
                                 Excluded
                               </p>
                               <ul className="space-y-1.5">
                                 {pkg.excluded.map((item) => (
                                   <li
                                     key={item}
-                                    className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2"
+                                    className="text-xs text-[#5C5B57] dark:text-[#A5A39B] flex items-start gap-2"
                                   >
-                                    <X className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                                    <X className="w-3.5 h-3.5 text-[#5C5B57] shrink-0 mt-0.5" />
                                     <span>{item}</span>
                                   </li>
                                 ))}
@@ -573,7 +584,9 @@ export const ToursPage: React.FC = () => {
       </section>
 
       {/* Direct Partner Attraction Passes */}
-      <TouristSpotsSection currency={currency} />
+      <div className="relative z-10 border-t border-[#E2E0D8] dark:border-[#262624]">
+        <TouristSpotsSection currency={currency} />
+      </div>
     </div>
   );
 };
