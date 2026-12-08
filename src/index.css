@@ -89,3 +89,8 @@
   stroke-dasharray: 1200;
   animation: contrailFade 14s linear infinite;
 }
+
+@keyframes introSky {
+  from { background-position: 0% 0; }
+  to { background-position: 300% 0; }
+}
