@@ -135,7 +135,7 @@ export const TOURIST_SPOTS: TouristSpot[] = [
   },
   {
     id: 'mount-fuji-private',
-    name: 'Mount Fuji & Hakone Curated Expedition',
+    name: 'Mount Fuji & Hakone Rail Expedition',
     city: 'Tokyo / Yamanashi',
     country: 'Japan',
     nearestAirportCode: 'HND',

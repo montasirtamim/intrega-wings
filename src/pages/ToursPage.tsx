@@ -45,7 +45,7 @@ export const ToursPage: React.FC = () => {
             transition={{ duration: 0.55, delay: 0.16, ease: AVIATION_EASE }}
             className="text-sm sm:text-base text-slate-300 mt-3 max-w-2xl"
           >
-            Curated international landmarks, Bangladesh natural wonders, theme parks, and luxury
+            International landmarks, Bangladesh natural wonders, theme parks, and luxury
             cultural expeditions with pre-filled Direct-to-Official Partner booking handoffs.
           </motion.p>
         </div>

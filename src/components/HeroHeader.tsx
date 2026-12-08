@@ -144,8 +144,8 @@ export const HeroHeader: React.FC = () => {
               transition={{ duration: 0.65, delay: 0.18 }}
               className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-light"
             >
-              Reserve flights aboard the flagship Intrega Wings fleet or connect seamlessly across
-              Bangladesh and 160+ partner international destinations—paired with direct-to-official
+              Reserve flights aboard the flagship Intrega Wings fleet or book connecting
+              itineraries across Bangladesh and 160+ partner international destinations—with direct
               attraction access and verified digital E-Ticketing.
             </motion.p>
 

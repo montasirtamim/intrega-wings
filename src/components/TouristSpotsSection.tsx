@@ -98,7 +98,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             Direct-to-Official Partner Access
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0B1F3A] dark:text-white mt-2">
-            Curated International Destinations
+            International Destinations
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
             Pair your flight with official dated admission to the world’s most sought-after

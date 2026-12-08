@@ -190,11 +190,11 @@ export const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.985 }}
               className="group text-left p-6 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10 hover:border-[#C5A059] transition-all shadow-sm hover:shadow-lg cursor-pointer flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D8B774]">
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#9E7E3E] dark:text-[#D8B774] tabular-nums">
                   <span>{route.flightNo} &bull; Non-Stop</span>
                   <span>{route.duration}</span>
                 </div>
@@ -229,41 +229,63 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Airline Standards / Editorial Highlights */}
+      {/* Airline Standards — Asymmetric Editorial Layout */}
       <section className="py-16 bg-[#F1F5F9]/75 dark:bg-[#0A1424] border-y border-[#0B1F3A]/10 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {AIRLINE_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="p-7 rounded-2xl bg-white dark:bg-[#111C2E] border border-[#0B1F3A]/10 dark:border-white/10"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-[#0B1F3A] dark:bg-[#C5A059]/15 text-[#D8B774] flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-serif text-xl font-medium text-[#0B1F3A] dark:text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9E7E3E] dark:text-[#D8B774]">
+                Operational Standards
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#0B1F3A] dark:text-white mt-2 leading-tight">
+                Direct routes, transparent fares, instant PNR issuance.
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+                Built for international travelers flying out of Dhaka and major global hubs—combining
+                our flagship Airbus &amp; Boeing fleet with 30+ partner carriers under one booking ledger.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 divide-y divide-[#0B1F3A]/10 dark:divide-white/10 border-y border-[#0B1F3A]/10 dark:border-white/10 bg-white dark:bg-[#111C2E] rounded-2xl px-6 sm:px-8">
+              {AIRLINE_PILLARS.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <motion.div
+                    key={pillar.title}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className="py-7 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
+                  >
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="text-xs font-mono font-semibold text-slate-400 tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <div className="w-10 h-10 rounded-xl bg-[#0B1F3A] dark:bg-[#C5A059]/15 text-[#D8B774] flex items-center justify-center">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-xl font-medium text-[#0B1F3A] dark:text-white">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Curated Tours Teaser CTA */}
+          {/* Tours & Attractions CTA */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.55 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 p-7 sm:p-8 rounded-2xl bg-[#0B1F3A] text-white border border-[#C5A059]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
             <div className="max-w-2xl">

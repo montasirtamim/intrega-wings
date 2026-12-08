@@ -339,7 +339,7 @@ export const AdminPage: React.FC = () => {
       availability: 'Instant Confirmation',
       summary:
         newTourSummary.trim() ||
-        `Curated luxury international experience in ${newTourCity.trim()}, ${newTourCountry.trim()} with official partner booking handoff.`,
+        `Guided international tour package in ${newTourCity.trim()}, ${newTourCountry.trim()} with official partner booking handoff.`,
       highlights: [
         'Official priority dated entry pass',
         `Direct ${newTourAirport} airport concierge connectivity`,
