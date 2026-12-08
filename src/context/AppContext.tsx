@@ -59,12 +59,11 @@ interface StoredAccount extends UserProfile {
 
 interface AuthResult {
   ok: boolean;
-  role?: 'admin' | 'user';
   error?: string;
 }
 
-export interface SystemBookingEntry extends Booking {
-  ownerEmail: string;
+function generateTravelerId(): string {
+  return `IW-${Math.floor(10000 + Math.random() * 90000)}`;
 }
 
 interface AppContextValue {
@@ -85,15 +84,10 @@ interface AppContextValue {
   verifyBookingPayment: (bookingId: string, txId: string) => Booking | undefined;
   cancelBooking: (bookingId: string) => void;
   user: UserProfile | null;
-  isAdmin: boolean;
   login: (email: string, password: string) => AuthResult;
   signup: (fullName: string, email: string, phone: string, password: string) => AuthResult;
+  updateProfile: (updates: Partial<UserProfile>) => AuthResult;
   logout: () => void;
-  // Admin-exclusive operations
-  getAllSystemBookings: () => SystemBookingEntry[];
-  adminVerifySystemBooking: (ownerEmail: string, bookingId: string) => void;
-  adminCancelSystemBooking: (ownerEmail: string, bookingId: string) => void;
-  getRegisteredUsers: () => UserProfile[];
   toastMessage: string | null;
   showToast: (msg: string) => void;
   clearToast: () => void;
@@ -310,65 +304,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, error: 'Please enter both email and password.' };
     }
 
-    // Official Intrega Wings Admin Account
-    if (normalizedEmail === 'admin@intregawings.com' && password === 'Admin2026!') {
-      const adminUser: UserProfile = {
-        id: 'usr-admin-01',
-        fullName: 'Chief Aviation Admin',
-        email: 'admin@intregawings.com',
-        phone: '+41 44 580 92 00',
-        role: 'admin',
-        createdAt: '2026-01-01T00:00:00.000Z',
-      };
-      setUser(adminUser);
-      setBookings(loadBookingsForUser(adminUser.email));
-      try {
-        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(adminUser));
-      } catch {
-        // ignore
-      }
-      return { ok: true, role: 'admin' };
-    }
-
-    // Demo Traveler Account
-    if (normalizedEmail === 'elena@intregawings.com' && password === 'Intrega2026!') {
-      const demoUser: UserProfile = {
-        id: 'usr-demo-elena',
-        fullName: 'Elena Lindqvist',
-        email: 'elena@intregawings.com',
-        phone: '+41 44 580 92 14',
-        role: 'user',
-        createdAt: '2026-01-10T09:00:00.000Z',
-      };
-      setUser(demoUser);
-      setBookings(loadBookingsForUser(demoUser.email));
-      try {
-        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(demoUser));
-      } catch {
-        // ignore
-      }
-      return { ok: true, role: 'user' };
-    }
-
     const accounts = getStoredAccounts();
     const match = accounts.find((a) => a.email.toLowerCase() === normalizedEmail);
     if (!match) {
       return {
         ok: false,
-        error: 'No account found with that email. Use Demo Quick-Fill or create an account.',
+        error: 'No account found with that email. Please create an account.',
       };
     }
     if (match.password !== password) {
       return { ok: false, error: 'Incorrect password. Please try again.' };
     }
 
+    const { password: _pw, ...rest } = match;
     const profile: UserProfile = {
-      id: match.id,
-      fullName: match.fullName,
-      email: match.email,
-      phone: match.phone,
-      role: match.role || 'user',
-      createdAt: match.createdAt,
+      ...rest,
+      travelerId: rest.travelerId || generateTravelerId(),
     };
     setUser(profile);
     setBookings(loadBookingsForUser(profile.email));
@@ -377,16 +328,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       // ignore
     }
-    return { ok: true, role: profile.role };
+    return { ok: true };
   }, []);
 
   const signup = useCallback(
     (fullName: string, email: string, phone: string, password: string): AuthResult => {
       const normalizedEmail = email.trim().toLowerCase();
-      if (normalizedEmail === 'admin@intregawings.com') {
-        return { ok: false, error: 'This email is reserved for Intrega Wings administration.' };
-      }
-
       const accounts = getStoredAccounts();
       if (accounts.some((a) => a.email.toLowerCase() === normalizedEmail)) {
         return { ok: false, error: 'An account with this email already exists. Please log in.' };
@@ -394,23 +341,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       const newAccount: StoredAccount = {
         id: `usr-${Date.now()}`,
+        travelerId: generateTravelerId(),
         fullName: fullName.trim(),
         email: normalizedEmail,
         phone: phone.trim(),
-        role: 'user',
+        preferredCabin: 'Economy',
+        seatPreference: 'Window',
         password,
         createdAt: new Date().toISOString(),
       };
 
       const nextAccounts = [...accounts, newAccount];
-      const profile: UserProfile = {
-        id: newAccount.id,
-        fullName: newAccount.fullName,
-        email: newAccount.email,
-        phone: newAccount.phone,
-        role: 'user',
-        createdAt: newAccount.createdAt,
-      };
+      const { password: _pw, ...profile } = newAccount;
 
       setUser(profile);
       setBookings([]);
@@ -420,9 +362,62 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch {
         // ignore
       }
-      return { ok: true, role: 'user' };
+      return { ok: true };
     },
     []
+  );
+
+  const updateProfile = useCallback(
+    (updates: Partial<UserProfile>): AuthResult => {
+      if (!user) {
+        return { ok: false, error: 'You must be logged in to update your profile.' };
+      }
+
+      const previousEmail = user.email.trim().toLowerCase();
+      const nextEmail = (updates.email ?? user.email).trim().toLowerCase();
+
+      const accounts = getStoredAccounts();
+      if (
+        nextEmail !== previousEmail &&
+        accounts.some((a) => a.email.toLowerCase() === nextEmail && a.id !== user.id)
+      ) {
+        return { ok: false, error: 'Another account is already registered with that email address.' };
+      }
+
+      const updatedProfile: UserProfile = {
+        ...user,
+        ...updates,
+        fullName: (updates.fullName ?? user.fullName).trim(),
+        email: nextEmail,
+        phone: (updates.phone ?? user.phone).trim(),
+        travelerId: user.travelerId || generateTravelerId(),
+      };
+
+      setUser(updatedProfile);
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(updatedProfile));
+        const nextAccounts = accounts.map((acc) =>
+          acc.id === user.id || acc.email.toLowerCase() === previousEmail
+            ? { ...acc, ...updatedProfile }
+            : acc
+        );
+        localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(nextAccounts));
+
+        // Migrate user-specific bookings if email changed
+        if (nextEmail !== previousEmail) {
+          const existingBookings = loadBookingsForUser(previousEmail);
+          saveBookingsForUser(nextEmail, existingBookings);
+          localStorage.removeItem(getUserBookingsKey(previousEmail));
+          setBookings(existingBookings);
+        }
+      } catch {
+        // ignore storage errors
+      }
+
+      return { ok: true };
+    },
+    [user]
   );
 
   const logout = useCallback(() => {
@@ -434,90 +429,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // ignore
     }
   }, []);
-
-  const isAdmin = user?.role === 'admin';
-
-  // Admin-exclusive: aggregates bookings across all user-specific keys (`intrega_bookings_*`)
-  const getAllSystemBookings = useCallback((): SystemBookingEntry[] => {
-    if (!isAdmin) return [];
-    const results: SystemBookingEntry[] = [];
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key || !key.startsWith(USER_BOOKINGS_PREFIX)) continue;
-        const ownerEmail = key.slice(USER_BOOKINGS_PREFIX.length);
-        const raw = localStorage.getItem(key);
-        if (!raw) continue;
-        const parsed = JSON.parse(raw) as Booking[];
-        if (Array.isArray(parsed)) {
-          parsed.forEach((b) => {
-            results.push({ ...b, ownerEmail });
-          });
-        }
-      }
-    } catch {
-      // ignore
-    }
-    return results.sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-  }, [isAdmin]);
-
-  const adminVerifySystemBooking = useCallback(
-    (ownerEmail: string, bookingId: string) => {
-      if (!isAdmin) return;
-      const list = loadBookingsForUser(ownerEmail);
-      const next = list.map((b) =>
-        b.id === bookingId
-          ? {
-              ...b,
-              status: 'CONFIRMED' as const,
-              payment: {
-                ...b.payment,
-                verifiedAt: new Date().toISOString(),
-                webhookEventId: `ADMIN-VERIFIED-${Math.floor(100000 + Math.random() * 900000)}`,
-              },
-            }
-          : b
-      );
-      saveBookingsForUser(ownerEmail, next);
-      if (user?.email.toLowerCase() === ownerEmail.toLowerCase()) {
-        setBookings(next);
-      }
-    },
-    [isAdmin, user?.email]
-  );
-
-  const adminCancelSystemBooking = useCallback(
-    (ownerEmail: string, bookingId: string) => {
-      if (!isAdmin) return;
-      const list = loadBookingsForUser(ownerEmail);
-      const next = list.map((b) =>
-        b.id === bookingId
-          ? { ...b, status: 'CANCELLED' as const, cancelledAt: new Date().toISOString() }
-          : b
-      );
-      saveBookingsForUser(ownerEmail, next);
-      if (user?.email.toLowerCase() === ownerEmail.toLowerCase()) {
-        setBookings(next);
-      }
-    },
-    [isAdmin, user?.email]
-  );
-
-  const getRegisteredUsers = useCallback((): UserProfile[] => {
-    if (!isAdmin) return [];
-    const stored = getStoredAccounts().map(({ password: _pw, ...profile }) => profile);
-    const demoTraveler: UserProfile = {
-      id: 'usr-demo-elena',
-      fullName: 'Elena Lindqvist (Demo)',
-      email: 'elena@intregawings.com',
-      phone: '+41 44 580 92 14',
-      role: 'user',
-      createdAt: '2026-01-10T09:00:00.000Z',
-    };
-    return [demoTraveler, ...stored];
-  }, [isAdmin]);
 
   const activeBookingsCount = user
     ? bookings.filter((b) => b.status !== 'CANCELLED').length
@@ -546,14 +457,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         verifyBookingPayment,
         cancelBooking,
         user,
-        isAdmin,
         login,
         signup,
+        updateProfile,
         logout,
-        getAllSystemBookings,
-        adminVerifySystemBooking,
-        adminCancelSystemBooking,
-        getRegisteredUsers,
         toastMessage,
         showToast,
         clearToast,

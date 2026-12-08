@@ -199,9 +199,9 @@ export const BookingPage: React.FC = () => {
       lastName: nameParts.slice(1).join(' ') || '',
       email: user?.email || '',
       phone: user?.phone || '',
-      passportNumber: '',
-      nationality: 'United Kingdom',
-      seatPreference: 'Window',
+      passportNumber: user?.passportNumber || '',
+      nationality: user?.nationality || 'Bangladesh',
+      seatPreference: user?.seatPreference || 'Window',
     };
   });
 

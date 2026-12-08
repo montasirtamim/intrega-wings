@@ -20,7 +20,7 @@ Intrega Wings combines an official airline flight inventory (`IW` fleet routes) 
 - **Interactive 3D Globe:** Drag-and-touch Three.js Earth globe displaying international flight arcs (`DAC`, `LHR`, `DXB`, `NRT`, `ICN`, `JFK`) synced with light/dark themes.
 - **Flight Search & Booking Flow:** Multi-airport international search, cabin class selection, seat/baggage add-ons, and downloadable PDF E-Tickets.
 - **Strict User Auth & Isolated Storage:** Guest mode restricts booking and checkout until login; bookings are stored per authenticated user account and cleared immediately on logout.
-- **Operations Admin Console (`/admin`):** Role-protected dashboard for verifying payment queues, managing fleet routes, updating tours, and reviewing registered travelers.
+- **Traveler Profile (`/profile`):** Authenticated travelers can upload an avatar, manage passport/nationality details, set cabin and seat preferences, and auto-fill passenger forms during booking.
 
 ## Local Setup
 

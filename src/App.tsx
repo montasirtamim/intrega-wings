@@ -8,13 +8,13 @@ import { Navbar } from './components/Navbar';
 import { PageTransition } from './components/PageTransition';
 import { ScrollManager } from './components/ScrollManager';
 import { AppProvider, useApp } from './context/AppContext';
-import { AdminPage } from './pages/AdminPage';
 import { BookingPage } from './pages/BookingPage';
 import { ContactPage } from './pages/ContactPage';
 import { FlightsPage } from './pages/FlightsPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
+import { ProfilePage } from './pages/ProfilePage';
 import { SignUpPage } from './pages/SignUpPage';
 import { ToursPage } from './pages/ToursPage';
 
@@ -105,18 +105,18 @@ function AnimatedRoutes() {
           }
         />
         <Route
-          path="/contact"
+          path="/profile"
           element={
             <PageTransition>
-              <ContactPage />
+              <ProfilePage />
             </PageTransition>
           }
         />
         <Route
-          path="/admin"
+          path="/contact"
           element={
             <PageTransition>
-              <AdminPage />
+              <ContactPage />
             </PageTransition>
           }
         />

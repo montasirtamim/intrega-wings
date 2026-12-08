@@ -8,10 +8,19 @@ export type CabinClass = 'Economy' | 'Business' | 'First Class';
 
 export interface UserProfile {
   id: string;
+  travelerId: string;
   fullName: string;
   email: string;
   phone: string;
-  role?: 'admin' | 'user';
+  avatarDataUrl?: string;
+  dateOfBirth?: string;
+  gender?: 'Male' | 'Female' | 'Other' | 'Prefer not to say' | '';
+  cityCountry?: string;
+  passportNumber?: string;
+  passportExpiry?: string;
+  nationality?: string;
+  preferredCabin?: 'Economy' | 'Premium Economy' | 'Business' | 'First';
+  seatPreference?: 'Window' | 'Aisle' | 'Extra Legroom';
   createdAt: string;
 }
 

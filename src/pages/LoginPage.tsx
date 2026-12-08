@@ -44,7 +44,7 @@ export const LoginPage: React.FC = () => {
         setError(res.error || 'Invalid email or password. Please check your credentials and try again.');
         return;
       }
-      navigate(res.role === 'admin' ? '/admin' : fromPath, { replace: true });
+      navigate(fromPath, { replace: true });
     }, 220);
   };
 

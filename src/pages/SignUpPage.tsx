@@ -55,7 +55,7 @@ export const SignUpPage: React.FC = () => {
         setError(res.error || 'Could not create account. Please try again.');
         return;
       }
-      navigate(fromPath, { replace: true });
+      navigate('/profile', { replace: true, state: { justSignedUp: true } });
     }, 220);
   };
 
