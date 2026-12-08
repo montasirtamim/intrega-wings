@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
-const VIDEO_SRC = 'https://assets.mixkit.co/videos/preview/mixkit-clouds-and-blue-sky-2408-large.mp4';
+const VIDEO_SRC = 'https://videos.pexels.com/video-files/3129752/3129752-hd_1920_1080_30fps.mp4';
 
 interface Props {
   onComplete: () => void;
@@ -48,7 +48,7 @@ export function IntroPreloader({ onComplete }: Props) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <div className="relative w-full max-w-[1200px] aspect-[1000/130]">
+        <div className="relative w-full max-w-[1200px] aspect-[1000/140]">
           {/* ambient glow */}
           <div
             aria-hidden
@@ -79,27 +79,27 @@ export function IntroPreloader({ onComplete }: Props) {
           {/* dark cover with letter-shaped holes */}
           <svg
             className="absolute inset-0 w-full h-full"
-            viewBox="0 0 1000 130"
+            viewBox="0 0 1000 140"
             preserveAspectRatio="none"
             aria-hidden
           >
             <defs>
               <mask id="intrega-text-mask">
-                <rect width="1000" height="130" fill="white" />
+                <rect width="1000" height="140" fill="white" />
                 <text
                   x="500"
-                  y="108"
+                  y="112"
                   textAnchor="middle"
                   fill="black"
                   textLength="960"
                   lengthAdjust="spacingAndGlyphs"
-                  style={{ fontFamily: "'Inter','Plus Jakarta Sans',sans-serif", fontWeight: 900, fontSize: 124 }}
+                  style={{ fontFamily: "'Inter','Plus Jakarta Sans',sans-serif", fontWeight: 900, fontSize: 112 }}
                 >
                   INTREGA WINGS
                 </text>
               </mask>
             </defs>
-            <rect width="1000" height="130" fill="#0F1115" mask="url(#intrega-text-mask)" />
+            <rect width="1000" height="140" fill="#0F1115" mask="url(#intrega-text-mask)" />
           </svg>
         </div>
 
