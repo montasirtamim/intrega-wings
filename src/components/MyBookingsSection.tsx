@@ -44,7 +44,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D8B774]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
               Passenger Vault &amp; Verification Ledger
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
@@ -59,7 +59,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
 
         {bookings.length === 0 ? (
           <div className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-12 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#D8B774]/10 text-[#A85A32] dark:text-[#D8B774] flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#3B82F6]/15 text-[#1D4ED8] dark:text-[#3B82F6] flex items-center justify-center mx-auto mb-4">
               <Ticket className="w-7 h-7" />
             </div>
             <h3 className="font-serif text-xl text-[#141413] dark:text-white">
@@ -71,7 +71,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
             </p>
             <a
               href="#flights"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#1B365D] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#1B365D] dark:bg-[#1D4ED8] text-white text-xs font-semibold uppercase tracking-wider"
             >
               <Plane className="w-3.5 h-3.5" />
               Browse International Flights
@@ -95,7 +95,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                     className={`px-5 py-3 flex items-center justify-between text-xs font-semibold border-b ${
                       isConfirmed
                         ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
-                        : 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20 text-amber-800 dark:text-amber-300'
+                        : 'bg-blue-50 dark:bg-[#3B82F6]/10 border-blue-200 dark:border-[#3B82F6]/25 text-[#1E40AF] dark:text-[#93C5FD]'
                     }`}
                   >
                     <span className="inline-flex items-center gap-1.5 uppercase tracking-wider">
@@ -113,7 +113,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                   <div className="p-5 space-y-4">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D8B774]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6]">
                           {booking.flight.airline} &bull; {booking.flight.flightNumber}
                         </p>
                         <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
@@ -162,7 +162,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                           type="button"
                           disabled={downloadingId === booking.id}
                           onClick={() => handleDownload(booking)}
-                          className="px-4 py-2 rounded-xl bg-[#C5A059] hover:bg-[#D8B774] text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                          className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
                         >
                           <Download className="w-3.5 h-3.5" />
                           {downloadingId === booking.id ? 'Generating...' : 'Download E-Ticket (PDF)'}
@@ -177,7 +177,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenVerification(booking)}
-                          className="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
                         >
                           Open Verification Gate
                         </button>

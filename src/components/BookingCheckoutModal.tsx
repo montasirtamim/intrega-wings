@@ -333,9 +333,9 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
         className="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#DCD9D0] dark:border-[#2B2A27] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-[#1B365D] text-white flex items-center justify-between border-b border-[#C5A059]/30 shrink-0">
+        <div className="px-6 py-4 bg-[#1B365D] text-white flex items-center justify-between border-b border-[#1D4ED8] dark:border-[#3B82F6]/30 shrink-0">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8B774] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#3B82F6] font-semibold">
               {activeFlight.airline} &bull; {activeFlight.flightNumber}
             </p>
             <h3 id="checkout-modal-title" className="font-serif text-xl font-medium mt-0.5">
@@ -368,14 +368,14 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 key={s.id}
                 className={`flex items-center gap-2 ${
                   isActive
-                    ? 'text-[#141413] dark:text-[#D8B774]'
+                    ? 'text-[#141413] dark:text-[#3B82F6]'
                     : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
                 <span
                   className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] ${
                     isActive
-                      ? 'bg-[#1B365D] text-white dark:bg-[#C5A059] dark:text-[#070F1D]'
+                      ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white'
                       : 'border border-current'
                   }`}
                 >
@@ -411,7 +411,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                     value={passenger.firstName}
                     onChange={(e) => setPassenger({ ...passenger, firstName: e.target.value })}
                     placeholder="e.g., Elena"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                   />
                 </div>
                 <div>
@@ -425,7 +425,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                     value={passenger.lastName}
                     onChange={(e) => setPassenger({ ...passenger, lastName: e.target.value })}
                     placeholder="e.g., Lindqvist"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                   />
                 </div>
                 <div>
@@ -439,7 +439,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                     value={passenger.email}
                     onChange={(e) => setPassenger({ ...passenger, email: e.target.value })}
                     placeholder="elena@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                   />
                 </div>
                 <div>
@@ -455,7 +455,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       setPassenger({ ...passenger, passportNumber: e.target.value.toUpperCase() })
                     }
                     placeholder="e.g., GBR8492014"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059] uppercase"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] uppercase"
                   />
                 </div>
                 <div>
@@ -467,7 +467,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                     value={passenger.phone}
                     onChange={(e) => setPassenger({ ...passenger, phone: e.target.value })}
                     placeholder="+44 20 7946 0192"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                   />
                 </div>
                 <div>
@@ -478,7 +478,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                     type="text"
                     value={passenger.nationality}
                     onChange={(e) => setPassenger({ ...passenger, nationality: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                   />
                 </div>
               </div>
@@ -497,7 +497,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 </div>
                 <div className="text-right">
                   <p className="text-slate-500 dark:text-slate-400">Total Payable</p>
-                  <p className="font-display text-lg font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
+                  <p className="font-display text-lg font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
                     {formatPrice(totalPriceUsd, currency)}
                   </p>
                 </div>
@@ -514,7 +514,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 <button
                   id="continue-to-crypto-payment"
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
                 >
                   Proceed to Crypto / Binance Pay
                 </button>
@@ -526,8 +526,8 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
           {step === 'PAYMENT' && (
             <form onSubmit={handleSubmitPendingPayment} className="space-y-6">
               {/* Strict Verification Notice */}
-              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300/60 dark:border-amber-400/25 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-[#3B82F6]/10 border border-blue-200 dark:border-[#3B82F6]/25 text-xs text-[#1E40AF] dark:text-[#93C5FD] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] shrink-0 mt-0.5" />
                 <div>
                   <strong>Strict Verification Gate:</strong> Submitting a payment reference holds
                   your seat in <code className="font-bold">PENDING_VERIFICATION</code> status.
@@ -549,8 +549,8 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       onClick={() => setSelectedMethod(m.id)}
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedMethod === m.id
-                          ? 'border-[#C5A059] bg-[#C5A059]/12 text-[#141413] dark:text-white'
-                          : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#C5A059]/50'
+                          ? 'border-[#1D4ED8] dark:border-[#3B82F6] bg-[#1D4ED8]/12 text-[#141413] dark:text-white'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#1D4ED8] dark:border-[#3B82F6]/50'
                       }`}
                     >
                       <p className="text-xs font-bold">{m.label}</p>
@@ -591,14 +591,14 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Exact Amount Due
                       </p>
-                      <p className="font-display text-2xl sm:text-3xl font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
+                      <p className="font-display text-2xl sm:text-3xl font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
                         {cryptoAmount} {methodMeta.symbol}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         Equivalent to {formatPrice(totalPriceUsd, currency)} ({orderRef})
                       </p>
                     </div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B365D] text-[#D8B774] text-xs font-bold tabular-nums">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B365D] text-[#3B82F6] text-xs font-bold tabular-nums">
                       <Clock className="w-3.5 h-3.5" />
                       {minutesStr}:{secsStr}
                     </div>
@@ -609,13 +609,13 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       {methodMeta.targetLabel}
                     </p>
                     <div className="flex items-center gap-2">
-                      <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#D8B774] break-all">
+                      <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#3B82F6] break-all">
                         {methodMeta.depositTarget}
                       </code>
                       <button
                         type="button"
                         onClick={handleCopyTarget}
-                        className="px-3 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#D8B774] hover:border-[#C5A059] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                        className="px-3 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#3B82F6] hover:border-[#1D4ED8] dark:border-[#3B82F6] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         {copied ? 'Copied' : 'Copy UID'}
@@ -679,7 +679,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       value={txIdInput}
                       onChange={(e) => setTxIdInput(e.target.value)}
                       placeholder="e.g., 0x9f3a84... or BNP-20261125-8841"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-sm font-mono text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-sm font-mono text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                     />
                   </div>
                 </div>
@@ -696,7 +696,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 <button
                   id="submit-pending-payment-btn"
                   type="submit"
-                  className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Wallet className="w-4 h-4" />
                   Submit Payment Reference (Pending Verification)
@@ -711,14 +711,14 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
               {activeBooking.status === 'PENDING_VERIFICATION' ? (
                 <>
                   {/* Waiting for Payment Detection Status Monitor */}
-                  <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-amber-400/50 dark:border-amber-400/30 space-y-4">
+                  <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#3B82F6]/40 dark:border-[#3B82F6]/30 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                        <div className="w-10 h-10 rounded-full bg-[#3B82F6]/15 flex items-center justify-center text-[#1D4ED8] dark:text-[#3B82F6]">
                           <Radio className="w-5 h-5 animate-pulse" />
                         </div>
                         <div>
-                          <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                          <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#3B82F6]/15 text-[#1D4ED8] dark:text-[#93C5FD]">
                             STATUS: PENDING_VERIFICATION
                           </span>
                           <h4 className="font-serif text-xl text-[#141413] dark:text-white mt-0.5">
@@ -730,7 +730,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                         <p className="text-[11px] uppercase tracking-wider text-slate-500">
                           Verification Window
                         </p>
-                        <p className="font-mono text-lg font-bold text-[#141413] dark:text-[#D8B774] tabular-nums">
+                        <p className="font-mono text-lg font-bold text-[#141413] dark:text-[#3B82F6] tabular-nums">
                           {minutesStr}:{secsStr}
                         </p>
                       </div>
@@ -751,7 +751,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       </div>
                       <div>
                         <p className="text-slate-500">Expected Deposit</p>
-                        <p className="font-mono font-bold text-[#141413] dark:text-[#D8B774] mt-0.5">
+                        <p className="font-mono font-bold text-[#141413] dark:text-[#3B82F6] mt-0.5">
                           {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
                         </p>
                       </div>
@@ -783,9 +783,9 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                   </div>
 
                   {/* Explicit Frontend Verification Webhook Simulator */}
-                  <div className="p-5 rounded-2xl border border-dashed border-[#C5A059] bg-[#C5A059]/8 space-y-3">
+                  <div className="p-5 rounded-2xl border border-dashed border-[#1D4ED8] dark:border-[#3B82F6] bg-[#1D4ED8]/8 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A85A32] dark:text-[#D8B774]">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8] dark:text-[#3B82F6]">
                         Verification Trigger (Frontend Webhook Simulator)
                       </p>
                       <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
@@ -803,7 +803,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       type="button"
                       disabled={isVerifying}
                       onClick={handleSimulateWebhookVerification}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                     >
                       <ShieldCheck className="w-4 h-4" />
                       {isVerifying
@@ -872,7 +872,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       type="button"
                       disabled={isDownloadingPdf}
                       onClick={handleDownloadTicket}
-                      className="px-6 py-3 rounded-xl bg-[#C5A059] hover:bg-[#D8B774] text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
+                      className="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
                     >
                       <Download className="w-4 h-4" />
                       {isDownloadingPdf ? 'Generating PDF...' : 'Download E-Ticket (PDF)'}

@@ -99,7 +99,7 @@ export function IntroPreloader({ onStartExit, onComplete }: IntroPreloaderProps)
         className="pointer-events-none absolute w-[min(92vw,960px)] h-[min(46vw,440px)] rounded-full blur-3xl"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(56,189,248,0.42) 0%, rgba(234,179,8,0.22) 48%, rgba(11,13,17,0) 75%)',
+            'radial-gradient(ellipse at center, rgba(56,189,248,0.42) 0%, rgba(29,78,216,0.28) 48%, rgba(11,13,17,0) 75%)',
         }}
         animate={{
           scale: [1, 1.15, 1],
@@ -178,7 +178,7 @@ export function IntroPreloader({ onStartExit, onComplete }: IntroPreloaderProps)
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg,#0284c7,#bae6fd,#fde68a,#f8fafc,#38bdf8,#e0f2fe,#0284c7)',
+                  'linear-gradient(100deg,#0284c7,#bae6fd,#93c5fd,#f8fafc,#38bdf8,#e0f2fe,#0284c7)',
                 backgroundSize: '300% 100%',
                 animation: 'introSky 4s linear infinite',
               }}
@@ -270,7 +270,7 @@ export function IntroPreloader({ onStartExit, onComplete }: IntroPreloaderProps)
         >
           <div className="h-[2px] flex-1 bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-sky-400 via-[#EAB308] to-amber-200 shadow-[0_0_12px_rgba(234,179,8,0.65)] transition-[width] duration-75 ease-linear"
+              className="h-full bg-gradient-to-r from-sky-400 via-[#3B82F6] to-[#1D4ED8] transition-[width] duration-75 ease-linear"
               style={{ width: `${progress}%` }}
             />
           </div>

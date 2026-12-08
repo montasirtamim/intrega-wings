@@ -201,7 +201,7 @@ export const ToursPage: React.FC = () => {
             transition={{ duration: 0.55, ease: AVIATION_EASE }}
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-8 sm:mb-10 border-b border-[#E2E0D8] dark:border-[#262624]"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#A85A32] dark:text-[#D08A64]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1D4ED8] dark:text-[#3B82F6]">
               Intrega Wings Expeditions
             </p>
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#5C5B57] dark:text-[#A5A39B] tabular-nums">
@@ -224,7 +224,7 @@ export const ToursPage: React.FC = () => {
                 whileHover={{ y: -5 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => scrollToCatalog(pillar.category)}
-                className={`group w-full rounded-xl overflow-hidden bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624] hover:border-[#A85A32] dark:hover:border-[#D08A64] transition-colors text-left cursor-pointer ${pillar.offsetClass}`}
+                className={`group w-full rounded-xl overflow-hidden bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624] hover:border-[#1D4ED8] dark:hover:border-[#3B82F6] transition-colors text-left cursor-pointer ${pillar.offsetClass}`}
               >
                 <div className="relative h-56 sm:h-64 md:h-72 overflow-hidden border-b border-[#E2E0D8] dark:border-[#262624]">
                   <img
@@ -235,14 +235,14 @@ export const ToursPage: React.FC = () => {
                 </div>
                 <div className="p-5 flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-mono tracking-[0.24em] text-[#A85A32] dark:text-[#D08A64] uppercase">
+                    <p className="text-[11px] font-mono tracking-[0.24em] text-[#1D4ED8] dark:text-[#3B82F6] uppercase">
                       {pillar.num} &middot; {pillar.label}
                     </p>
                     <p className="font-serif text-xl text-[#141413] dark:text-[#F4F3EE] mt-1">
                       {pillar.subtitle}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1E3A5F] dark:text-[#D08A64] shrink-0 pb-1">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-[#3B82F6] shrink-0 pb-1">
                     <span>Filter</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -269,7 +269,7 @@ export const ToursPage: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollToCatalog()}
-              className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#A85A32] dark:text-[#D08A64] hover:text-[#1E3A5F] dark:hover:text-[#F4F3EE] transition-colors cursor-pointer"
+              className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#1D4ED8] dark:text-[#3B82F6] hover:text-[#1D4ED8] dark:hover:text-[#F4F3EE] transition-colors cursor-pointer"
             >
               <span>Explore Full Packages</span>
               <motion.span
@@ -296,7 +296,7 @@ export const ToursPage: React.FC = () => {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E2E0D8] dark:border-[#262624]"
         >
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A85A32] dark:text-[#D08A64]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1D4ED8] dark:text-[#3B82F6]">
               Flight + Stay Dispatch
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-[#F4F3EE] mt-2">
@@ -312,7 +312,7 @@ export const ToursPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search destination or IATA (DAC, DXB...)"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#262624] bg-white dark:bg-[#1E1E1C] text-sm text-[#141413] dark:text-[#F4F3EE] placeholder:text-[#5C5B57] dark:placeholder:text-[#A5A39B] focus:outline-none focus:border-[#A85A32] dark:focus:border-[#D08A64] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#262624] bg-white dark:bg-[#1E1E1C] text-sm text-[#141413] dark:text-[#F4F3EE] placeholder:text-[#5C5B57] dark:placeholder:text-[#A5A39B] focus:outline-none focus:border-[#1D4ED8] dark:focus:border-[#3B82F6] transition-colors"
             />
           </div>
         </motion.div>
@@ -336,7 +336,7 @@ export const ToursPage: React.FC = () => {
                   <motion.span
                     layoutId="tour-category-pill"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#1E3A5F] dark:bg-[#D08A64]"
+                    className="absolute inset-0 rounded-full bg-[#1D4ED8] dark:bg-[#1D4ED8]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -358,7 +358,7 @@ export const ToursPage: React.FC = () => {
                   setActiveCategory('All Packages');
                   setSearchQuery('');
                 }}
-                className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D08A64] hover:underline cursor-pointer"
+                className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6] hover:underline cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -388,7 +388,7 @@ export const ToursPage: React.FC = () => {
                         className="absolute inset-0 w-full h-full object-cover"
                       />
                       <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 rounded-md bg-[#F6F5F0]/95 dark:bg-[#161615]/95 border border-[#DCD9D0] dark:border-[#262624] text-[10px] font-bold uppercase tracking-[0.2em] text-[#A85A32] dark:text-[#D08A64]">
+                        <span className="px-3 py-1 rounded-md bg-[#F6F5F0]/95 dark:bg-[#161615]/95 border border-[#DCD9D0] dark:border-[#262624] text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-[#3B82F6]">
                           {pkg.category}
                         </span>
                       </div>
@@ -399,7 +399,7 @@ export const ToursPage: React.FC = () => {
                       <div>
                         {/* Boarding-Pass Metadata Strip */}
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-3 border-b border-[#E2E0D8] dark:border-[#262624] text-xs font-medium text-[#5C5B57] dark:text-[#A5A39B] tabular-nums">
-                          <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1E3A5F] dark:text-[#D08A64]">
+                          <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1D4ED8] dark:text-[#3B82F6]">
                             <Plane className="w-3.5 h-3.5" />
                             {pkg.routeLabel} &middot; {pkg.flightNumber}
                           </span>
@@ -414,7 +414,7 @@ export const ToursPage: React.FC = () => {
                         </div>
 
                         <div className="mt-4 flex items-center gap-1.5 text-xs text-[#5C5B57] dark:text-[#A5A39B]">
-                          <MapPin className="w-3.5 h-3.5 text-[#A85A32] dark:text-[#D08A64] shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] shrink-0" />
                           <span>{pkg.location}</span>
                         </div>
 
@@ -440,7 +440,7 @@ export const ToursPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setExpandedId(isExpanded ? null : pkg.id)}
-                            className="px-4 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#262624] text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#F4F3EE] hover:border-[#A85A32] dark:hover:border-[#D08A64] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="px-4 py-2.5 rounded-lg border border-[#DCD9D0] dark:border-[#262624] text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#F4F3EE] hover:border-[#1D4ED8] dark:hover:border-[#3B82F6] inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <span>{isExpanded ? 'Hide Details' : 'View Full Details'}</span>
                             <ChevronDown
@@ -454,7 +454,7 @@ export const ToursPage: React.FC = () => {
                             type="button"
                             whileTap={{ scale: 0.98 }}
                             onClick={() => handleBookTour(pkg)}
-                            className="px-5 py-2.5 rounded-lg bg-[#1E3A5F] hover:bg-[#162C49] dark:bg-[#D08A64] dark:hover:bg-[#DDA07E] text-white dark:text-[#161615] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="px-5 py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <span>Book This Tour</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -477,13 +477,13 @@ export const ToursPage: React.FC = () => {
                         <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                           {/* Day-by-Day Itinerary */}
                           <div className="lg:col-span-7 space-y-4">
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D08A64]">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
                               Day-by-Day Itinerary
                             </p>
                             <div className="divide-y divide-[#E2E0D8] dark:divide-[#262624] border-y border-[#E2E0D8] dark:border-[#262624]">
                               {pkg.itinerary.map((step) => (
                                 <div key={step.day} className="py-3.5 flex gap-4">
-                                  <span className="text-xs font-mono font-bold text-[#A85A32] dark:text-[#D08A64] shrink-0 pt-0.5 tabular-nums">
+                                  <span className="text-xs font-mono font-bold text-[#1D4ED8] dark:text-[#3B82F6] shrink-0 pt-0.5 tabular-nums">
                                     {step.day}
                                   </span>
                                   <div>
@@ -502,7 +502,7 @@ export const ToursPage: React.FC = () => {
                           {/* Inclusions, Exclusions & Flight Cabin Option */}
                           <div className="lg:col-span-5 space-y-6">
                             <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D08A64] mb-3">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6] mb-3">
                                 Flight &amp; Cabin Option
                               </p>
                               <div className="grid grid-cols-2 gap-2.5">
@@ -520,14 +520,14 @@ export const ToursPage: React.FC = () => {
                                       }
                                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                                         active
-                                          ? 'border-[#1E3A5F] dark:border-[#D08A64] bg-white dark:bg-[#1E1E1C] text-[#141413] dark:text-[#F4F3EE]'
-                                          : 'border-[#DCD9D0] dark:border-[#262624] text-[#5C5B57] dark:text-[#A5A39B] hover:border-[#A85A32]'
+                                          ? 'border-[#1D4ED8] dark:border-[#3B82F6] bg-white dark:bg-[#1E1E1C] text-[#141413] dark:text-[#F4F3EE]'
+                                          : 'border-[#DCD9D0] dark:border-[#262624] text-[#5C5B57] dark:text-[#A5A39B] hover:border-[#1D4ED8]'
                                       }`}
                                     >
                                       <p className="text-xs font-bold uppercase tracking-wider">
                                         {cabin}
                                       </p>
-                                      <p className="text-[11px] mt-0.5 tabular-nums text-[#A85A32] dark:text-[#D08A64]">
+                                      <p className="text-[11px] mt-0.5 tabular-nums text-[#1D4ED8] dark:text-[#3B82F6]">
                                         {cabin === 'Economy'
                                           ? 'Included Base Fare'
                                           : `+${formatPrice(pkg.businessUpgradeUsd, currency)}`}
@@ -539,7 +539,7 @@ export const ToursPage: React.FC = () => {
                             </div>
 
                             <div>
-                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1E3A5F] dark:text-[#D08A64] mb-2.5">
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6] mb-2.5">
                                 What&apos;s Included
                               </p>
                               <ul className="space-y-1.5">
@@ -548,7 +548,7 @@ export const ToursPage: React.FC = () => {
                                     key={item}
                                     className="text-xs text-[#141413] dark:text-[#F4F3EE] flex items-start gap-2"
                                   >
-                                    <Check className="w-3.5 h-3.5 text-[#1E3A5F] dark:text-[#D08A64] shrink-0 mt-0.5" />
+                                    <Check className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] shrink-0 mt-0.5" />
                                     <span>{item}</span>
                                   </li>
                                 ))}

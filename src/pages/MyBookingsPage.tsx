@@ -53,14 +53,14 @@ export const MyBookingsPage: React.FC = () => {
   return (
     <div className="min-h-screen pb-20">
       {/* Page Header */}
-      <section className="bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-14 border-b border-[#C5A059]/25">
+      <section className="bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-14 border-b border-[#1D4ED8] dark:border-[#3B82F6]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D8B774]"
+              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3B82F6]"
             >
               Passenger Ledger &amp; E-Ticket Vault
             </motion.p>
@@ -91,7 +91,7 @@ export const MyBookingsPage: React.FC = () => {
           >
             <Link
               to="/flights"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#C5A059] hover:bg-[#D8B774] text-[#070F1D] text-xs font-bold uppercase tracking-wider shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <Plane className="w-4 h-4" />
               Book New Flight
@@ -112,11 +112,11 @@ export const MyBookingsPage: React.FC = () => {
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.4, delay: 0.12 }}
-              className="w-16 h-16 rounded-2xl bg-[#1B365D] dark:bg-[#C5A059]/15 text-[#D8B774] flex items-center justify-center mx-auto mb-5"
+              className="w-16 h-16 rounded-2xl bg-[#1B365D] dark:bg-[#1D4ED8]/15 text-[#3B82F6] flex items-center justify-center mx-auto mb-5"
             >
               <Lock className="w-8 h-8" />
             </motion.div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D8B774]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
               Private Traveler Vault
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] dark:text-white mt-2">
@@ -131,14 +131,14 @@ export const MyBookingsPage: React.FC = () => {
                 id="my-bookings-login-cta"
                 to="/login"
                 state={{ from: '/my-bookings' }}
-                className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 Log in to view your bookings
               </Link>
               <Link
                 to="/signup"
                 state={{ from: '/my-bookings' }}
-                className="px-6 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#D8B774]/30 text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#D8B774] hover:border-[#C5A059] transition-colors"
+                className="px-6 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#3B82F6]/30 text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#3B82F6] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
               >
                 Create Account
               </Link>
@@ -162,8 +162,8 @@ export const MyBookingsPage: React.FC = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-[#1B365D] text-white dark:bg-[#C5A059] dark:text-[#070F1D]'
-                      : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#C5A059]'
+                      ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white'
+                      : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#1D4ED8] dark:border-[#3B82F6]'
                   }`}
                 >
                   {tab.label}
@@ -174,7 +174,7 @@ export const MyBookingsPage: React.FC = () => {
         {/* Bookings Grid */}
         {visibleBookings.length === 0 ? (
           <div className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-14 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#D8B774]/10 text-[#A85A32] dark:text-[#D8B774] flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#3B82F6]/15 text-[#1D4ED8] dark:text-[#3B82F6] flex items-center justify-center mx-auto mb-4">
               <Ticket className="w-7 h-7" />
             </div>
             <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
@@ -186,7 +186,7 @@ export const MyBookingsPage: React.FC = () => {
             </p>
             <Link
               to="/flights"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-[#1B365D] dark:bg-[#C5A059] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-[#1B365D] dark:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-wider"
             >
               <Plane className="w-4 h-4" />
               Search Flights
@@ -212,7 +212,7 @@ export const MyBookingsPage: React.FC = () => {
                       isConfirmed
                         ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                         : isPending
-                          ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20 text-amber-800 dark:text-amber-300'
+                          ? 'bg-blue-50 dark:bg-[#3B82F6]/10 border-blue-200 dark:border-[#3B82F6]/25 text-[#1E40AF] dark:text-[#93C5FD]'
                           : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-[#2B2A27] text-slate-500 dark:text-slate-400'
                     }`}
                   >
@@ -233,7 +233,7 @@ export const MyBookingsPage: React.FC = () => {
                   <div className="p-5 space-y-5">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D8B774]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6]">
                           {booking.flight.airline} &bull; {booking.flight.flightNumber}
                         </p>
                         <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
@@ -264,14 +264,14 @@ export const MyBookingsPage: React.FC = () => {
                         <div className="space-y-1">
                           <div
                             className={`h-1.5 rounded-full ${
-                              isConfirmed ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'
+                              isConfirmed ? 'bg-emerald-500' : 'bg-[#3B82F6] animate-pulse'
                             }`}
                           />
                           <span
                             className={
                               isConfirmed
                                 ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-amber-600 dark:text-amber-300'
+                                : 'text-[#1D4ED8] dark:text-[#93C5FD]'
                             }
                           >
                             2. Verification
@@ -346,7 +346,7 @@ export const MyBookingsPage: React.FC = () => {
                           type="button"
                           disabled={downloadingId === booking.id}
                           onClick={() => handleDownload(booking)}
-                          className="px-4 py-2 rounded-xl bg-[#C5A059] hover:bg-[#D8B774] text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                          className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
                         >
                           <Download className="w-3.5 h-3.5" />
                           {downloadingId === booking.id ? 'Generating...' : 'Download E-Ticket (PDF)'}
@@ -370,7 +370,7 @@ export const MyBookingsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => navigate(`/booking?verifyBookingId=${booking.id}`)}
-                          className="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer"
                         >
                           Verify Payment
                         </button>

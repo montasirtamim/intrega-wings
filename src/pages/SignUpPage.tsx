@@ -66,7 +66,7 @@ export const SignUpPage: React.FC = () => {
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 0.4, scale: 1 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#C5A059]/10 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#1D4ED8]/10 blur-3xl"
       />
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.985 }}
@@ -75,7 +75,7 @@ export const SignUpPage: React.FC = () => {
         className="relative z-10 w-full max-w-md rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-2xl overflow-hidden"
       >
         {/* Top Luxury Aviation Header */}
-        <div className="px-7 py-7 bg-[#1B365D] text-white border-b border-[#D4AF37]/30 text-center space-y-3">
+        <div className="px-7 py-7 bg-[#1B365D] text-white border-b border-[#1D4ED8] dark:border-[#3B82F6]/30 text-center space-y-3">
           <div className="flex justify-center">
             <Link to="/" aria-label="Intrega Wings Home" className="hover:opacity-90 transition-opacity">
               <BrandLogo inverted compact />
@@ -111,7 +111,7 @@ export const SignUpPage: React.FC = () => {
                 Full Name *
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="signup-name"
                   type="text"
@@ -123,7 +123,7 @@ export const SignUpPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Enter your full name"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 />
               </div>
             </div>
@@ -136,7 +136,7 @@ export const SignUpPage: React.FC = () => {
                 Email Address *
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="signup-email"
                   type="email"
@@ -148,7 +148,7 @@ export const SignUpPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="name@domain.com"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 />
               </div>
             </div>
@@ -161,7 +161,7 @@ export const SignUpPage: React.FC = () => {
                 Phone Number *
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Phone className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="signup-phone"
                   type="tel"
@@ -173,7 +173,7 @@ export const SignUpPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="+880 1700 000000"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 />
               </div>
             </div>
@@ -186,7 +186,7 @@ export const SignUpPage: React.FC = () => {
                 Password *
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="signup-password"
                   type={showPassword ? 'text' : 'password'}
@@ -198,13 +198,13 @@ export const SignUpPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#C5A059] transition-colors cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1D4ED8] dark:text-[#3B82F6] transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -219,7 +219,7 @@ export const SignUpPage: React.FC = () => {
                 Confirm Password *
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="signup-confirm-password"
                   type={showPassword ? 'text' : 'password'}
@@ -231,7 +231,7 @@ export const SignUpPage: React.FC = () => {
                     if (error) setError('');
                   }}
                   placeholder="Confirm your password"
-                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ export const SignUpPage: React.FC = () => {
               type="submit"
               disabled={isSubmitting}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3.5 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#D4AF37] dark:hover:bg-[#E0BE52] disabled:opacity-70 text-white dark:text-[#070D19] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] disabled:opacity-70 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -259,7 +259,7 @@ export const SignUpPage: React.FC = () => {
             <Link
               to="/login"
               state={{ from: fromPath }}
-              className="font-semibold text-[#141413] dark:text-[#D4AF37] hover:underline"
+              className="font-semibold text-[#141413] dark:text-[#3B82F6] hover:underline"
             >
               Sign In
             </Link>

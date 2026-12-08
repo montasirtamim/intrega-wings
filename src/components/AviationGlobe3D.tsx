@@ -64,12 +64,12 @@ function getPalette(theme: ThemeMode): Palette {
       wireColor: 0x3a3935,
       wireOpacity: 0.34,
       dotColor: 0xa5a39b,
-      arcColor: 0xd08a64, // Warm terracotta
+      arcColor: 0x3b82f6, // Sky cobalt
       arcOpacity: 0.62,
       jetColor: 0xf4f3ee,
-      trailColor: 0xd08a64,
-      beaconColor: 0xeab308,
-      atmosphereColor: new THREE.Color(0xd08a64),
+      trailColor: 0x3b82f6,
+      beaconColor: 0x60a5fa,
+      atmosphereColor: new THREE.Color(0x3b82f6),
     };
   }
   return {
@@ -77,11 +77,11 @@ function getPalette(theme: ThemeMode): Palette {
     wireColor: 0x6483ab,
     wireOpacity: 0.32,
     dotColor: 0xd6e1ef,
-    arcColor: 0xd97745, // Warm terracotta-amber routes
+    arcColor: 0x1d4ed8, // Aviation cobalt routes
     arcOpacity: 0.72,
     jetColor: 0xf6f5f0,
-    trailColor: 0xd97745,
-    beaconColor: 0xeab308,
+    trailColor: 0x1d4ed8,
+    beaconColor: 0x60a5fa,
     atmosphereColor: new THREE.Color(0x94b8e0),
   };
 }
@@ -150,7 +150,7 @@ export const AviationGlobe3D: React.FC<AviationGlobe3DProps> = ({ theme }) => {
     const dirLight = new THREE.DirectionalLight(0xe2ecff, 1.15);
     dirLight.position.set(5, 4, 6);
     scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(0xeab308, 0.45);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.45);
     rimLight.position.set(-5, -2, -4);
     scene.add(rimLight);
 
@@ -513,7 +513,7 @@ export const AviationGlobe3D: React.FC<AviationGlobe3DProps> = ({ theme }) => {
 
       {/* Subtle Hub Legend & Drag Hint */}
       <div className="pointer-events-none absolute bottom-1 inset-x-0 flex flex-wrap items-center justify-center gap-2 px-3">
-        <span className="px-2.5 py-1 rounded-full bg-[#070F1D]/65 backdrop-blur-sm border border-[#D8B774]/30 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D8B774]">
+        <span className="px-2.5 py-1 rounded-full bg-[#141413]/75 backdrop-blur-sm border border-[#3B82F6]/40 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
           Drag to Rotate &bull; DAC &bull; DXB &bull; LHR &bull; HND &bull; ICN &bull; JFK
         </span>
       </div>

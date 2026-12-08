@@ -33,7 +33,7 @@ function GlobalAuthToast() {
           className="fixed top-24 right-4 left-4 sm:left-auto sm:max-w-md z-50 px-4 py-3.5 rounded-xl bg-[#1B365D] dark:bg-[#1C1C1A] text-white border border-[#E2DFD7]/30 dark:border-[#2B2A27] shadow-lg flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
-            <Lock className="w-4 h-4 text-[#D08A64] shrink-0" />
+            <Lock className="w-4 h-4 text-[#3B82F6] shrink-0" />
             <span>{toastMessage}</span>
           </div>
           <button

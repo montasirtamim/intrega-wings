@@ -19,8 +19,8 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
   });
 
   const pageWidth = doc.internal.pageSize.getWidth();
-  const navy: [number, number, number] = [11, 31, 58]; // #0B1F3A
-  const gold: [number, number, number] = [197, 160, 89]; // #C5A059
+  const navy: [number, number, number] = [27, 54, 93]; // #1B365D
+  const cobalt: [number, number, number] = [29, 78, 216]; // #1D4ED8
   const slateText: [number, number, number] = [30, 41, 59];
   const mutedText: [number, number, number] = [100, 116, 139];
   const emerald: [number, number, number] = [16, 130, 92];
@@ -31,11 +31,11 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
   doc.rect(0, 0, pageWidth, 42, 'F');
 
   // Gold bottom accent rule on header
-  doc.setFillColor(...gold);
+  doc.setFillColor(...cobalt);
   doc.rect(0, 42, pageWidth, 1.5, 'F');
 
   // Vector Wing Emblem in header
-  doc.setDrawColor(...gold);
+  doc.setDrawColor(...cobalt);
   doc.setLineWidth(0.9);
   doc.line(16, 17, 29, 13);
   doc.line(18, 21, 31, 17.5);
@@ -117,7 +117,7 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
   doc.text('FLIGHT ITINERARY', 16, 118);
 
   if (booking.flight.isOfficialIntrega) {
-    doc.setFillColor(...gold);
+    doc.setFillColor(...cobalt);
     doc.roundedRect(68, 113, 52, 6, 1.5, 1.5, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -149,10 +149,10 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
   doc.text(booking.flight.destination.code, pageWidth - 22, 149, { align: 'right' });
 
   // Flight Path Connector
-  doc.setDrawColor(...gold);
+  doc.setDrawColor(...cobalt);
   doc.setLineWidth(0.7);
   doc.line(54, 146, pageWidth - 54, 146);
-  doc.setFillColor(...gold);
+  doc.setFillColor(...cobalt);
   doc.circle(54, 146, 1.4, 'F');
   doc.circle(pageWidth - 54, 146, 1.4, 'F');
   doc.setFont('helvetica', 'bold');
@@ -203,7 +203,7 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
     width: 240,
     margin: 1,
     color: {
-      dark: '#0B1F3A',
+      dark: '#1B365D',
       light: '#FFFFFF',
     },
   });
@@ -239,7 +239,7 @@ export async function generateETicketPdf(booking: Booking): Promise<void> {
   }
 
   // Footer Notices
-  doc.setDrawColor(...gold);
+  doc.setDrawColor(...cobalt);
   doc.setLineWidth(0.4);
   doc.line(16, 264, pageWidth - 16, 264);
 

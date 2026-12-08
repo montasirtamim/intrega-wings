@@ -26,24 +26,24 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
           rx="10"
           className={
             inverted
-              ? 'fill-white/10 stroke-[#D8B774]/40'
-              : 'fill-[#0B1F3A] dark:fill-[#111C2E] stroke-[#C5A059]/45'
+              ? 'fill-white/10 stroke-[#3B82F6]/45'
+              : 'fill-[#1B365D] dark:fill-[#1C1C1A] stroke-[#1D4ED8]/45 dark:stroke-[#3B82F6]/45'
           }
           strokeWidth="1.2"
         />
-        {/* Sculpted Triple Wing Feathers */}
+        {/* Sculpted Triple Wing Feathers in Aviation Cobalt & Sky */}
         <path
           d="M9 26.5C15.5 23.5 23.5 18.5 34.5 11.5C31.2 16.8 25.8 21.8 18.5 25.5L9 26.5Z"
-          fill="#C5A059"
+          fill="#3B82F6"
         />
         <path
           d="M12.5 30.2C18.5 27.6 25.2 23.6 33.8 18.2C30.8 22.8 26.2 26.7 19.8 29.8L12.5 30.2Z"
-          fill="#D8B774"
+          fill="#60A5FA"
         />
         <path
           d="M17.5 33.2C22.2 31.3 27.2 28.4 32.5 24.8C30.2 28.2 26.8 30.9 22.4 33L17.5 33.2Z"
-          fill="#C5A059"
-          fillOpacity="0.78"
+          fill="#93C5FD"
+          fillOpacity="0.85"
         />
       </svg>
 
@@ -51,14 +51,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
         <span
           className={`font-serif font-semibold tracking-[0.14em] ${
             compact ? 'text-base' : 'text-lg sm:text-xl'
-          } ${inverted ? 'text-white' : 'text-[#141413] dark:text-[#F8FAFC]'}`}
+          } ${inverted ? 'text-white' : 'text-[#141413] dark:text-[#F2F0E9]'}`}
         >
           INTREGA WINGS
         </span>
         {!compact && (
           <span
             className={`text-[10px] uppercase tracking-[0.26em] font-medium mt-1 ${
-              inverted ? 'text-[#D8B774]' : 'text-[#A85A32] dark:text-[#D8B774]'
+              inverted ? 'text-[#9CA3AF]' : 'text-[#4B5563] dark:text-[#9CA3AF]'
             }`}
           >
             International Air Agency

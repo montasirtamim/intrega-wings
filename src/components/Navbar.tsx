@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative text-sm font-medium tracking-wide transition-colors py-2 group ${
       isActive
-        ? 'text-[#141413] dark:text-[#D8B774] font-semibold'
+        ? 'text-[#141413] dark:text-[#3B82F6] font-semibold'
         : 'text-[#334155] hover:text-[#141413] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]'
     }`;
 
@@ -79,7 +79,7 @@ export const Navbar: React.FC = () => {
                 <>
                   <span>Home</span>
                   <span
-                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C5A059] transition-transform origin-left duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D4ED8] transition-transform origin-left duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
                 <>
                   <span>Flights</span>
                   <span
-                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C5A059] transition-transform origin-left duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D4ED8] transition-transform origin-left duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
                 <>
                   <span>Tours</span>
                   <span
-                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C5A059] transition-transform origin-left duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D4ED8] transition-transform origin-left duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -119,13 +119,13 @@ export const Navbar: React.FC = () => {
                   <span className="inline-flex items-center gap-2">
                     <span>My Bookings</span>
                     {activeBookingsCount > 0 && (
-                      <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full tabular-nums bg-[#C5A059] text-[#070F1D]">
+                      <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold rounded-full tabular-nums bg-[#1D4ED8] text-white">
                         {activeBookingsCount}
                       </span>
                     )}
                   </span>
                   <span
-                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C5A059] transition-transform origin-left duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D4ED8] transition-transform origin-left duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
                 <>
                   <span>Contact</span>
                   <span
-                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C5A059] transition-transform origin-left duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#1D4ED8] transition-transform origin-left duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -150,13 +150,13 @@ export const Navbar: React.FC = () => {
           {/* Desktop Controls: Currency, Theme, Auth */}
           <div className="hidden lg:flex items-center gap-2.5">
             <div className="relative flex items-center">
-              <Globe className="w-3.5 h-3.5 text-[#A85A32] dark:text-[#D8B774] absolute left-2.5 pointer-events-none" />
+              <Globe className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-2.5 pointer-events-none" />
               <select
                 id="currency-selector-desktop"
                 aria-label="Select Currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="pl-8 pr-2.5 py-2 text-xs font-semibold tracking-wider uppercase rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F8FAFC] focus:outline-none focus:border-[#C5A059] cursor-pointer transition-colors"
+                className="pl-8 pr-2.5 py-2 text-xs font-semibold tracking-wider uppercase rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F8FAFC] focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6] cursor-pointer transition-colors"
               >
                 {Object.values(CURRENCIES).map((c) => (
                   <option key={c.code} value={c.code}>
@@ -171,7 +171,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              className="p-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#D8B774] hover:border-[#C5A059] transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#3B82F6] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -185,16 +185,16 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
                   aria-expanded={profileMenuOpen}
-                  className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1B365D]/6 dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#C5A059] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1B365D]/6 dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors cursor-pointer"
                 >
                   {user.avatarDataUrl ? (
                     <img
                       src={user.avatarDataUrl}
                       alt={user.fullName}
-                      className="w-6 h-6 rounded-full object-cover border border-[#C5A059]/60"
+                      className="w-6 h-6 rounded-full object-cover border border-[#1D4ED8] dark:border-[#3B82F6]/60"
                     />
                   ) : (
-                    <span className="w-6 h-6 rounded-full bg-[#C5A059] text-[#070F1D] text-[10px] font-bold flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-[#1D4ED8] text-white text-[10px] font-bold flex items-center justify-center">
                       {initials}
                     </span>
                   )}
@@ -230,7 +230,7 @@ export const Navbar: React.FC = () => {
                           to="/profile"
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#141413] dark:text-slate-200 hover:bg-[#1B365D]/5 dark:hover:bg-white/5 transition-colors"
                         >
-                          <User className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <User className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
                           <span>My Profile</span>
                         </Link>
                         <Link
@@ -238,11 +238,11 @@ export const Navbar: React.FC = () => {
                           className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#141413] dark:text-slate-200 hover:bg-[#1B365D]/5 dark:hover:bg-white/5 transition-colors"
                         >
                           <span className="inline-flex items-center gap-2.5">
-                            <Ticket className="w-3.5 h-3.5 text-[#C5A059]" />
+                            <Ticket className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6]" />
                             <span>My Bookings</span>
                           </span>
                           {activeBookingsCount > 0 && (
-                            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums bg-[#C5A059] text-[#070F1D]">
+                            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums bg-[#1D4ED8] text-white">
                               {activeBookingsCount}
                             </span>
                           )}
@@ -265,13 +265,13 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3.5 py-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] text-xs font-semibold tracking-wider uppercase text-[#141413] dark:text-[#F8FAFC] hover:border-[#C5A059] transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] text-xs font-semibold tracking-wider uppercase text-[#141413] dark:text-[#F8FAFC] hover:border-[#1D4ED8] dark:border-[#3B82F6] transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-4 py-2 rounded-lg bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold tracking-wider uppercase transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold tracking-wider uppercase transition-colors"
                 >
                   Sign Up
                 </Link>
@@ -285,7 +285,7 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/my-bookings"
                 aria-label="My Bookings"
-                className="px-2.5 py-1.5 rounded-lg bg-[#C5A059] text-[#070F1D] text-xs font-bold tabular-nums"
+                className="px-2.5 py-1.5 rounded-lg bg-[#1D4ED8] text-white text-xs font-bold tabular-nums"
               >
                 {activeBookingsCount}
               </Link>
@@ -295,7 +295,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#D8B774]"
+              className="p-2 rounded-lg border border-[#DCD9D0] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#3B82F6]"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -339,14 +339,14 @@ export const Navbar: React.FC = () => {
                     className={({ isActive }) =>
                       `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#1B365D] text-white dark:bg-[#C5A059] dark:text-[#070F1D] font-semibold'
+                          ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white font-semibold'
                           : 'text-[#141413] dark:text-[#F8FAFC] hover:bg-[#1B365D]/5 dark:hover:bg-white/5'
                       }`
                     }
                   >
                     <span>{item.label}</span>
                     {item.to === '/my-bookings' && activeBookingsCount > 0 && (
-                      <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-[#C5A059] text-[#070F1D]">
+                      <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-[#1D4ED8] text-white">
                         {activeBookingsCount}
                       </span>
                     )}
@@ -378,7 +378,7 @@ export const Navbar: React.FC = () => {
                 {user ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-8 h-8 rounded-full bg-[#C5A059] text-[#070F1D] text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center shrink-0">
                         {initials}
                       </span>
                       <div className="min-w-0">
@@ -410,7 +410,7 @@ export const Navbar: React.FC = () => {
                     </Link>
                     <Link
                       to="/signup"
-                      className="py-2.5 px-4 rounded-xl bg-[#1B365D] dark:bg-[#C5A059] text-center text-xs font-semibold uppercase tracking-wider text-white dark:text-[#070F1D] inline-flex items-center justify-center gap-1.5"
+                      className="py-2.5 px-4 rounded-xl bg-[#1B365D] dark:bg-[#1D4ED8] text-center text-xs font-semibold uppercase tracking-wider text-white dark:text-[#070F1D] inline-flex items-center justify-center gap-1.5"
                     >
                       <UserPlus className="w-3.5 h-3.5" />
                       Sign Up

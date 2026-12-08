@@ -8,13 +8,13 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Dedicated Contact Page Header (No Ticketing System) */}
-      <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-14 border-b border-[#C5A059]/25">
+      <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-14 border-b border-[#1D4ED8] dark:border-[#3B82F6]/25">
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 0.08, scale: 1 }}
           transition={{ duration: 1, ease: AVIATION_EASE }}
-          className="absolute -right-8 -top-8 pointer-events-none text-[#D8B774]"
+          className="absolute -right-8 -top-8 pointer-events-none text-[#3B82F6]"
         >
           <Headphones className="w-64 h-64" strokeWidth={0.75} />
         </motion.div>
@@ -24,7 +24,7 @@ export const ContactPage: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: AVIATION_EASE }}
-            className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D8B774]"
+            className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3B82F6]"
           >
             24/7 Global Support &amp; Media Channels
           </motion.p>

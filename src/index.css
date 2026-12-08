@@ -7,14 +7,14 @@
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-alabaster: #F8FAFC;
-  --color-navy: #0B1F3A;
-  --color-navy-deep: #071426;
-  --color-obsidian: #070F1D;
-  --color-slate-surface: #111C2E;
-  --color-gold: #C5A059;
-  --color-gold-champagne: #D8B774;
-  --color-gold-muted: #9E7E3E;
+  --color-alabaster: #F6F5F0;
+  --color-navy: #1B365D;
+  --color-navy-deep: #142947;
+  --color-obsidian: #141413;
+  --color-slate-surface: #1C1C1A;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-hover: #1E40AF;
+  --color-sky-cobalt: #3B82F6;
 }
 
 @layer base {
@@ -33,12 +33,12 @@
   }
 }
 
-/* Subtle editorial paper grain & architectural hairline dividers */
+/* Architectural hairline dividers */
 .aviation-hairline {
-  border-color: rgba(11, 31, 58, 0.1);
+  border-color: #E2DFD7;
 }
 .dark .aviation-hairline {
-  border-color: rgba(216, 183, 116, 0.14);
+  border-color: #2B2A27;
 }
 
 /* Custom subtle scrollbars */
@@ -50,11 +50,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(11, 31, 58, 0.22);
+  background: rgba(20, 20, 19, 0.2);
   border-radius: 999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(216, 183, 116, 0.25);
+  background: rgba(59, 130, 246, 0.3);
 }
 
 /* Hero Airplane flight arc & atmospheric cloud drift */

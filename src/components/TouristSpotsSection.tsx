@@ -94,7 +94,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
       {/* Section Heading */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#A85A32] dark:text-[#D8B774]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1D4ED8] dark:text-[#3B82F6]">
             Direct-to-Official Partner Access
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
@@ -116,8 +116,8 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-[#1B365D] text-white dark:bg-[#C5A059] dark:text-[#070F1D]'
-                  : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#C5A059]'
+                  ? 'bg-[#1B365D] text-white dark:bg-[#1D4ED8] dark:text-white'
+                  : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#1D4ED8] dark:border-[#3B82F6]'
               }`}
             >
               {cat}
@@ -135,7 +135,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
-            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#C5A059]/60 transition-all duration-300 flex flex-col"
+            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1D4ED8] dark:border-[#3B82F6]/60 transition-all duration-300 flex flex-col"
           >
             {/* Destination Photograph */}
             <div className="relative h-56 overflow-hidden bg-[#1B365D]">
@@ -148,7 +148,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
               <div className="absolute inset-0 bg-gradient-to-t from-[#070F1D]/80 via-[#070F1D]/15 to-transparent" />
 
               <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md bg-[#1B365D]/85 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-[#D8B774] border border-[#C5A059]/30">
+                <span className="px-2.5 py-1 rounded-md bg-[#1B365D]/85 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-[#3B82F6] border border-[#1D4ED8] dark:border-[#3B82F6]/30">
                   {spot.category}
                 </span>
               </div>
@@ -161,13 +161,13 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
 
               <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between text-white">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
-                  <MapPin className="w-3.5 h-3.5 text-[#D8B774]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#3B82F6]" />
                   <span>
                     {spot.city}, {spot.country} ({spot.nearestAirportCode})
                   </span>
                 </div>
                 <div className="inline-flex items-center gap-1 text-xs font-semibold">
-                  <Star className="w-3.5 h-3.5 fill-[#C5A059] text-[#C5A059]" />
+                  <Star className="w-3.5 h-3.5 fill-[#1D4ED8] dark:fill-[#3B82F6] text-[#1D4ED8] dark:text-[#3B82F6]" />
                   <span>{spot.rating}</span>
                 </div>
               </div>
@@ -176,7 +176,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             {/* Card Content */}
             <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
               <div>
-                <h3 className="font-serif text-xl font-medium text-[#141413] dark:text-white group-hover:text-[#A85A32] dark:group-hover:text-[#D8B774] transition-colors">
+                <h3 className="font-serif text-xl font-medium text-[#141413] dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-[#3B82F6] transition-colors">
                   {spot.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
@@ -189,7 +189,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                       key={item}
                       className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#C5A059] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#3B82F6] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -211,7 +211,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                   id={`book-spot-${spot.id}`}
                   type="button"
                   onClick={() => openSpotModal(spot)}
-                  className="px-4 py-2.5 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Reserve Official</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -238,9 +238,9 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
               className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#DCD9D0] dark:border-[#2B2A27] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
             >
               {/* Header */}
-              <div className="px-6 py-4 bg-[#1B365D] text-white flex items-center justify-between border-b border-[#C5A059]/30 shrink-0">
+              <div className="px-6 py-4 bg-[#1B365D] text-white flex items-center justify-between border-b border-[#1D4ED8] dark:border-[#3B82F6]/30 shrink-0">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8B774] font-semibold">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#3B82F6] font-semibold">
                     Direct Partner Handoff &bull; {selectedSpot.officialProviderName}
                   </p>
                   <h3 id="spot-handoff-title" className="font-serif text-xl mt-0.5">
@@ -265,12 +265,12 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                       Visit Date
                     </label>
                     <div className="relative">
-                      <Calendar className="w-4 h-4 text-[#C5A059] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Calendar className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="date"
                         value={visitDate}
                         onChange={(e) => setVisitDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                       />
                     </div>
                   </div>
@@ -280,11 +280,11 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                       Guests
                     </label>
                     <div className="relative">
-                      <Users className="w-4 h-4 text-[#C5A059] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Users className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         value={guests}
                         onChange={(e) => setGuests(Number(e.target.value))}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                       >
                         {[1, 2, 3, 4, 5, 6, 8].map((n) => (
                           <option key={n} value={n}>
@@ -304,7 +304,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                       value={guestEmail}
                       onChange={(e) => setGuestEmail(e.target.value)}
                       placeholder="guest@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#C5A059]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#1D4ED8] dark:border-[#3B82F6]"
                     />
                   </div>
                 </div>
@@ -323,8 +323,8 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                         onClick={() => setPackageId(pkg.id)}
                         className={`w-full p-4 rounded-xl border text-left transition-all flex items-center justify-between gap-4 cursor-pointer ${
                           isSelected
-                            ? 'border-[#C5A059] bg-[#C5A059]/10'
-                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#C5A059]/50'
+                            ? 'border-[#1D4ED8] dark:border-[#3B82F6] bg-[#1D4ED8]/10'
+                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#1D4ED8] dark:border-[#3B82F6]/50'
                         }`}
                       >
                         <div>
@@ -335,7 +335,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                             {pkg.perks.join(' • ')}
                           </p>
                         </div>
-                        <p className="font-display font-bold text-base text-[#141413] dark:text-[#D8B774] tabular-nums shrink-0">
+                        <p className="font-display font-bold text-base text-[#141413] dark:text-[#3B82F6] tabular-nums shrink-0">
                           {formatPrice(pkg.priceUsd, currency)}
                         </p>
                       </button>
@@ -346,7 +346,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                 {/* Pre-filled Deep-Link Preview */}
                 <div className="p-4 rounded-xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A85A32] dark:text-[#D8B774]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6]">
                       <Compass className="w-3.5 h-3.5" />
                       Pre-Filled Official Booking URL
                     </span>
@@ -364,7 +364,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                   </p>
 
                   {showDevPayload && (
-                    <pre className="mt-3 p-3 rounded-lg bg-[#1B365D] text-[#D8B774] text-[11px] font-mono overflow-x-auto leading-relaxed">
+                    <pre className="mt-3 p-3 rounded-lg bg-[#1B365D] text-[#3B82F6] text-[11px] font-mono overflow-x-auto leading-relaxed">
                       {apiPayloadPreview}
                     </pre>
                   )}
@@ -397,7 +397,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setHandoffTriggered(true)}
-                    className="px-6 py-3 rounded-xl bg-[#1B365D] hover:bg-[#142947] dark:bg-[#C5A059] dark:hover:bg-[#D8B774] text-white dark:text-[#070F1D] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-lg transition-colors"
+                    className="px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] dark:bg-[#1D4ED8] dark:hover:bg-[#1E40AF] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow-lg transition-colors"
                   >
                     <span>Continue to Official Portal</span>
                     <ExternalLink className="w-4 h-4" />

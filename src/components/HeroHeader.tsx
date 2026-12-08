@@ -20,9 +20,9 @@ export const HeroHeader: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#A85A32] dark:text-[#D08A64] text-[11px] font-semibold tracking-[0.2em] uppercase mb-6"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#1D4ED8] dark:text-[#3B82F6] text-[11px] font-semibold tracking-[0.2em] uppercase mb-6"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A85A32] dark:bg-[#D08A64]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] dark:bg-[#3B82F6]" />
               <span>Flagship Carrier &bull; Accredited Air Agency</span>
             </motion.div>
 
@@ -33,7 +33,7 @@ export const HeroHeader: React.FC = () => {
               className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-tight leading-[1.08] text-[#141413] dark:text-[#F2F0E9]"
             >
               International &amp; Domestic{' '}
-              <span className="text-[#1B365D] dark:text-[#D08A64] italic font-normal">
+              <span className="text-[#1D4ED8] dark:text-[#3B82F6] italic font-normal">
                 Air Ticketing
               </span>
               , Crafted for Clarity.
@@ -57,15 +57,15 @@ export const HeroHeader: React.FC = () => {
               className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs sm:text-sm text-[#575652] dark:text-[#A5A39B] border-t border-[#E2DFD7] dark:border-[#2B2A27] pt-6"
             >
               <div className="flex items-center gap-2.5">
-                <Compass className="w-4 h-4 text-[#A85A32] dark:text-[#D08A64]" />
+                <Compass className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6]" />
                 <span>Official Intrega Fleet &amp; Global Partner GDS</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#A85A32] dark:text-[#D08A64]" />
+                <ShieldCheck className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6]" />
                 <span>Verified Crypto &amp; Binance Pay Gate</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Award className="w-4 h-4 text-[#A85A32] dark:text-[#D08A64]" />
+                <Award className="w-4 h-4 text-[#1D4ED8] dark:text-[#3B82F6]" />
                 <span>Instant Official PDF E-Ticket Issuance</span>
               </div>
             </motion.div>
