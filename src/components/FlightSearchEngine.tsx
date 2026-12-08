@@ -237,13 +237,13 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
   };
 
   return (
-    <section id="flights" className="relative z-30 -mt-20 sm:-mt-24">
+    <section id="flights" className="relative z-20 -mt-20 md:-mt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] shadow-[0_24px_60px_-20px_rgba(11,31,58,0.18)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] p-5 sm:p-8"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-xl bg-white dark:bg-[#1C1C1A] border border-slate-200 dark:border-neutral-800 shadow-lg p-5 sm:p-8"
         >
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Trip Type Tabs & Cabin Quick Summary */}
