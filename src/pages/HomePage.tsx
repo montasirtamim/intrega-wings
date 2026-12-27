@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Award, Compass, Globe2, Plane, ShieldCheck } from 'lucide-react';
 import { ContactAndSocialSection } from '../components/ContactAndSocialSection';
 import { HeroSearch } from '../components/HeroSearch';
+import { PromotionsSection } from '../components/PromotionsSection';
 import { useApp } from '../context/AppContext';
 import type { FlightSearchParams } from '../types';
 import { formatPrice } from '../utils/currency';
@@ -224,6 +225,9 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Hot Deals, Partner Promo Banner, Special Offers & Feature Banners */}
+      <PromotionsSection />
 
       {/* Airline Standards — Asymmetric Editorial Layout */}
       <section className="py-16 bg-[#EFECE4] dark:bg-[#181816] border-y border-[#E2DFD7] dark:border-[#2B2A27]">
