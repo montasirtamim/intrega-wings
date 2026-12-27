@@ -224,7 +224,7 @@ export const FlightsPage: React.FC = () => {
                   destination: corridor.to,
                 })
               }
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2] hover:text-[#141413] dark:hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500 hover:text-[#141517] dark:hover:text-white transition-colors cursor-pointer"
             >
               {corridor.label}
             </button>
@@ -243,7 +243,7 @@ export const FlightsPage: React.FC = () => {
             className="lg:col-span-3 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-5 space-y-6 lg:sticky lg:top-24"
           >
             <div className="flex items-center justify-between border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-3.5">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#141413] dark:text-[#F4F3EF]">
                 <Filter className="w-3.5 h-3.5" />
                 Refine Flights
               </span>
@@ -254,7 +254,7 @@ export const FlightsPage: React.FC = () => {
                   setAirlineFilter('ALL');
                   setMaxPriceUsd(maxAvailablePriceUsd);
                 }}
-                className="text-[11px] font-semibold text-slate-500 hover:text-[#0F2942] dark:text-[#8FA8C2] cursor-pointer"
+                className="text-[11px] font-semibold text-slate-500 hover:text-[#141517] dark:hover:text-[#F4F3EF] cursor-pointer"
               >
                 Reset
               </button>
@@ -535,7 +535,7 @@ export const FlightsPage: React.FC = () => {
                                 type="button"
                                 onClick={() => setExpandedId(isExpanded ? null : flight.id)}
                                 aria-label="Toggle flight details"
-                                className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
+                                className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500 cursor-pointer"
                               >
                                 <ChevronDown
                                   className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
@@ -547,8 +547,8 @@ export const FlightsPage: React.FC = () => {
                                 onClick={() => handleSelectFlight(flight)}
                                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                                   flight.isOfficialIntrega
-                                    ? 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
-                                    : 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
+                                    ? 'bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517]'
+                                    : 'bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517]'
                                 }`}
                               >
                                 Book Flight

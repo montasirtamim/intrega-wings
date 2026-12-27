@@ -368,7 +368,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 key={s.id}
                 className={`flex items-center gap-2 ${
                   isActive
-                    ? 'text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]'
+                    ? 'text-[#141413] dark:text-[#F4F3EF]'
                     : 'text-slate-400 dark:text-slate-500'
                 }`}
               >
@@ -514,7 +514,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 <button
                   id="continue-to-crypto-payment"
                   type="submit"
-                  className="px-6 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="px-6 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider cursor-pointer"
                 >
                   Proceed to Crypto / Binance Pay
                 </button>
@@ -550,7 +550,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedMethod === m.id
                           ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/12 text-[#141413] dark:text-white'
-                          : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#0F2942] dark:hover:border-neutral-500'
                       }`}
                     >
                       <p className="text-xs font-bold">{m.label}</p>
@@ -609,13 +609,13 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       {methodMeta.targetLabel}
                     </p>
                     <div className="flex items-center gap-2">
-                      <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] break-all">
+                      <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#F4F3EF] break-all">
                         {methodMeta.depositTarget}
                       </code>
                       <button
                         type="button"
                         onClick={handleCopyTarget}
-                        className="px-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:border-[#0F2942] dark:border-[#8FA8C2] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                        className="px-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#F4F3EF] hover:border-[#0F2942] dark:hover:border-neutral-500 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         {copied ? 'Copied' : 'Copy UID'}
@@ -696,7 +696,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                 <button
                   id="submit-pending-payment-btn"
                   type="submit"
-                  className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Wallet className="w-4 h-4" />
                   Submit Payment Reference (Pending Verification)
@@ -711,7 +711,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
               {activeBooking.status === 'PENDING_VERIFICATION' ? (
                 <>
                   {/* Waiting for Payment Detection Status Monitor */}
-                  <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#0F2942] dark:border-[#8FA8C2]/40 dark:border-[#0F2942] dark:border-[#8FA8C2]/30 space-y-4">
+                  <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#0F2942] dark:border-[#8FA8C2]/40 dark:border-[#32322E] space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-[#8FA8C2]/15 flex items-center justify-center text-[#0F2942] dark:text-[#8FA8C2]">
@@ -751,7 +751,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       </div>
                       <div>
                         <p className="text-slate-500">Expected Deposit</p>
-                        <p className="font-mono font-bold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] mt-0.5">
+                        <p className="font-mono font-bold text-[#141413] dark:text-[#F4F3EF] mt-0.5">
                           {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
                         </p>
                       </div>
@@ -803,7 +803,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       type="button"
                       disabled={isVerifying}
                       onClick={handleSimulateWebhookVerification}
-                      className="w-full sm:w-auto px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                      className="w-full sm:w-auto px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                     >
                       <ShieldCheck className="w-4 h-4" />
                       {isVerifying
@@ -872,7 +872,7 @@ export const BookingCheckoutModal: React.FC<BookingCheckoutModalProps> = ({
                       type="button"
                       disabled={isDownloadingPdf}
                       onClick={handleDownloadTicket}
-                      className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  cursor-pointer disabled:opacity-60"
+                      className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  cursor-pointer disabled:opacity-60"
                     >
                       <Download className="w-4 h-4" />
                       {isDownloadingPdf ? 'Generating PDF...' : 'Download E-Ticket (PDF)'}

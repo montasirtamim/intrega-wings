@@ -71,7 +71,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
             </p>
             <a
               href="#flights"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#1B365D] dark:bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider"
             >
               <Plane className="w-3.5 h-3.5" />
               Browse International Flights
@@ -162,7 +162,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                           type="button"
                           disabled={downloadingId === booking.id}
                           onClick={() => handleDownload(booking)}
-                          className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                          className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
                         >
                           <Download className="w-3.5 h-3.5" />
                           {downloadingId === booking.id ? 'Generating...' : 'Download E-Ticket (PDF)'}
@@ -177,7 +177,7 @@ export const MyBookingsSection: React.FC<MyBookingsSectionProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenVerification(booking)}
-                          className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                          className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider cursor-pointer"
                         >
                           Open Verification Gate
                         </button>

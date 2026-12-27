@@ -307,7 +307,7 @@ export const BookingPage: React.FC = () => {
         </p>
         <Link
           to="/flights"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1B365D] dark:bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em]"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em]"
         >
           <Plane className="w-4 h-4" />
           Browse Flights
@@ -427,7 +427,7 @@ export const BookingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/flights')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] hover:text-white mb-4 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#575652] dark:text-neutral-400 hover:text-[#141517] dark:hover:text-white mb-4 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Flight Search
@@ -607,7 +607,7 @@ export const BookingPage: React.FC = () => {
                   <button
                     id="booking-step1-next"
                     type="submit"
-                    className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] cursor-pointer"
+                    className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] cursor-pointer"
                   >
                     Continue to Seat &amp; Add-ons
                   </button>
@@ -635,7 +635,7 @@ export const BookingPage: React.FC = () => {
                 {/* Visual Cabin Seat Picker */}
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]">
+                    <span className="inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[#141413] dark:text-[#F4F3EF]">
                       <Armchair className="w-4 h-4" />
                       Selected Seat: {selectedSeat}
                     </span>
@@ -673,7 +673,7 @@ export const BookingPage: React.FC = () => {
                                       ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
                                       : isSelected
                                         ? 'bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517] shadow-md scale-105 cursor-pointer'
-                                        : 'bg-white dark:bg-[#1C1C1A] border border-[#DCD9D0] dark:border-[#2B2A27] text-[#141413] dark:text-slate-200 hover:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer'
+                                        : 'bg-white dark:bg-[#1C1C1A] border border-[#DCD9D0] dark:border-[#2B2A27] text-[#141413] dark:text-slate-200 hover:border-[#0F2942] dark:hover:border-neutral-500 cursor-pointer'
                                   }`}
                                 >
                                   {code}
@@ -707,7 +707,7 @@ export const BookingPage: React.FC = () => {
                         className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                           extraBaggageKg === bag.kg
                             ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/10'
-                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -733,7 +733,7 @@ export const BookingPage: React.FC = () => {
                       className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                         loungeAccess
                           ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/10'
-                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500'
                       }`}
                     >
                       <div>
@@ -756,7 +756,7 @@ export const BookingPage: React.FC = () => {
                       className={`p-4 rounded-xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                         priorityBoarding
                           ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/10'
-                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                          : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500'
                       }`}
                     >
                       <div>
@@ -789,7 +789,7 @@ export const BookingPage: React.FC = () => {
                       setStep(3);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] cursor-pointer"
+                    className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] cursor-pointer"
                   >
                     Proceed to Binance Pay / Crypto Checkout
                   </button>
@@ -826,7 +826,7 @@ export const BookingPage: React.FC = () => {
                           className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                             selectedMethod === m.id
                               ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/12 text-[#141413] dark:text-white'
-                              : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                              : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#0F2942] dark:hover:border-neutral-500'
                           }`}
                         >
                           <p className="text-xs font-bold">{m.label}</p>
@@ -884,13 +884,13 @@ export const BookingPage: React.FC = () => {
                             {methodMeta.targetLabel}
                           </p>
                           <div className="flex items-center gap-2">
-                            <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] break-all">
+                            <code className="flex-1 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-sm font-mono font-bold text-[#141413] dark:text-[#F4F3EF] break-all">
                               {methodMeta.depositTarget}
                             </code>
                             <button
                               type="button"
                               onClick={handleCopyTarget}
-                              className="px-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:border-[#0F2942] dark:border-[#8FA8C2] inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                              className="px-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-xs font-semibold text-[#141413] dark:text-[#F4F3EF] hover:border-[#0F2942] dark:hover:border-neutral-500 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                             >
                               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                               {copied ? 'Copied' : 'Copy UID'}
@@ -970,7 +970,7 @@ export const BookingPage: React.FC = () => {
                       <button
                         id="submit-pending-payment-btn"
                         type="submit"
-                        className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer"
+                        className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer"
                       >
                         <Wallet className="w-4 h-4" />
                         Submit Payment Reference (Pending Verification)
@@ -1019,7 +1019,7 @@ export const BookingPage: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-slate-500">Expected Deposit</p>
-                          <p className="font-mono font-bold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] mt-0.5">
+                          <p className="font-mono font-bold text-[#141413] dark:text-[#F4F3EF] mt-0.5">
                             {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
                           </p>
                         </div>
@@ -1068,7 +1068,7 @@ export const BookingPage: React.FC = () => {
                           type="button"
                           disabled={isVerifying}
                           onClick={handleSimulateWebhookVerification}
-                          className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                          className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           {isVerifying
@@ -1133,7 +1133,7 @@ export const BookingPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <Link
                         to="/my-bookings"
-                        className="px-6 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#0F2942] dark:border-[#8FA8C2]/30 text-sm font-medium tracking-[-0.01em] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:border-[#0F2942] dark:border-[#8FA8C2]"
+                        className="px-6 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-sm font-medium tracking-[-0.01em] text-[#141413] dark:text-[#F4F3EF] hover:border-[#0F2942] dark:hover:border-neutral-500"
                       >
                         View in My Bookings
                       </Link>
@@ -1142,7 +1142,7 @@ export const BookingPage: React.FC = () => {
                         type="button"
                         disabled={isDownloadingPdf}
                         onClick={handleDownloadTicket}
-                        className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  cursor-pointer disabled:opacity-60"
+                        className="px-7 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  cursor-pointer disabled:opacity-60"
                       >
                         <Download className="w-4 h-4" />
                         {isDownloadingPdf ? 'Generating PDF...' : 'Download E-Ticket (PDF)'}

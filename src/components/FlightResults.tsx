@@ -270,7 +270,7 @@ export const FlightResults: React.FC<FlightResultsProps> = ({
                           type="button"
                           onClick={() => setExpandedId(isExpanded ? null : flight.id)}
                           aria-label="Toggle flight details"
-                          className="p-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors cursor-pointer"
+                          className="p-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500 transition-colors cursor-pointer"
                         >
                           <ChevronDown
                             className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
@@ -282,8 +282,8 @@ export const FlightResults: React.FC<FlightResultsProps> = ({
                           onClick={() => onSelectFlight(flight)}
                           className={`px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                             flight.isOfficialIntrega
-                              ? 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
-                              : 'bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517]'
+                              ? 'bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517]'
+                              : 'bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517]'
                           }`}
                         >
                           Select Flight

@@ -167,7 +167,7 @@ export const ContactAndSocialSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] underline cursor-pointer"
+                className="text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#F4F3EF] underline cursor-pointer"
               >
                 Send Another Message
               </button>
@@ -252,7 +252,7 @@ export const ContactAndSocialSection: React.FC = () => {
               <button
                 id="contact-submit-btn"
                 type="submit"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Send to Global Concierge
@@ -290,13 +290,13 @@ export const ContactAndSocialSection: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               whileHover={{ y: -4 }}
-              className="group p-4 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-all flex flex-col justify-between min-h-[132px]"
+              className="group p-4 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500 transition-all flex flex-col justify-between min-h-[132px]"
             >
               <div className="flex items-center justify-between">
-                <span className="w-9 h-9 rounded-xl bg-[#1B365D]/6 dark:bg-[#8FA8C2]/12 text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] font-display font-bold text-xs flex items-center justify-center group-hover:bg-[#141517] dark:bg-[#F4F3EF] group-hover:text-white transition-colors">
+                <span className="w-9 h-9 rounded-xl bg-[#1B365D]/6 dark:bg-[#8FA8C2]/12 text-[#141413] dark:text-[#F4F3EF] font-display font-bold text-xs flex items-center justify-center group-hover:bg-[#141517] group-hover:text-white dark:group-hover:bg-[#F4F3EF] dark:group-hover:text-[#141517] transition-colors">
                   {social.abbr}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0F2942] dark:text-[#8FA8C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0F2942] dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
 
               <div className="mt-4">

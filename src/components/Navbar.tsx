@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `relative text-sm font-medium tracking-wide transition-colors py-2 group ${
       isActive
-        ? 'text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] font-semibold'
+        ? 'text-[#141413] dark:text-[#F4F3EF] font-semibold'
         : 'text-[#334155] hover:text-[#141413] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC]'
     }`;
 
@@ -171,7 +171,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors cursor-pointer"
+              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F4F3EF] hover:border-[#0F2942] dark:hover:border-neutral-500 transition-colors cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>
@@ -185,7 +185,7 @@ export const Navbar: React.FC = () => {
                   type="button"
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
                   aria-expanded={profileMenuOpen}
-                  className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1B365D]/6 dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1B365D]/6 dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500 transition-colors cursor-pointer"
                 >
                   {user.avatarDataUrl ? (
                     <img
@@ -265,13 +265,13 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3.5 py-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-xs font-semibold tracking-wider uppercase text-[#141413] dark:text-[#F8FAFC] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-colors"
+                  className="px-3.5 py-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-xs font-semibold tracking-wider uppercase text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold tracking-wider uppercase transition-colors"
+                  className="px-4 py-2 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold tracking-wider uppercase transition-colors"
                 >
                   Sign Up
                 </Link>
@@ -295,7 +295,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle Theme"
-              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]"
+              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F4F3EF]"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
             </button>

@@ -173,10 +173,10 @@ export const HomePage: React.FC = () => {
           </div>
           <Link
             to="/flights"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors"
+            className="group relative inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#575652] hover:text-[#141517] dark:text-neutral-400 dark:hover:text-white transition-colors duration-150 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-full after:bg-current after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200 after:ease-out"
           >
             <span>Explore All Flights</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
           </Link>
         </div>
 
@@ -190,8 +190,7 @@ export const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              whileTap={{ scale: 0.985 }}
-              className="group text-left p-6 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2] transition-all shadow-sm hover: cursor-pointer flex flex-col justify-between"
+              className="group text-left p-6 rounded-2xl bg-white hover:bg-[#FBFAF7] dark:bg-[#161615] dark:hover:bg-[#1C1C1A] border border-[#E2DFD7] hover:border-[#A8A59C] dark:border-neutral-800 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-[translate,background-color,border-color] duration-200 ease-out cursor-pointer flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] dark:focus-visible:ring-[#8FA8C2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] dark:focus-visible:ring-offset-[#141413]"
             >
               <div>
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] tabular-nums">
@@ -202,7 +201,7 @@ export const HomePage: React.FC = () => {
                   <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
                     {route.from}
                   </span>
-                  <Plane className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] group-hover:translate-x-1 transition-transform" />
+                  <Plane className="w-4 h-4 text-[#0F2942]/70 group-hover:text-[#0F2942] dark:text-neutral-500 dark:group-hover:text-neutral-200 group-hover:translate-x-1 transition-[translate,color] duration-200 ease-out" />
                   <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
                     {route.to}
                   </span>
@@ -220,8 +219,8 @@ export const HomePage: React.FC = () => {
                     {formatPrice(route.fromUsd, currency)}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-[#141413] dark:text-white group-hover:text-[#0F2942] dark:text-[#8FA8C2] inline-flex items-center gap-1">
-                  Book <ArrowRight className="w-3.5 h-3.5" />
+                <span className="group/btn inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] border border-transparent group-hover:border-[#D4D2CA] dark:group-hover:border-neutral-600 text-sm font-medium text-[#141517] dark:text-[#F4F3EF] hover:!border-[#141517] hover:bg-[#141517] hover:text-white dark:hover:!border-[#F4F3EF] dark:hover:bg-[#F4F3EF] dark:hover:text-[#141517] active:scale-[0.98] transition-[color,background-color,border-color,scale] duration-150 ease-out">
+                  Book <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-150" />
                 </span>
               </div>
             </motion.button>
@@ -303,7 +302,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/tours"
-              className="px-6 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="px-6 py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Explore Tours &amp; Spots</span>
               <ArrowRight className="w-4 h-4" />

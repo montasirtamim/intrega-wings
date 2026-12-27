@@ -117,7 +117,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeCategory === cat
                   ? 'bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517]'
-                  : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:border-[#8FA8C2]'
+                  : 'bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500'
               }`}
             >
               {cat}
@@ -135,7 +135,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
-            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0F2942] dark:border-[#8FA8C2]/60 transition-all duration-300 flex flex-col"
+            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0F2942] dark:hover:border-neutral-500 transition-all duration-300 flex flex-col"
           >
             {/* Destination Photograph */}
             <div className="relative h-56 overflow-hidden bg-[#1B365D]">
@@ -176,7 +176,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             {/* Card Content */}
             <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
               <div>
-                <h3 className="font-serif text-xl font-medium text-[#141413] dark:text-white group-hover:text-[#0F2942] dark:text-[#8FA8C2] dark:group-hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors">
+                <h3 className="font-serif text-xl font-medium text-[#141413] dark:text-white group-hover:text-[#0F2942] dark:group-hover:text-white transition-colors">
                   {spot.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
@@ -211,7 +211,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                   id={`book-spot-${spot.id}`}
                   type="button"
                   onClick={() => openSpotModal(spot)}
-                  className="px-4 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Reserve Official</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -324,7 +324,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                         className={`w-full p-4 rounded-xl border text-left transition-all flex items-center justify-between gap-4 cursor-pointer ${
                           isSelected
                             ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/10'
-                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:border-[#8FA8C2]/50'
+                            : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#0F2942] dark:hover:border-neutral-500'
                         }`}
                       >
                         <div>
@@ -397,7 +397,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setHandoffTriggered(true)}
-                    className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  transition-colors"
+                    className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2  transition-colors"
                   >
                     <span>Continue to Official Portal</span>
                     <ExternalLink className="w-4 h-4" />

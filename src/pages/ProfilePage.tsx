@@ -304,7 +304,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-label="Upload profile photo"
-                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white text-[#141413] border border-[#DCD9D0] shadow-md flex items-center justify-center hover:bg-[#141517] dark:bg-[#F4F3EF] hover:text-white transition-colors cursor-pointer"
+                  className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] border border-[#DCD9D0] dark:border-[#32322E] shadow-md flex items-center justify-center hover:bg-[#141517] hover:text-white dark:hover:bg-[#F4F3EF] dark:hover:text-[#141517] transition-colors cursor-pointer"
                 >
                   <Camera className="w-3.5 h-3.5" />
                 </button>
@@ -335,7 +335,7 @@ export const ProfilePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/my-bookings"
-                className="px-4 py-2.5 rounded-xl border border-white/20 hover:border-[#0F2942] dark:border-[#8FA8C2] text-xs font-semibold uppercase tracking-wider text-white inline-flex items-center gap-2 transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-white/20 hover:border-[#0F2942] dark:hover:border-neutral-500 text-xs font-semibold uppercase tracking-wider text-white inline-flex items-center gap-2 transition-colors"
               >
                 <Ticket className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />
                 <span>My Bookings ({activeBookingsCount})</span>
@@ -351,7 +351,7 @@ export const ProfilePage: React.FC = () => {
                     setError('');
                     setIsEditing(true);
                   }}
-                  className="px-5 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit Profile</span>
@@ -581,9 +581,9 @@ export const ProfilePage: React.FC = () => {
                           onClick={() => setSeatPreference(seat)}
                           className={`py-2.5 px-2 rounded-xl border text-xs font-semibold transition-colors ${
                             active
-                              ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/15 text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2]'
+                              ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/15 text-[#141413] dark:text-[#F4F3EF]'
                               : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-500 dark:text-slate-400'
-                          } ${isEditing ? 'cursor-pointer hover:border-[#0F2942] dark:border-[#8FA8C2]/60' : 'cursor-default'}`}
+                          } ${isEditing ? 'cursor-pointer hover:border-[#0F2942] dark:hover:border-neutral-500' : 'cursor-default'}`}
                         >
                           {seat}
                         </button>
@@ -610,7 +610,7 @@ export const ProfilePage: React.FC = () => {
                 id="save-profile-btn"
                 type="submit"
                 whileTap={{ scale: 0.98 }}
-                className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Changes</span>

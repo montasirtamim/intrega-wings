@@ -269,7 +269,7 @@ export const ToursPage: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollToCatalog()}
-              className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#0F2942] dark:text-[#8FA8C2] hover:text-[#0F2942] dark:text-[#8FA8C2] dark:hover:text-[#F4F3EE] transition-colors cursor-pointer"
+              className="mt-7 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#0F2942] dark:text-[#F4F3EF] hover:text-[#141517] dark:hover:text-white transition-colors cursor-pointer"
             >
               <span>Explore Full Packages</span>
               <motion.span
@@ -454,7 +454,7 @@ export const ToursPage: React.FC = () => {
                             type="button"
                             whileTap={{ scale: 0.98 }}
                             onClick={() => handleBookTour(pkg)}
-                            className="px-5 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="px-5 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <span>Book This Tour</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -521,7 +521,7 @@ export const ToursPage: React.FC = () => {
                                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                                         active
                                           ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-white dark:bg-[#1E1E1C] text-[#141413] dark:text-[#F4F3EE]'
-                                          : 'border-[#DCD9D0] dark:border-[#262624] text-[#5C5B57] dark:text-[#A5A39B] hover:border-[#0F2942] dark:border-[#8FA8C2]'
+                                          : 'border-[#DCD9D0] dark:border-[#262624] text-[#5C5B57] dark:text-[#A5A39B] hover:border-[#0F2942] dark:hover:border-neutral-500'
                                       }`}
                                     >
                                       <p className="text-sm font-medium tracking-[-0.01em]">

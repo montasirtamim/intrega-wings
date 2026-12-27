@@ -149,7 +149,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F2942] dark:text-[#8FA8C2] transition-colors cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#141517] dark:hover:text-[#F4F3EF] transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -179,7 +179,7 @@ export const LoginPage: React.FC = () => {
               type="submit"
               disabled={isSubmitting}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] disabled:opacity-70 text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] disabled:opacity-70 text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <>
@@ -197,7 +197,7 @@ export const LoginPage: React.FC = () => {
             <Link
               to="/signup"
               state={{ from: fromPath }}
-              className="font-semibold text-[#141413] dark:text-[#0F2942] dark:text-[#8FA8C2] hover:underline"
+              className="font-semibold text-[#141413] dark:text-[#F4F3EF] hover:underline"
             >
               Create an Account
             </Link>

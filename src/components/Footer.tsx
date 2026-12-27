@@ -115,8 +115,8 @@ export const Footer: React.FC = () => {
                           <Star
                             className={`w-7 h-7 transition-colors ${
                               active
-                                ? 'fill-[#0F2942] text-[#0F2942] dark:text-[#8FA8C2] dark:fill-[#8FA8C2] dark:text-[#0F2942] dark:text-[#8FA8C2]'
-                                : 'text-[#DCD9D0] dark:text-[#3A3935] hover:text-[#0F2942] dark:text-[#8FA8C2]'
+                                ? 'fill-[#0F2942] text-[#0F2942] dark:fill-[#F4F3EF] dark:text-[#F4F3EF]'
+                                : 'text-[#DCD9D0] dark:text-[#3A3935] hover:text-[#141517] dark:hover:text-[#F4F3EF]'
                             }`}
                           />
                         </button>
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
                   id="submit-service-rating"
                   type="submit"
                   disabled={rating === 0}
-                  className="w-full py-2.5 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] dark:bg-[#F4F3EF] dark:hover:bg-[#E4E2DC] text-white dark:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   Submit Rating
                 </button>
