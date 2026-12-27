@@ -421,6 +421,89 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  // Handle Google OAuth 2.0 implicit redirect callback (#access_token=...)
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || !hash.includes('access_token=')) return;
+
+    const hashParams = new URLSearchParams(hash.slice(1));
+    const accessToken = hashParams.get('access_token');
+    if (!accessToken) return;
+
+    // Immediately clean token from browser URL bar
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+
+    let cancelled = false;
+    fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to fetch Google user profile');
+        return res.json() as Promise<{
+          sub?: string;
+          name?: string;
+          email?: string;
+          picture?: string;
+        }>;
+      })
+      .then((info) => {
+        if (cancelled || !info.email) return;
+
+        const normalizedEmail = info.email.trim().toLowerCase();
+        const accounts = getStoredAccounts();
+        const existing = accounts.find((a) => a.email.toLowerCase() === normalizedEmail);
+
+        let profile: UserProfile;
+        if (existing) {
+          const { password: _pw, ...rest } = existing;
+          profile = {
+            ...rest,
+            fullName: rest.fullName || info.name || 'Google Traveler',
+            avatarDataUrl: rest.avatarDataUrl || info.picture,
+            travelerId: rest.travelerId || generateTravelerId(),
+          };
+        } else {
+          const newAccount: StoredAccount = {
+            id: `usr-google-${info.sub || Date.now()}`,
+            travelerId: generateTravelerId(),
+            fullName: info.name || normalizedEmail.split('@')[0],
+            email: normalizedEmail,
+            phone: '',
+            avatarDataUrl: info.picture,
+            preferredCabin: 'Economy',
+            seatPreference: 'Window',
+            password: '',
+            createdAt: new Date().toISOString(),
+          };
+          const { password: _pw, ...rest } = newAccount;
+          profile = rest;
+          try {
+            localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify([...accounts, newAccount]));
+          } catch {
+            // ignore
+          }
+        }
+
+        setUser(profile);
+        setBookings(loadBookingsForUser(profile.email));
+        try {
+          localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(profile));
+        } catch {
+          // ignore
+        }
+        showToast(`Welcome, ${profile.fullName}! Signed in with Google.`);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          showToast('Could not complete Google sign-in. Please try again.');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showToast]);
+
   const socialAuth = useCallback(
     async (provider: 'google' | 'apple'): Promise<AuthResult> => {
       // Production OAuth wiring:
@@ -436,7 +519,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         window.location.assign(
           `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(
             googleClientId
-          )}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile`
+          )}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile&prompt=select_account`
         );
         return { ok: true };
       }

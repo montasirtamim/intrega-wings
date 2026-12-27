@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
@@ -9,12 +9,18 @@ import { useApp } from '../context/AppContext';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const LoginPage: React.FC = () => {
-  const { login } = useApp();
+  const { login, user } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const locationState = location.state as { from?: string; authMessage?: string } | null;
   const fromPath = locationState?.from || '/my-bookings';
   const authMessage = locationState?.authMessage;
+
+  useEffect(() => {
+    if (user) {
+      navigate(fromPath, { replace: true });
+    }
+  }, [user, fromPath, navigate]);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
