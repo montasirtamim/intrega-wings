@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
@@ -142,6 +142,17 @@ function AnimatedRoutes() {
   );
 }
 
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Intrega Wings — International Air Agency',
+  '/flights': 'Flights — Intrega Wings',
+  '/tours': 'Tours — Intrega Wings',
+  '/my-bookings': 'My Bookings — Intrega Wings',
+  '/profile': 'Profile — Intrega Wings',
+  '/contact': 'Contact — Intrega Wings',
+  '/login': 'Login — Intrega Wings',
+  '/signup': 'Sign Up — Intrega Wings',
+};
+
 function AppShell({
   introExiting,
   showPreloader,
@@ -151,6 +162,14 @@ function AppShell({
 }) {
   const location = useLocation();
   const isAuthRoute = location.pathname === '/login' || location.pathname === '/signup';
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/booking')) {
+      document.title = 'Ticket Booking — Intrega Wings';
+      return;
+    }
+    document.title = ROUTE_TITLES[location.pathname] ?? 'Intrega Wings — International Air Agency';
+  }, [location.pathname]);
 
   return (
     <motion.div
