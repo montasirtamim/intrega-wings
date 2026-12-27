@@ -428,8 +428,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Google Identity Services or Sign in with Apple OAuth 2.0 endpoints.
       const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
       const appleClientId = import.meta.env.VITE_APPLE_CLIENT_ID as string | undefined;
+      const hasLiveGoogle = Boolean(googleClientId && !googleClientId.startsWith('your_'));
+      const hasLiveApple = Boolean(appleClientId && !appleClientId.startsWith('your_'));
 
-      if (provider === 'google' && googleClientId) {
+      if (provider === 'google' && hasLiveGoogle && googleClientId) {
         const redirectUri = encodeURIComponent(`${window.location.origin}${import.meta.env.BASE_URL}login`);
         window.location.assign(
           `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(
@@ -439,7 +441,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ok: true };
       }
 
-      if (provider === 'apple' && appleClientId) {
+      if (provider === 'apple' && hasLiveApple && appleClientId) {
         const redirectUri = encodeURIComponent(`${window.location.origin}${import.meta.env.BASE_URL}login`);
         window.location.assign(
           `https://appleid.apple.com/auth/authorize?client_id=${encodeURIComponent(

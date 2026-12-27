@@ -13,6 +13,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Loader2,
   Lock,
   Luggage,
   Plane,
@@ -24,6 +25,13 @@ import {
 import { AirlineLogo } from '../components/AirlineLogo';
 import { PaymentIcon, PaymentMethodIcons } from '../components/PaymentIcons';
 import { useApp } from '../context/AppContext';
+import {
+  BANGLADESH_MFS_CHANNELS,
+  CARD_CHANNELS,
+  initiateLocalGatewayPayment,
+  USD_TO_BDT_RATE,
+  type LocalGatewayMethod,
+} from '../services/paymentGatewayService';
 import type {
   Booking,
   BookingAddOns,
@@ -231,6 +239,13 @@ export const BookingPage: React.FC = () => {
   );
 
   // Step 3: Payment & Verification Gate
+  const [paymentTab, setPaymentTab] = useState<'mfs' | 'card' | 'crypto'>('mfs');
+  const [localChannel, setLocalChannel] = useState<LocalGatewayMethod>('bkash');
+  const [gatewayAccountInput, setGatewayAccountInput] = useState(
+    existingPendingBooking?.primaryPassenger.phone || user?.phone || ''
+  );
+  const [isProcessingLocalGateway, setIsProcessingLocalGateway] = useState(false);
+
   const [selectedMethod, setSelectedMethod] = useState<CryptoPaymentMethod>(
     existingPendingBooking?.payment.method || 'BINANCE_PAY'
   );
@@ -394,6 +409,77 @@ export const BookingPage: React.FC = () => {
     createPendingBooking(newBooking);
     setActiveBooking(newBooking);
     setPaymentSubmitted(true);
+  };
+
+  const activeLocalChannelMeta = useMemo(() => {
+    const all = [...BANGLADESH_MFS_CHANNELS, ...CARD_CHANNELS];
+    return all.find((c) => c.id === localChannel) || BANGLADESH_MFS_CHANNELS[0];
+  }, [localChannel]);
+
+  const localBaseBdt = Math.round(grandTotalUsd * USD_TO_BDT_RATE);
+  const localFeeBdt = Math.round((localBaseBdt * activeLocalChannelMeta.feePercent) / 100);
+  const localTotalBdt = localBaseBdt + localFeeBdt;
+
+  const handleLocalGatewayCheckout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedRef = gatewayAccountInput.trim();
+    if (trimmedRef.length < 4) {
+      setValidationError(`Please enter a valid ${activeLocalChannelMeta.inputLabel.toLowerCase()}.`);
+      return;
+    }
+    setValidationError('');
+    setIsProcessingLocalGateway(true);
+
+    try {
+      const result = await initiateLocalGatewayPayment({
+        channel: localChannel,
+        amountUsd: grandTotalUsd,
+        customerName: `${passenger.firstName} ${passenger.lastName}`.trim(),
+        customerEmail: passenger.email,
+        customerPhone: passenger.phone,
+        accountReference: trimmedRef,
+      });
+
+      const addOns: BookingAddOns = {
+        extraBaggageKg,
+        loungeAccess,
+        priorityBoarding,
+        addOnsTotalUsd,
+      };
+
+      const newBooking: Booking = {
+        id: `bk-${Date.now()}`,
+        pnr: generatePnr(),
+        status: 'PENDING_VERIFICATION',
+        createdAt: new Date().toISOString(),
+        flight: activeFlight,
+        tripType: searchParams.tripType,
+        returnDate: searchParams.returnDate,
+        passengers: searchParams.passengers,
+        primaryPassenger: passenger,
+        seatNumber: selectedSeat,
+        addOns,
+        totalPriceUsd: grandTotalUsd,
+        currencyAtBooking: currency,
+        payment: {
+          method: 'BINANCE_PAY',
+          amountUsd: grandTotalUsd,
+          cryptoAmount: `BDT ${result.totalBdt.toLocaleString()}`,
+          cryptoSymbol: activeLocalChannelMeta.label.toUpperCase(),
+          depositTarget: `${result.provider} (${activeLocalChannelMeta.label})`,
+          orderReference: orderRef,
+          txId: result.transactionId,
+          initiatedAt: new Date().toISOString(),
+        },
+      };
+
+      createPendingBooking(newBooking);
+      const confirmed = verifyBookingPayment(newBooking.id, result.transactionId);
+      setActiveBooking(confirmed || newBooking);
+      setPaymentSubmitted(true);
+    } finally {
+      setIsProcessingLocalGateway(false);
+    }
   };
 
   const handleSimulateWebhookVerification = () => {
@@ -799,7 +885,7 @@ export const BookingPage: React.FC = () => {
               </motion.div>
             )}
 
-            {/* STEP 3: BINANCE PAY / CRYPTO CHECKOUT & STRICT VERIFICATION GATE */}
+            {/* STEP 3: BANGLADESH MFS, CARDS & CRYPTO CHECKOUT */}
             {step === 3 && (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -807,17 +893,191 @@ export const BookingPage: React.FC = () => {
                 className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 sm:p-8 space-y-6"
               >
                 {!paymentSubmitted ? (
-                  <form onSubmit={handleSubmitPendingPayment} className="space-y-6">
+                  <div className="space-y-6">
                     <div className="border-b border-[#E2DFD7] dark:border-[#2B2A27] pb-4">
                       <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
-                        Step 3: Binance Pay &amp; Crypto Settlement
+                        Step 3: Select Payment Method
                       </h2>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Strict Verification Gate: Reservations begin in{' '}
-                        <strong>PENDING_VERIFICATION</strong> until payment confirmation is verified.
+                        Settle instantly via Bangladesh Mobile Banking (SSLCommerz / aamarPay),
+                        international cards, or Binance Pay / Crypto.
                       </p>
+
+                      {/* Payment Category Tabs */}
+                      <div className="mt-4 inline-flex flex-wrap items-center gap-1 p-1 rounded-[6px] bg-[#EAE8E1] dark:bg-[#161615] border border-[#E2DFD7] dark:border-[#2B2A27]">
+                        {(
+                          [
+                            { id: 'mfs', label: 'Bangladesh MFS', defaultChannel: 'bkash' as LocalGatewayMethod },
+                            { id: 'card', label: 'Debit / Credit Cards', defaultChannel: 'visa' as LocalGatewayMethod },
+                            { id: 'crypto', label: 'Binance Pay / Crypto', defaultChannel: null },
+                          ] as const
+                        ).map((tab) => {
+                          const active = paymentTab === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => {
+                                setPaymentTab(tab.id);
+                                setValidationError('');
+                                if (tab.defaultChannel) {
+                                  setLocalChannel(tab.defaultChannel);
+                                  if (tab.id === 'card') {
+                                    setGatewayAccountInput(
+                                      `${passenger.firstName} ${passenger.lastName}`.trim()
+                                    );
+                                  } else {
+                                    setGatewayAccountInput(passenger.phone || user?.phone || '');
+                                  }
+                                }
+                              }}
+                              className={`px-3.5 py-2 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-[#141517] text-white dark:bg-[#F4F3EF] dark:text-[#141517]'
+                                  : 'text-[#575652] dark:text-neutral-400 hover:text-[#141517] dark:hover:text-[#F4F3EF]'
+                              }`}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
 
+                    {paymentTab !== 'crypto' ? (
+                      <form onSubmit={handleLocalGatewayCheckout} className="space-y-5">
+                        {/* Channel Grid */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          {(paymentTab === 'mfs' ? BANGLADESH_MFS_CHANNELS : CARD_CHANNELS).map(
+                            (ch) => {
+                              const selected = localChannel === ch.id;
+                              return (
+                                <button
+                                  key={ch.id}
+                                  type="button"
+                                  onClick={() => {
+                                    setLocalChannel(ch.id);
+                                    setValidationError('');
+                                  }}
+                                  className={`p-3 rounded-[6px] border text-left transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${
+                                    selected
+                                      ? 'border-[#141517] dark:border-[#F4F3EF] bg-[#F6F5F0] dark:bg-[#161615]'
+                                      : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500'
+                                  }`}
+                                >
+                                  <PaymentIcon brand={ch.id} />
+                                  <div>
+                                    <p className="text-xs font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                      {ch.label}
+                                    </p>
+                                    <p className="text-[10px] text-[#575652] dark:text-neutral-400 tabular-nums mt-0.5">
+                                      {ch.provider} &middot; {ch.feePercent}% fee
+                                    </p>
+                                  </div>
+                                </button>
+                              );
+                            }
+                          )}
+                        </div>
+
+                        {/* Transparent BDT Breakdown + Account Reference */}
+                        <div className="p-5 rounded-[6px] bg-[#F6F5F0] dark:bg-[#161615] border border-[#E2DFD7] dark:border-[#2B2A27] space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+                            <div className="flex items-center gap-2">
+                              <PaymentIcon brand={activeLocalChannelMeta.id} />
+                              <span className="text-xs font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                {activeLocalChannelMeta.settlementNote}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-[3px] border border-[#D4D2CA] dark:border-[#32322E] text-[#575652] dark:text-neutral-400">
+                              {activeLocalChannelMeta.provider} Gateway
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
+                            <div className="p-3 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27]">
+                              <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                                Airfare ({currency})
+                              </p>
+                              <p className="font-semibold text-[#141517] dark:text-[#F4F3EF] mt-0.5">
+                                {formatPrice(grandTotalUsd, currency)}
+                              </p>
+                            </div>
+                            <div className="p-3 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27]">
+                              <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                                Gateway Fee ({activeLocalChannelMeta.feePercent}%)
+                              </p>
+                              <p className="font-semibold text-[#141517] dark:text-[#F4F3EF] mt-0.5">
+                                BDT {localFeeBdt.toLocaleString()}
+                              </p>
+                            </div>
+                            <div className="p-3 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27]">
+                              <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                                Total BDT Payable
+                              </p>
+                              <p className="font-bold text-[#141517] dark:text-[#F4F3EF] mt-0.5">
+                                BDT {localTotalBdt.toLocaleString()}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-[#575652] dark:text-neutral-400 mb-1.5">
+                              {activeLocalChannelMeta.inputLabel} *
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={gatewayAccountInput}
+                              onChange={(e) => {
+                                setGatewayAccountInput(e.target.value);
+                                if (validationError) setValidationError('');
+                              }}
+                              placeholder={activeLocalChannelMeta.inputPlaceholder}
+                              className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] text-sm text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"
+                            />
+                          </div>
+                        </div>
+
+                        {validationError && (
+                          <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                            {validationError}
+                          </p>
+                        )}
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => setStep(2)}
+                            className="h-11 px-5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-sm font-medium text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white transition-colors cursor-pointer"
+                          >
+                            &larr; Back to Seats
+                          </button>
+
+                          <button
+                            type="submit"
+                            disabled={isProcessingLocalGateway}
+                            className="h-11 px-6 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60 tabular-nums"
+                          >
+                            {isProcessingLocalGateway ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                <span>Verifying via {activeLocalChannelMeta.provider}...</span>
+                              </>
+                            ) : (
+                              <>
+                                <ShieldCheck className="w-4 h-4" />
+                                <span>
+                                  Pay BDT {localTotalBdt.toLocaleString()} with{' '}
+                                  {activeLocalChannelMeta.label}
+                                </span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                  <form onSubmit={handleSubmitPendingPayment} className="space-y-6">
                     {/* Asset Selector */}
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {CRYPTO_METHODS.map((m) => (
@@ -990,6 +1250,8 @@ export const BookingPage: React.FC = () => {
                       </button>
                     </div>
                   </form>
+                    )}
+                  </div>
                 ) : activeBooking && activeBooking.status === 'PENDING_VERIFICATION' ? (
                   <div className="space-y-6">
                     <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#0F2942] dark:border-[#8FA8C2]/40 space-y-4">

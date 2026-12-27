@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
@@ -8,15 +8,26 @@ import { Navbar } from './components/Navbar';
 import { PageTransition } from './components/PageTransition';
 import { ScrollManager } from './components/ScrollManager';
 import { AppProvider, useApp } from './context/AppContext';
-import { BookingPage } from './pages/BookingPage';
-import { ContactPage } from './pages/ContactPage';
-import { FlightsPage } from './pages/FlightsPage';
-import { HomePage } from './pages/HomePage';
-import { LoginPage } from './pages/LoginPage';
-import { MyBookingsPage } from './pages/MyBookingsPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { SignUpPage } from './pages/SignUpPage';
-import { ToursPage } from './pages/ToursPage';
+
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const FlightsPage = lazy(() => import('./pages/FlightsPage').then((m) => ({ default: m.FlightsPage })));
+const BookingPage = lazy(() => import('./pages/BookingPage').then((m) => ({ default: m.BookingPage })));
+const ToursPage = lazy(() => import('./pages/ToursPage').then((m) => ({ default: m.ToursPage })));
+const MyBookingsPage = lazy(() =>
+  import('./pages/MyBookingsPage').then((m) => ({ default: m.MyBookingsPage }))
+);
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const SignUpPage = lazy(() => import('./pages/SignUpPage').then((m) => ({ default: m.SignUpPage })));
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#F6F5F0] dark:bg-[#141413]">
+      <div className="w-6 h-6 rounded-full border-2 border-[#D4D2CA] dark:border-[#2B2A27] border-t-[#141517] dark:border-t-[#F4F3EF] animate-spin" />
+    </div>
+  );
+}
 
 function GlobalAuthToast() {
   const { toastMessage, clearToast } = useApp();
@@ -54,16 +65,17 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <PageTransition>
-              <HomePage />
-            </PageTransition>
-          }
-        />
+    <Suspense fallback={<RouteFallback />}>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route
+            path="/"
+            element={
+              <PageTransition>
+                <HomePage />
+              </PageTransition>
+            }
+          />
         <Route
           path="/flights"
           element={
@@ -136,9 +148,10 @@ function AnimatedRoutes() {
             </PageTransition>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AnimatePresence>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AnimatePresence>
+    </Suspense>
   );
 }
 
