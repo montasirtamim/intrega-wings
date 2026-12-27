@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
   Award,
   Check,
   ChevronDown,
@@ -14,11 +15,127 @@ import {
 } from 'lucide-react';
 import { FlightSearchEngine } from '../components/FlightSearchEngine';
 import { useApp } from '../context/AppContext';
+import { getAirportByCode } from '../data/airports';
 import type { CabinClass, Flight, FlightSearchParams, TripType } from '../types';
 import { formatDuration, formatPrice } from '../utils/currency';
 
 type StopsFilter = 'ALL' | 'NON_STOP' | 'ONE_STOP';
 type SortMode = 'RECOMMENDED' | 'PRICE_ASC' | 'DURATION_ASC' | 'DEPARTURE_ASC';
+
+const FEATURED_CORRIDORS = [
+  {
+    from: 'LHR',
+    to: 'DAC',
+    fromCity: 'London',
+    toCity: 'Dhaka',
+    flightNo: 'IW-525',
+    aircraft: 'Airbus A350-1000',
+    fromUsd: 765,
+    duration: '9h 30m',
+    durationMinutes: 570,
+    departureTime: '21:15',
+    arrivalTime: '12:45',
+    nextDayArrival: true,
+  },
+  {
+    from: 'DAC',
+    to: 'DXB',
+    fromCity: 'Dhaka',
+    toCity: 'Dubai',
+    flightNo: 'IW-518',
+    aircraft: 'Boeing 787-9 Dreamliner',
+    fromUsd: 420,
+    duration: '5h 30m',
+    durationMinutes: 330,
+    departureTime: '08:30',
+    arrivalTime: '12:00',
+    nextDayArrival: false,
+  },
+  {
+    from: 'DAC',
+    to: 'CXB',
+    fromCity: 'Dhaka',
+    toCity: "Cox's Bazar",
+    flightNo: 'IW-011',
+    aircraft: 'Airbus A220-300',
+    fromUsd: 72,
+    duration: '1h 00m',
+    durationMinutes: 60,
+    departureTime: '09:45',
+    arrivalTime: '10:45',
+    nextDayArrival: false,
+  },
+  {
+    from: 'DAC',
+    to: 'SIN',
+    fromCity: 'Dhaka',
+    toCity: 'Singapore',
+    flightNo: 'IW-546',
+    aircraft: 'Airbus A350-900',
+    fromUsd: 365,
+    duration: '4h 15m',
+    durationMinutes: 255,
+    departureTime: '13:20',
+    arrivalTime: '19:35',
+    nextDayArrival: false,
+  },
+  {
+    from: 'DXB',
+    to: 'DAC',
+    fromCity: 'Dubai',
+    toCity: 'Dhaka',
+    flightNo: 'IW-519',
+    aircraft: 'Boeing 787-9 Dreamliner',
+    fromUsd: 410,
+    duration: '4h 45m',
+    durationMinutes: 285,
+    departureTime: '02:15',
+    arrivalTime: '09:00',
+    nextDayArrival: false,
+  },
+  {
+    from: 'LHR',
+    to: 'DXB',
+    fromCity: 'London',
+    toCity: 'Dubai',
+    flightNo: 'IW-101',
+    aircraft: 'Airbus A350-1000',
+    fromUsd: 590,
+    duration: '6h 45m',
+    durationMinutes: 405,
+    departureTime: '14:10',
+    arrivalTime: '00:55',
+    nextDayArrival: true,
+  },
+  {
+    from: 'DXB',
+    to: 'HND',
+    fromCity: 'Dubai',
+    toCity: 'Tokyo',
+    flightNo: 'IW-204',
+    aircraft: 'Airbus A350-1000',
+    fromUsd: 780,
+    duration: '9h 35m',
+    durationMinutes: 575,
+    departureTime: '03:10',
+    arrivalTime: '17:45',
+    nextDayArrival: false,
+  },
+  {
+    from: 'JFK',
+    to: 'CDG',
+    fromCity: 'New York',
+    toCity: 'Paris',
+    flightNo: 'IW-308',
+    aircraft: 'Boeing 787-9 Dreamliner',
+    fromUsd: 615,
+    duration: '7h 25m',
+    durationMinutes: 445,
+    departureTime: '19:30',
+    arrivalTime: '08:55',
+    nextDayArrival: true,
+  },
+];
 
 export const FlightsPage: React.FC = () => {
   const {
@@ -145,6 +262,43 @@ export const FlightsPage: React.FC = () => {
     navigate(targetBookingUrl);
   };
 
+  const handleFeaturedRouteBook = (route: (typeof FEATURED_CORRIDORS)[number]) => {
+    const existing = flights.find(
+      (f) => f.flightNumber === route.flightNo && f.origin.code === route.from && f.destination.code === route.to
+    );
+    if (existing) {
+      handleSelectFlight(existing);
+      return;
+    }
+
+    const directFlight: Flight = {
+      id: `iw-featured-${route.flightNo.toLowerCase()}-${route.from.toLowerCase()}-${route.to.toLowerCase()}`,
+      source: 'INTREGA_FLEET',
+      isOfficialIntrega: true,
+      airline: 'Intrega Wings',
+      airlineCode: 'IW',
+      flightNumber: route.flightNo,
+      aircraft: route.aircraft,
+      origin: getAirportByCode(route.from),
+      destination: getAirportByCode(route.to),
+      departureDate: ctxSearchParams.departureDate,
+      departureTime: route.departureTime,
+      arrivalTime: route.arrivalTime,
+      nextDayArrival: route.nextDayArrival,
+      durationMinutes: route.durationMinutes,
+      stops: 0,
+      cabinClass: ctxSearchParams.cabinClass,
+      priceUsd: route.fromUsd,
+      seatsAvailable: 14,
+      baggageAllowance: '30 kg Checked + 7 kg Cabin',
+      amenities: ['Starlink Wi-Fi', 'Chef-Curated Dining', 'Priority Boarding', 'Flexible Rebooking'],
+      refundable: true,
+      terminalDep: 'Terminal 2',
+      terminalArr: 'Terminal 3',
+    };
+    handleSelectFlight(directFlight);
+  };
+
   return (
     <div className="min-h-screen pb-20">
       {/* Editorial Page Header with Subtle Gliding Aircraft Motif */}
@@ -231,6 +385,70 @@ export const FlightsPage: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Featured Official Intrega Wings Routes */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
+              Flagship International Corridors
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#141413] dark:text-white mt-2">
+              Featured Intrega Wings Routes
+            </h2>
+          </div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#575652] dark:text-neutral-400 tabular-nums">
+            {FEATURED_CORRIDORS.length} Direct Corridors
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {FEATURED_CORRIDORS.map((route, idx) => (
+            <motion.button
+              key={route.flightNo}
+              type="button"
+              onClick={() => handleFeaturedRouteBook(route)}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="group text-left p-6 rounded-2xl bg-white hover:bg-[#FBFAF7] dark:bg-[#161615] dark:hover:bg-[#1C1C1A] border border-[#E2DFD7] hover:border-[#A8A59C] dark:border-neutral-800 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-[translate,background-color,border-color] duration-200 ease-out cursor-pointer flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2942] dark:focus-visible:ring-[#8FA8C2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F5F0] dark:focus-visible:ring-offset-[#141413]"
+            >
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] tabular-nums">
+                  <span>{route.flightNo} &bull; Non-Stop</span>
+                  <span>{route.duration}</span>
+                </div>
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
+                    {route.from}
+                  </span>
+                  <Plane className="w-4 h-4 text-[#0F2942]/70 group-hover:text-[#0F2942] dark:text-neutral-500 dark:group-hover:text-neutral-200 group-hover:translate-x-1 transition-[translate,color] duration-200 ease-out" />
+                  <span className="font-display text-2xl font-bold text-[#141413] dark:text-white">
+                    {route.to}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  {route.fromCity} to {route.toCity}
+                </p>
+                <p className="text-xs text-slate-400 mt-1">{route.aircraft}</p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex items-end justify-between">
+                <div>
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">From</p>
+                  <p className="font-display text-xl font-bold text-[#0F172A] dark:text-white tabular-nums">
+                    {formatPrice(route.fromUsd, currency)}
+                  </p>
+                </div>
+                <span className="group/btn inline-flex items-center gap-1 px-3 py-1.5 rounded-[4px] border border-transparent group-hover:border-[#D4D2CA] dark:group-hover:border-neutral-600 text-sm font-medium text-[#141517] dark:text-[#F4F3EF] hover:!border-[#141517] hover:bg-[#141517] hover:text-white dark:hover:!border-[#F4F3EF] dark:hover:bg-[#F4F3EF] dark:hover:text-[#141517] active:scale-[0.98] transition-[color,background-color,border-color,scale] duration-150 ease-out">
+                  Book <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform duration-150" />
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+      </section>
 
       {/* Main Results + Sidebar Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
