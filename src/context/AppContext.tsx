@@ -87,6 +87,7 @@ interface AppContextValue {
   login: (email: string, password: string) => AuthResult;
   signup: (fullName: string, email: string, phone: string, password: string) => AuthResult;
   updateProfile: (updates: Partial<UserProfile>) => AuthResult;
+  socialAuth: (provider: 'google' | 'apple') => Promise<AuthResult>;
   logout: () => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
@@ -420,6 +421,90 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  const socialAuth = useCallback(
+    async (provider: 'google' | 'apple'): Promise<AuthResult> => {
+      // Production OAuth wiring:
+      // Set VITE_GOOGLE_CLIENT_ID / VITE_APPLE_CLIENT_ID in .env to redirect to
+      // Google Identity Services or Sign in with Apple OAuth 2.0 endpoints.
+      const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
+      const appleClientId = import.meta.env.VITE_APPLE_CLIENT_ID as string | undefined;
+
+      if (provider === 'google' && googleClientId) {
+        const redirectUri = encodeURIComponent(`${window.location.origin}${import.meta.env.BASE_URL}login`);
+        window.location.assign(
+          `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(
+            googleClientId
+          )}&redirect_uri=${redirectUri}&response_type=token&scope=openid%20email%20profile`
+        );
+        return { ok: true };
+      }
+
+      if (provider === 'apple' && appleClientId) {
+        const redirectUri = encodeURIComponent(`${window.location.origin}${import.meta.env.BASE_URL}login`);
+        window.location.assign(
+          `https://appleid.apple.com/auth/authorize?client_id=${encodeURIComponent(
+            appleClientId
+          )}&redirect_uri=${redirectUri}&response_type=code&scope=name%20email`
+        );
+        return { ok: true };
+      }
+
+      // Frontend sandbox session fallback when OAuth client IDs are not configured
+      await new Promise((resolve) => window.setTimeout(resolve, 420));
+
+      const providerEmail =
+        provider === 'google' ? 'traveler.google@intregawings.aero' : 'traveler.apple@intregawings.aero';
+      const providerName = provider === 'google' ? 'Google Traveler' : 'Apple Traveler';
+
+      const accounts = getStoredAccounts();
+      const existing = accounts.find((a) => a.email.toLowerCase() === providerEmail);
+
+      let profile: UserProfile;
+      if (existing) {
+        const { password: _pw, ...rest } = existing;
+        profile = {
+          ...rest,
+          travelerId: rest.travelerId || generateTravelerId(),
+        };
+      } else {
+        const newAccount: StoredAccount = {
+          id: `usr-${provider}-${Date.now()}`,
+          travelerId: generateTravelerId(),
+          fullName: providerName,
+          email: providerEmail,
+          phone: '',
+          preferredCabin: 'Economy',
+          seatPreference: 'Window',
+          password: '',
+          createdAt: new Date().toISOString(),
+        };
+        const { password: _pw, ...rest } = newAccount;
+        profile = rest;
+        try {
+          localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify([...accounts, newAccount]));
+        } catch {
+          // ignore
+        }
+      }
+
+      setUser(profile);
+      setBookings(loadBookingsForUser(profile.email));
+      try {
+        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(profile));
+      } catch {
+        // ignore
+      }
+
+      showToast(
+        provider === 'google'
+          ? 'Signed in with Google.'
+          : 'Signed in with Apple.'
+      );
+      return { ok: true };
+    },
+    [showToast]
+  );
+
   const logout = useCallback(() => {
     setUser(null);
     setBookings([]);
@@ -460,6 +545,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         login,
         signup,
         updateProfile,
+        socialAuth,
         logout,
         toastMessage,
         showToast,

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { SocialAuthButtons } from '../components/SocialAuthButtons';
 import { useApp } from '../context/AppContext';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -192,7 +193,13 @@ export const LoginPage: React.FC = () => {
             </motion.button>
           </form>
 
-          <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">
+          <SocialAuthButtons
+            disabled={isSubmitting}
+            onSuccess={() => navigate(fromPath, { replace: true })}
+            onError={(msg) => setError(msg)}
+          />
+
+          <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
             New to Intrega Wings?{' '}
             <Link
               to="/signup"
