@@ -142,6 +142,34 @@ function AnimatedRoutes() {
   );
 }
 
+function AppShell({
+  introExiting,
+  showPreloader,
+}: {
+  introExiting: boolean;
+  showPreloader: boolean;
+}) {
+  const location = useLocation();
+  const isAuthRoute = location.pathname === '/login' || location.pathname === '/signup';
+
+  return (
+    <motion.div
+      initial={{ scale: 0.97 }}
+      animate={{ scale: introExiting || !showPreloader ? 1 : 0.97 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="min-h-screen flex flex-col bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-[#F2F0E9] transition-colors duration-300"
+    >
+      <Navbar />
+
+      <main className="flex-1">
+        <AnimatedRoutes />
+      </main>
+
+      {!isAuthRoute && <Footer />}
+    </motion.div>
+  );
+}
+
 export function App() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [introExiting, setIntroExiting] = useState(false);
@@ -158,20 +186,7 @@ export function App() {
         <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ScrollManager />
           <GlobalAuthToast />
-          <motion.div
-            initial={{ scale: 0.97 }}
-            animate={{ scale: introExiting || !showPreloader ? 1 : 0.97 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="min-h-screen flex flex-col bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-[#F2F0E9] transition-colors duration-300"
-          >
-            <Navbar />
-
-            <main className="flex-1">
-              <AnimatedRoutes />
-            </main>
-
-            <Footer />
-          </motion.div>
+          <AppShell introExiting={introExiting} showPreloader={showPreloader} />
         </BrowserRouter>
       </AppProvider>
     </MotionConfig>

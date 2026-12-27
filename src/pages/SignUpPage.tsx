@@ -60,7 +60,7 @@ export const SignUpPage: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-14 bg-[#F6F5F0] dark:bg-[#141413]">
+    <div className="relative overflow-hidden min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-8 bg-[#F6F5F0] dark:bg-[#141413]">
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.94 }}
