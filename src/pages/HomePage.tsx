@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Award, Compass, Globe2, Plane, ShieldCheck } from 'lucide-react';
 import { ContactAndSocialSection } from '../components/ContactAndSocialSection';
-import { FlightSearchEngine } from '../components/FlightSearchEngine';
-import { HeroHeader } from '../components/HeroHeader';
+import { HeroSearch } from '../components/HeroSearch';
 import { useApp } from '../context/AppContext';
 import type { FlightSearchParams } from '../types';
 import { formatPrice } from '../utils/currency';
@@ -151,12 +150,10 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      <HeroHeader />
-
-      {/* Quick Flight Search Widget -> Redirects to /flights with query params */}
-      <FlightSearchEngine
+      {/* Stacked Multi-Service Hero & Booking Widget */}
+      <HeroSearch
         initialParams={searchParams}
-        onSearch={handleQuickSearch}
+        onFlightSearch={handleQuickSearch}
         isSearching={isSearching}
       />
 

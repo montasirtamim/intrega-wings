@@ -1,0 +1,1388 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  Building2,
+  Calendar,
+  Check,
+  ChevronDown,
+  Clock,
+  FileCheck,
+  MapPin,
+  Minus,
+  Palmtree,
+  Plane,
+  Plus,
+  Search,
+  ShieldCheck,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { getAirportByCode, searchAirports } from '../data/airports';
+import type { CabinClass, FlightSearchParams, MultiCityLeg, TripType } from '../types';
+import { formatPrice } from '../utils/currency';
+
+type ServiceTab = 'flight' | 'hotel' | 'tour' | 'visa';
+
+interface HeroSearchProps {
+  initialParams: FlightSearchParams;
+  onFlightSearch: (params: FlightSearchParams) => void;
+  isSearching?: boolean;
+}
+
+const SERVICE_TABS: Array<{
+  id: ServiceTab;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'flight', label: 'Flight', icon: Plane },
+  { id: 'hotel', label: 'Hotel', icon: Building2 },
+  { id: 'tour', label: 'Tour', icon: Palmtree },
+  { id: 'visa', label: 'Visa', icon: FileCheck },
+];
+
+const HOTEL_DESTINATIONS = [
+  { city: "Cox's Bazar", country: 'Bangladesh', subtitle: 'Marine Drive & Inani Beachfront' },
+  { city: 'Dubai', country: 'United Arab Emirates', subtitle: 'Downtown, Palm Jumeirah & DIFC' },
+  { city: 'Singapore', country: 'Singapore', subtitle: 'Marina Bay & Orchard Road' },
+  { city: 'Dhaka', country: 'Bangladesh', subtitle: 'Gulshan, Banani & Airport District' },
+  { city: 'Bangkok', country: 'Thailand', subtitle: 'Sukhumvit & Chao Phraya Riverside' },
+  { city: 'London', country: 'United Kingdom', subtitle: 'Mayfair, Kensington & Canary Wharf' },
+  { city: 'Tokyo', country: 'Japan', subtitle: 'Marunouchi, Ginza & Shinjuku' },
+];
+
+const CURATED_HOTELS: Record<
+  string,
+  Array<{ name: string; district: string; rating: string; nightlyUsd: number; board: string }>
+> = {
+  "Cox's Bazar": [
+    { name: 'Sayeman Beach Resort', district: 'Marine Drive · Sea View', rating: '5-Star Coastal', nightlyUsd: 118, board: 'Breakfast included' },
+    { name: 'Sea Pearl Beach Resort & Spa', district: 'Inani Beach · Private Bay', rating: '5-Star Resort', nightlyUsd: 135, board: 'Half-board option' },
+    { name: 'Ocean Paradise Hotel', district: 'Kolatoli · Beach Access', rating: '4-Star Superior', nightlyUsd: 86, board: 'Breakfast included' },
+  ],
+  Dubai: [
+    { name: 'Address Downtown', district: 'Downtown Dubai · Burj View', rating: '5-Star Flagship', nightlyUsd: 385, board: 'Breakfast included' },
+    { name: 'Jumeirah Emirates Towers', district: 'DIFC · Business Corridor', rating: '5-Star Business', nightlyUsd: 295, board: 'Lounge access' },
+    { name: 'Palace Downtown', district: 'Old Town Island · Waterfront', rating: '5-Star Heritage', nightlyUsd: 340, board: 'Breakfast included' },
+  ],
+  Singapore: [
+    { name: 'The Fullerton Hotel Singapore', district: 'Marina Bay · Heritage', rating: '5-Star Landmark', nightlyUsd: 360, board: 'Breakfast included' },
+    { name: 'PARKROYAL COLLECTION Marina Bay', district: 'Marina Centre', rating: '5-Star Design', nightlyUsd: 275, board: 'Breakfast included' },
+    { name: 'Pan Pacific Orchard', district: 'Orchard Road', rating: '5-Star Urban', nightlyUsd: 290, board: 'Room + Lounge' },
+  ],
+  Dhaka: [
+    { name: 'The Westin Dhaka', district: 'Gulshan-2 · Diplomatic Zone', rating: '5-Star Business', nightlyUsd: 210, board: 'Breakfast included' },
+    { name: 'InterContinental Dhaka', district: 'Minto Road · Central', rating: '5-Star Heritage', nightlyUsd: 195, board: 'Breakfast included' },
+    { name: 'Renaissance Dhaka Gulshan', district: 'Gulshan Avenue', rating: '5-Star Executive', nightlyUsd: 185, board: 'Airport transfer' },
+  ],
+  Bangkok: [
+    { name: 'The Peninsula Bangkok', district: 'Chao Phraya Riverside', rating: '5-Star Luxury', nightlyUsd: 285, board: 'Breakfast included' },
+    { name: 'Park Hyatt Bangkok', district: 'Central Embassy · Ploenchit', rating: '5-Star Modern', nightlyUsd: 310, board: 'Breakfast included' },
+    { name: 'Kimpton Maa-Lai Bangkok', district: 'Langsuan · Lumphini', rating: '5-Star Boutique', nightlyUsd: 240, board: 'Breakfast included' },
+  ],
+  London: [
+    { name: 'The Langham, London', district: 'Regent Street · West End', rating: '5-Star Heritage', nightlyUsd: 460, board: 'Breakfast included' },
+    { name: 'Pan Pacific London', district: 'Bishopsgate · City', rating: '5-Star Business', nightlyUsd: 390, board: 'Wellness access' },
+    { name: 'The Marylebone Hotel', district: 'Marylebone Village', rating: '5-Star Boutique', nightlyUsd: 345, board: 'Breakfast included' },
+  ],
+  Tokyo: [
+    { name: 'Palace Hotel Tokyo', district: 'Marunouchi · Imperial Moat', rating: '5-Star Flagship', nightlyUsd: 520, board: 'Breakfast included' },
+    { name: 'The Capitol Hotel Tokyu', district: 'Nagatacho · Central', rating: '5-Star Architectural', nightlyUsd: 410, board: 'Breakfast included' },
+    { name: 'Andaz Tokyo Toranomon Hills', district: 'Minato · Skyline', rating: '5-Star Contemporary', nightlyUsd: 455, board: 'Lounge access' },
+  ],
+};
+
+const TOUR_DESTINATIONS = [
+  { name: 'Sajek', division: 'Rangamati · Hills & Peaks', category: 'Hills & Peaks' },
+  { name: 'Sundarbans', division: 'Khulna · Forest & Nature', category: 'Forest & Nature' },
+  { name: "Saint Martin's", division: "Cox's Bazar · Sea & Islands", category: 'Sea & Islands' },
+  { name: "Cox's Bazar", division: 'Chattogram · Coastal Bay', category: 'Sea & Islands' },
+  { name: 'Sylhet', division: 'Sylhet · Tea Estates & Haors', category: 'Forest & Nature' },
+  { name: 'Dubai', division: 'International · Desert & Skyline', category: 'International' },
+];
+
+const VISA_COUNTRIES: Array<{
+  country: string;
+  region: string;
+  processing: string;
+  validity: string;
+  feeUsd: number;
+  docs: string[];
+}> = [
+  {
+    country: 'United Arab Emirates',
+    region: 'Middle East · E-Visa',
+    processing: '3–5 working days',
+    validity: '30 / 60 days single entry',
+    feeUsd: 115,
+    docs: ['Passport valid 6+ months', 'Recent white-background photo', 'Confirmed return itinerary'],
+  },
+  {
+    country: 'Japan',
+    region: 'East Asia · Embassy Sticker',
+    processing: '7–10 working days',
+    validity: '90 days · 15-day stay',
+    feeUsd: 95,
+    docs: ['Valid passport & NID copy', '6-month bank statement & solvency', 'Employer NOC / trade license'],
+  },
+  {
+    country: 'South Korea',
+    region: 'East Asia · Embassy Visa',
+    processing: '8–12 working days',
+    validity: '90 days single entry',
+    feeUsd: 105,
+    docs: ['Passport valid 6+ months', 'Bank statement (6 months)', 'Confirmed hotel & flight reservation'],
+  },
+  {
+    country: 'Thailand',
+    region: 'Southeast Asia · E-Visa',
+    processing: '5–7 working days',
+    validity: '90 days · 60-day stay',
+    feeUsd: 82,
+    docs: ['Passport bio page scan', 'Bank solvency certificate', 'Return ticket & hotel voucher'],
+  },
+  {
+    country: 'Singapore',
+    region: 'Southeast Asia · Authorized Agent',
+    processing: '4–6 working days',
+    validity: '35 days to 2 years',
+    feeUsd: 78,
+    docs: ['Passport valid 6+ months', 'LOI / Form 14A (prepared by Intrega)', 'Bank statement & NOC'],
+  },
+  {
+    country: 'United Kingdom',
+    region: 'Europe · Standard Visitor',
+    processing: '15–20 working days',
+    validity: '6 months multiple entry',
+    feeUsd: 185,
+    docs: ['Valid passport & travel history', 'Financial & income documentation', 'Biometric appointment via VFS'],
+  },
+];
+
+const VISA_TYPES = ['Tourist', 'Business', 'Student'] as const;
+
+function formatEditorialDate(isoDate: string): { main: string; weekday: string } {
+  if (!isoDate) return { main: 'Select date', weekday: '' };
+  const parsed = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return { main: isoDate, weekday: '' };
+  const day = parsed.getDate();
+  const month = parsed.toLocaleString('en-US', { month: 'short' });
+  const year = String(parsed.getFullYear()).slice(-2);
+  const weekday = parsed.toLocaleString('en-US', { weekday: 'long' });
+  return { main: `${day} ${month}'${year}`, weekday };
+}
+
+function nightsBetween(checkIn: string, checkOut: string): number {
+  const a = new Date(`${checkIn}T00:00:00`).getTime();
+  const b = new Date(`${checkOut}T00:00:00`).getTime();
+  if (Number.isNaN(a) || Number.isNaN(b) || b <= a) return 1;
+  return Math.max(1, Math.round((b - a) / (1000 * 60 * 60 * 24)));
+}
+
+interface BoxAirportPickerProps {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (code: string) => void;
+  className?: string;
+}
+
+const BoxAirportPicker: React.FC<BoxAirportPickerProps> = ({
+  id,
+  label,
+  value,
+  onChange,
+  className = '',
+}) => {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const selected = getAirportByCode(value);
+  const matches = searchAirports(query).slice(0, 24);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  return (
+    <div ref={wrapperRef} className={`relative ${className}`}>
+      <button
+        id={id}
+        type="button"
+        onClick={() => {
+          setOpen((prev) => !prev);
+          setQuery('');
+        }}
+        className="w-full h-full text-left px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+      >
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+          {label}
+        </span>
+        <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] truncate mt-0.5 leading-snug">
+          {selected.city}
+        </span>
+        <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+          {selected.code}, {selected.name}
+        </span>
+      </button>
+
+      {open && (
+        <div className="absolute left-0 right-0 sm:min-w-[300px] mt-1.5 z-50 rounded-[6px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] shadow-lg overflow-hidden">
+          <div className="p-2.5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+            <div className="relative">
+              <Search className="w-4 h-4 text-[#575652] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search city, country, or IATA..."
+                className="w-full pl-9 pr-3 py-2 text-sm rounded-[4px] bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"
+              />
+            </div>
+          </div>
+          <ul className="max-h-60 overflow-y-auto divide-y divide-[#EFECE4] dark:divide-[#262624]">
+            {matches.length === 0 ? (
+              <li className="px-4 py-4 text-xs text-[#575652] dark:text-neutral-400 text-center">
+                No matching airports found.
+              </li>
+            ) : (
+              matches.map((airport) => (
+                <li key={airport.code}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(airport.code);
+                      setOpen(false);
+                    }}
+                    className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-[#F6F5F0] dark:hover:bg-[#242422] transition-colors cursor-pointer ${
+                      airport.code === value ? 'bg-[#F6F5F0] dark:bg-[#242422]' : ''
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] truncate">
+                        {airport.city}, {airport.country}
+                      </p>
+                      <p className="text-xs text-[#575652] dark:text-neutral-400 truncate">
+                        {airport.name}
+                      </p>
+                    </div>
+                    <span className="px-2 py-0.5 text-[11px] font-bold tracking-wider rounded-[4px] bg-[#EAE8E1] dark:bg-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] shrink-0 tabular-nums">
+                      {airport.code}
+                    </span>
+                  </button>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const HeroSearch: React.FC<HeroSearchProps> = ({
+  initialParams,
+  onFlightSearch,
+  isSearching = false,
+}) => {
+  const navigate = useNavigate();
+  const { currency, showToast } = useApp();
+
+  const [activeTab, setActiveTab] = useState<ServiceTab>('flight');
+
+  // Flight state (default Dhaka -> Cox's Bazar or initialParams)
+  const [tripType, setTripType] = useState<TripType>(initialParams.tripType || 'one-way');
+  const [origin, setOrigin] = useState(initialParams.origin || 'DAC');
+  const [destination, setDestination] = useState(initialParams.destination || 'CXB');
+  const [departureDate, setDepartureDate] = useState(initialParams.departureDate || '2026-12-28');
+  const [returnDate, setReturnDate] = useState(initialParams.returnDate || '2027-01-03');
+  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(
+    initialParams.multiCityLegs || [
+      { id: 'leg-1', origin: 'DAC', destination: 'DXB', departureDate: '2026-12-28' },
+      { id: 'leg-2', origin: 'DXB', destination: 'LHR', departureDate: '2027-01-04' },
+    ]
+  );
+  const [passengers, setPassengers] = useState(initialParams.passengers);
+  const [cabinClass, setCabinClass] = useState<CabinClass>(initialParams.cabinClass || 'Economy');
+  const [travelerOpen, setTravelerOpen] = useState(false);
+  const travelerRef = useRef<HTMLDivElement>(null);
+
+  // Hotel state
+  const [hotelCity, setHotelCity] = useState(HOTEL_DESTINATIONS[0].city);
+  const [hotelCheckIn, setHotelCheckIn] = useState('2026-12-28');
+  const [hotelCheckOut, setHotelCheckOut] = useState('2026-12-31');
+  const [hotelRooms, setHotelRooms] = useState(1);
+  const [hotelGuests, setHotelGuests] = useState(2);
+  const [hotelGuestOpen, setHotelGuestOpen] = useState(false);
+  const [hotelResultsOpen, setHotelResultsOpen] = useState(false);
+  const hotelGuestRef = useRef<HTMLDivElement>(null);
+
+  // Tour state
+  const [tourDest, setTourDest] = useState(TOUR_DESTINATIONS[0].name);
+  const [tourDate, setTourDate] = useState('2027-01-10');
+  const [tourTravelers, setTourTravelers] = useState(2);
+
+  // Visa state
+  const [visaCountry, setVisaCountry] = useState(VISA_COUNTRIES[0].country);
+  const [visaType, setVisaType] = useState<(typeof VISA_TYPES)[number]>('Tourist');
+  const [visaEntryDate, setVisaEntryDate] = useState('2027-01-15');
+  const [visaResultOpen, setVisaResultOpen] = useState(false);
+
+  const depInputRef = useRef<HTMLInputElement>(null);
+  const retInputRef = useRef<HTMLInputElement>(null);
+  const hotelInRef = useRef<HTMLInputElement>(null);
+  const hotelOutRef = useRef<HTMLInputElement>(null);
+  const tourDateRef = useRef<HTMLInputElement>(null);
+  const visaDateRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (travelerRef.current && !travelerRef.current.contains(e.target as Node)) {
+        setTravelerOpen(false);
+      }
+      if (hotelGuestRef.current && !hotelGuestRef.current.contains(e.target as Node)) {
+        setHotelGuestOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  const totalPassengers = passengers.adults + passengers.children + passengers.infants;
+  const depDisplay = formatEditorialDate(departureDate);
+  const retDisplay = formatEditorialDate(returnDate);
+  const checkInDisplay = formatEditorialDate(hotelCheckIn);
+  const checkOutDisplay = formatEditorialDate(hotelCheckOut);
+  const tourDateDisplay = formatEditorialDate(tourDate);
+  const visaDateDisplay = formatEditorialDate(visaEntryDate);
+
+  const handleSwap = () => {
+    const prev = origin;
+    setOrigin(destination);
+    setDestination(prev);
+  };
+
+  const updatePassenger = (key: 'adults' | 'children' | 'infants', delta: number) => {
+    setPassengers((prev) => {
+      const min = key === 'adults' ? 1 : 0;
+      const next = Math.max(min, Math.min(9, prev[key] + delta));
+      const updated = { ...prev, [key]: next };
+      if (updated.infants > updated.adults) {
+        updated.infants = updated.adults;
+      }
+      return updated;
+    });
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (activeTab === 'flight') {
+      onFlightSearch({
+        tripType,
+        origin,
+        destination,
+        departureDate,
+        returnDate: tripType === 'round-trip' ? returnDate : undefined,
+        multiCityLegs: tripType === 'multi-city' ? multiCityLegs : undefined,
+        passengers,
+        cabinClass,
+      });
+      return;
+    }
+
+    if (activeTab === 'tour') {
+      const selectedTour = TOUR_DESTINATIONS.find((t) => t.name === tourDest);
+      const query = new URLSearchParams({
+        q: tourDest,
+        date: tourDate,
+        travelers: String(tourTravelers),
+      });
+      if (selectedTour) {
+        query.set('category', selectedTour.category);
+      }
+      navigate(`/tours?${query.toString()}`);
+      return;
+    }
+
+    if (activeTab === 'hotel') {
+      setVisaResultOpen(false);
+      setHotelResultsOpen(true);
+      window.setTimeout(() => {
+        document.getElementById('hero-service-results')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }, 60);
+      return;
+    }
+
+    if (activeTab === 'visa') {
+      setHotelResultsOpen(false);
+      setVisaResultOpen(true);
+      window.setTimeout(() => {
+        document.getElementById('hero-service-results')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }, 60);
+    }
+  };
+
+  const openNativePicker = (ref: React.RefObject<HTMLInputElement | null>) => {
+    if (!ref.current) return;
+    if (typeof ref.current.showPicker === 'function') {
+      try {
+        ref.current.showPicker();
+      } catch {
+        ref.current.focus();
+      }
+    } else {
+      ref.current.focus();
+    }
+  };
+
+  const selectedVisaInfo =
+    VISA_COUNTRIES.find((v) => v.country === visaCountry) || VISA_COUNTRIES[0];
+  const hotelNights = nightsBetween(hotelCheckIn, hotelCheckOut);
+  const activeHotels = CURATED_HOTELS[hotelCity] || CURATED_HOTELS["Cox's Bazar"];
+
+  return (
+    <div id="top">
+      {/* Scenic Full-Bleed Daylight Coastal Hero Banner */}
+      <section className="relative min-h-[460px] md:min-h-[520px] w-full flex flex-col justify-end pt-20 pb-14 md:pb-16">
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src={`${import.meta.env.BASE_URL}images/hero-coastal.jpg`}
+            alt="Sunlit coastal bay destination"
+            className="w-full h-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45"
+          />
+        </div>
+
+        {/* Unified Container: Editorial Title + Stacked Multi-Service Booking Widget */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center mb-8 md:mb-10"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90">
+              Intrega Wings &middot; International Air Agency
+            </p>
+            <h1 className="mt-2 font-serif text-3xl sm:text-4xl md:text-5xl font-medium text-white tracking-tight">
+              Direct ticketing, stays, expeditions &amp; visas.
+            </h1>
+          </motion.div>
+
+          {/* Stacked Multi-Service Booking Widget */}
+          <form onSubmit={handleSearchSubmit} id="flights" className="relative pb-6">
+            {/* Floating Top Service Switcher Tabs (Centered Above Main Card) */}
+            <div className="flex justify-center">
+              <div
+                role="tablist"
+                aria-label="Booking services"
+                className="-mb-5 relative z-20 inline-flex items-center gap-1 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] px-2 shadow-sm"
+              >
+                {SERVICE_TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        setHotelResultsOpen(false);
+                        setVisaResultOpen(false);
+                      }}
+                      className={`relative px-4 sm:px-6 py-3.5 text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 transition-colors duration-150 cursor-pointer ${
+                        isActive
+                          ? 'text-[#141517] dark:text-[#F4F3EF]'
+                          : 'text-[#575652] dark:text-neutral-400 hover:text-[#141517] dark:hover:text-[#F4F3EF]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span>{tab.label}</span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="hero-service-tab-underline"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute left-3 right-3 bottom-0 h-[2px] bg-[#141517] dark:bg-[#F4F3EF]"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Main Search Card */}
+            <div className="w-full bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] rounded-[8px] pt-10 pb-10 px-5 sm:px-6 md:px-8 relative z-10 shadow-sm">
+              <AnimatePresence mode="wait">
+                {activeTab === 'flight' && (
+                  <motion.div
+                    key="tab-flight"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {/* Radio Selector Row */}
+                    <div className="flex flex-wrap items-center gap-6 mb-5">
+                      {(
+                        [
+                          { id: 'one-way', label: 'One Way' },
+                          { id: 'round-trip', label: 'Round Way' },
+                          { id: 'multi-city', label: 'Multi City' },
+                        ] as const
+                      ).map((opt) => {
+                        const checked = tripType === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setTripType(opt.id)}
+                            className="inline-flex items-center gap-2 text-sm font-medium cursor-pointer group"
+                          >
+                            <span
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${
+                                checked
+                                  ? 'border-[#141517] dark:border-[#F4F3EF]'
+                                  : 'border-[#C8C5BC] dark:border-neutral-600 group-hover:border-[#141517] dark:group-hover:border-neutral-400'
+                              }`}
+                            >
+                              {checked && (
+                                <span className="w-2 h-2 rounded-full bg-[#141517] dark:bg-[#F4F3EF]" />
+                              )}
+                            </span>
+                            <span
+                              className={
+                                checked
+                                  ? 'text-[#141517] dark:text-[#F4F3EF]'
+                                  : 'text-[#575652] dark:text-neutral-400 group-hover:text-[#141517] dark:group-hover:text-[#F4F3EF]'
+                              }
+                            >
+                              {opt.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {tripType !== 'multi-city' ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch">
+                        {/* FROM + Swap + TO */}
+                        <div className="md:col-span-2 lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 relative">
+                          <BoxAirportPicker
+                            id="flight-origin-input"
+                            label="From"
+                            value={origin}
+                            onChange={setOrigin}
+                          />
+
+                          {/* Circular Swap Button Straddling FROM / TO */}
+                          <button
+                            type="button"
+                            onClick={handleSwap}
+                            aria-label="Swap departure and arrival airports"
+                            className="hidden sm:flex items-center justify-center w-8 h-8 rounded-full border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] transition-colors cursor-pointer absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 shadow-xs"
+                          >
+                            <ArrowLeftRight className="w-3.5 h-3.5" />
+                          </button>
+
+                          <BoxAirportPicker
+                            id="flight-dest-input"
+                            label="To"
+                            value={destination}
+                            onChange={setDestination}
+                          />
+                        </div>
+
+                        {/* Combined DEPARTURE DATE | RETURN DATE Split Box */}
+                        <div className="md:col-span-1 lg:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27] overflow-hidden">
+                          {/* Departure Date */}
+                          <div
+                            onClick={() => openNativePicker(depInputRef)}
+                            className="relative px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
+                          >
+                            <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                              Departure Date
+                              <ChevronDown className="w-3 h-3" />
+                            </span>
+                            <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                              {depDisplay.main}
+                            </span>
+                            <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                              {depDisplay.weekday}
+                            </span>
+                            <input
+                              ref={depInputRef}
+                              type="date"
+                              value={departureDate}
+                              onChange={(e) => setDepartureDate(e.target.value)}
+                              aria-label="Departure Date"
+                              className="sr-only"
+                            />
+                          </div>
+
+                          {/* Return Date */}
+                          <div
+                            onClick={() => {
+                              if (tripType === 'one-way') {
+                                setTripType('round-trip');
+                              }
+                              window.setTimeout(() => openNativePicker(retInputRef), 40);
+                            }}
+                            className="relative px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
+                          >
+                            <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                              Return Date
+                              <ChevronDown className="w-3 h-3" />
+                            </span>
+                            {tripType === 'round-trip' ? (
+                              <>
+                                <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                                  {retDisplay.main}
+                                </span>
+                                <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                                  {retDisplay.weekday}
+                                </span>
+                              </>
+                            ) : (
+                              <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-1.5 leading-snug">
+                                Save more on return flight
+                              </span>
+                            )}
+                            <input
+                              ref={retInputRef}
+                              type="date"
+                              value={returnDate}
+                              min={departureDate}
+                              onChange={(e) => setReturnDate(e.target.value)}
+                              aria-label="Return Date"
+                              className="sr-only"
+                            />
+                          </div>
+                        </div>
+
+                        {/* TRAVELER, CLASS */}
+                        <div ref={travelerRef} className="md:col-span-1 lg:col-span-2 relative">
+                          <button
+                            type="button"
+                            onClick={() => setTravelerOpen((prev) => !prev)}
+                            className="w-full h-full text-left px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+                          >
+                            <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                              Traveler, Class
+                            </span>
+                            <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums truncate mt-0.5">
+                              {totalPassengers} {totalPassengers === 1 ? 'Traveler' : 'Travelers'}
+                            </span>
+                            <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                              {cabinClass}
+                            </span>
+                          </button>
+
+                          {travelerOpen && (
+                            <div className="absolute right-0 mt-1.5 w-72 z-50 rounded-[6px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] p-4 shadow-lg space-y-4">
+                              {(
+                                [
+                                  { key: 'adults', label: 'Adults', sub: '12+ years' },
+                                  { key: 'children', label: 'Children', sub: '2–11 years' },
+                                  { key: 'infants', label: 'Infants', sub: 'Under 2 years' },
+                                ] as const
+                              ).map((row) => (
+                                <div key={row.key} className="flex items-center justify-between">
+                                  <div>
+                                    <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                      {row.label}
+                                    </p>
+                                    <p className="text-xs text-[#575652] dark:text-neutral-400">
+                                      {row.sub}
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center gap-2.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => updatePassenger(row.key, -1)}
+                                      className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                                    >
+                                      <Minus className="w-3.5 h-3.5" />
+                                    </button>
+                                    <span className="w-5 text-center text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] tabular-nums">
+                                      {passengers[row.key]}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => updatePassenger(row.key, 1)}
+                                      className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                                    >
+                                      <Plus className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+
+                              <div className="pt-3 border-t border-[#E2DFD7] dark:border-[#2B2A27]">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400 mb-2">
+                                  Cabin Class
+                                </p>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  {(
+                                    ['Economy', 'Premium Economy', 'Business', 'First Class'] as CabinClass[]
+                                  ).map((cls) => (
+                                    <button
+                                      key={cls}
+                                      type="button"
+                                      onClick={() => setCabinClass(cls)}
+                                      className={`px-2.5 py-2 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer ${
+                                        cabinClass === cls
+                                          ? 'bg-[#141517] text-white border-[#141517] dark:bg-[#F4F3EF] dark:text-[#141517] dark:border-[#F4F3EF]'
+                                          : 'border-[#D4D2CA] dark:border-[#32322E] text-[#575652] dark:text-neutral-300 hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white'
+                                      }`}
+                                    >
+                                      {cls}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      /* Multi-City Legs */
+                      <div className="space-y-3">
+                        {multiCityLegs.map((leg, idx) => (
+                          <div
+                            key={leg.id}
+                            className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
+                          >
+                            <div className="md:col-span-4">
+                              <BoxAirportPicker
+                                id={`hero-mc-from-${idx}`}
+                                label={`Flight ${idx + 1} · From`}
+                                value={leg.origin}
+                                onChange={(code) =>
+                                  setMultiCityLegs((prev) =>
+                                    prev.map((item) =>
+                                      item.id === leg.id ? { ...item, origin: code } : item
+                                    )
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="md:col-span-4">
+                              <BoxAirportPicker
+                                id={`hero-mc-to-${idx}`}
+                                label={`Flight ${idx + 1} · To`}
+                                value={leg.destination}
+                                onChange={(code) =>
+                                  setMultiCityLegs((prev) =>
+                                    prev.map((item) =>
+                                      item.id === leg.id ? { ...item, destination: code } : item
+                                    )
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="md:col-span-3">
+                              <label className="block h-full px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615]">
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                                  Departure
+                                </span>
+                                <input
+                                  type="date"
+                                  value={leg.departureDate}
+                                  onChange={(e) =>
+                                    setMultiCityLegs((prev) =>
+                                      prev.map((item) =>
+                                        item.id === leg.id
+                                          ? { ...item, departureDate: e.target.value }
+                                          : item
+                                      )
+                                    )
+                                  }
+                                  className="mt-1 w-full bg-transparent text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] tabular-nums focus:outline-none"
+                                />
+                              </label>
+                            </div>
+                            <div className="md:col-span-1 flex items-center justify-end">
+                              {multiCityLegs.length > 2 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setMultiCityLegs((prev) =>
+                                      prev.filter((item) => item.id !== leg.id)
+                                    )
+                                  }
+                                  aria-label="Remove flight leg"
+                                  className="p-2.5 rounded-[4px] text-[#575652] hover:text-red-600 dark:text-neutral-400 dark:hover:text-red-400 cursor-pointer"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                        {multiCityLegs.length < 4 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const last = multiCityLegs[multiCityLegs.length - 1];
+                              setMultiCityLegs((prev) => [
+                                ...prev,
+                                {
+                                  id: `leg-${Date.now()}`,
+                                  origin: last?.destination || 'DXB',
+                                  destination: 'SIN',
+                                  departureDate: '2027-01-10',
+                                },
+                              ]);
+                            }}
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#141517] dark:text-[#F4F3EF] hover:underline cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" /> Add another flight
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </motion.div>
+                )}
+
+                {activeTab === 'hotel' && (
+                  <motion.div
+                    key="tab-hotel"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
+                  >
+                    {/* CITY / DESTINATION */}
+                    <div className="md:col-span-5">
+                      <label className="block h-full px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          City / Destination
+                        </span>
+                        <select
+                          value={hotelCity}
+                          onChange={(e) => setHotelCity(e.target.value)}
+                          className="w-full bg-transparent font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] mt-0.5 focus:outline-none cursor-pointer"
+                        >
+                          {HOTEL_DESTINATIONS.map((d) => (
+                            <option key={d.city} value={d.city} className="bg-white dark:bg-[#1C1C1A]">
+                              {d.city}
+                            </option>
+                          ))}
+                        </select>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                          {HOTEL_DESTINATIONS.find((d) => d.city === hotelCity)?.subtitle}
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* CHECK-IN | CHECK-OUT */}
+                    <div className="md:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27] overflow-hidden">
+                      <div
+                        onClick={() => openNativePicker(hotelInRef)}
+                        className="px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Check-In <ChevronDown className="w-3 h-3" />
+                        </span>
+                        <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                          {checkInDisplay.main}
+                        </span>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
+                          {checkInDisplay.weekday}
+                        </span>
+                        <input
+                          ref={hotelInRef}
+                          type="date"
+                          value={hotelCheckIn}
+                          onChange={(e) => setHotelCheckIn(e.target.value)}
+                          aria-label="Check-in Date"
+                          className="sr-only"
+                        />
+                      </div>
+
+                      <div
+                        onClick={() => openNativePicker(hotelOutRef)}
+                        className="px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Check-Out <ChevronDown className="w-3 h-3" />
+                        </span>
+                        <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                          {checkOutDisplay.main}
+                        </span>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
+                          {checkOutDisplay.weekday}
+                        </span>
+                        <input
+                          ref={hotelOutRef}
+                          type="date"
+                          value={hotelCheckOut}
+                          min={hotelCheckIn}
+                          onChange={(e) => setHotelCheckOut(e.target.value)}
+                          aria-label="Check-out Date"
+                          className="sr-only"
+                        />
+                      </div>
+                    </div>
+
+                    {/* ROOMS & GUESTS */}
+                    <div ref={hotelGuestRef} className="md:col-span-3 relative">
+                      <button
+                        type="button"
+                        onClick={() => setHotelGuestOpen((prev) => !prev)}
+                        className="w-full h-full text-left px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+                      >
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Rooms &amp; Guests
+                        </span>
+                        <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums truncate mt-0.5">
+                          {hotelRooms} {hotelRooms === 1 ? 'Room' : 'Rooms'}, {hotelGuests}{' '}
+                          {hotelGuests === 1 ? 'Guest' : 'Guests'}
+                        </span>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5 tabular-nums">
+                          {hotelNights} {hotelNights === 1 ? 'Night' : 'Nights'} stay
+                        </span>
+                      </button>
+
+                      {hotelGuestOpen && (
+                        <div className="absolute right-0 mt-1.5 w-64 z-50 rounded-[6px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] p-4 shadow-lg space-y-3.5">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium text-[#141517] dark:text-[#F4F3EF]">
+                              Rooms
+                            </span>
+                            <div className="flex items-center gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() => setHotelRooms((r) => Math.max(1, r - 1))}
+                                className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="w-5 text-center text-sm font-semibold tabular-nums text-[#141517] dark:text-[#F4F3EF]">
+                                {hotelRooms}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setHotelRooms((r) => Math.min(6, r + 1))}
+                                className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium text-[#141517] dark:text-[#F4F3EF]">
+                              Guests
+                            </span>
+                            <div className="flex items-center gap-2.5">
+                              <button
+                                type="button"
+                                onClick={() => setHotelGuests((g) => Math.max(1, g - 1))}
+                                className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="w-5 text-center text-sm font-semibold tabular-nums text-[#141517] dark:text-[#F4F3EF]">
+                                {hotelGuests}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setHotelGuests((g) => Math.min(12, g + 1))}
+                                className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'tour' && (
+                  <motion.div
+                    key="tab-tour"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
+                  >
+                    {/* DESTINATION / DIVISION */}
+                    <div className="md:col-span-5">
+                      <label className="block h-full px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Destination / Division
+                        </span>
+                        <select
+                          value={tourDest}
+                          onChange={(e) => setTourDest(e.target.value)}
+                          className="w-full bg-transparent font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] mt-0.5 focus:outline-none cursor-pointer"
+                        >
+                          {TOUR_DESTINATIONS.map((t) => (
+                            <option key={t.name} value={t.name} className="bg-white dark:bg-[#1C1C1A]">
+                              {t.name}
+                            </option>
+                          ))}
+                        </select>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                          {TOUR_DESTINATIONS.find((t) => t.name === tourDest)?.division}
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* PREFERRED MONTH / DATE */}
+                    <div
+                      onClick={() => openNativePicker(tourDateRef)}
+                      className="md:col-span-4 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                        Preferred Date <Calendar className="w-3 h-3" />
+                      </span>
+                      <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                        {tourDateDisplay.main}
+                      </span>
+                      <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
+                        {tourDateDisplay.weekday}
+                      </span>
+                      <input
+                        ref={tourDateRef}
+                        type="date"
+                        value={tourDate}
+                        onChange={(e) => setTourDate(e.target.value)}
+                        aria-label="Preferred Tour Date"
+                        className="sr-only"
+                      />
+                    </div>
+
+                    {/* TRAVELERS */}
+                    <div className="md:col-span-3 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] flex items-center justify-between gap-2">
+                      <div>
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Travelers
+                        </span>
+                        <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                          {tourTravelers} {tourTravelers === 1 ? 'Adult' : 'Adults'}
+                        </span>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
+                          Return flights included
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setTourTravelers((n) => Math.max(1, n - 1))}
+                          className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTourTravelers((n) => Math.min(12, n + 1))}
+                          className="w-7 h-7 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] flex items-center justify-center text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeTab === 'visa' && (
+                  <motion.div
+                    key="tab-visa"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
+                  >
+                    {/* COUNTRY */}
+                    <div className="md:col-span-5">
+                      <label className="block h-full px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                          Country
+                        </span>
+                        <select
+                          value={visaCountry}
+                          onChange={(e) => setVisaCountry(e.target.value)}
+                          className="w-full bg-transparent font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] mt-0.5 focus:outline-none cursor-pointer"
+                        >
+                          {VISA_COUNTRIES.map((v) => (
+                            <option key={v.country} value={v.country} className="bg-white dark:bg-[#1C1C1A]">
+                              {v.country}
+                            </option>
+                          ))}
+                        </select>
+                        <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
+                          {selectedVisaInfo.region}
+                        </span>
+                      </label>
+                    </div>
+
+                    {/* VISA TYPE */}
+                    <div className="md:col-span-4 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615]">
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400 mb-2">
+                        Visa Type
+                      </span>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {VISA_TYPES.map((vt) => (
+                          <button
+                            key={vt}
+                            type="button"
+                            onClick={() => setVisaType(vt)}
+                            className={`py-1.5 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer ${
+                              visaType === vt
+                                ? 'bg-[#141517] text-white border-[#141517] dark:bg-[#F4F3EF] dark:text-[#141517] dark:border-[#F4F3EF]'
+                                : 'border-[#D4D2CA] dark:border-[#32322E] text-[#575652] dark:text-neutral-300 hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white'
+                            }`}
+                          >
+                            {vt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* ENTRY DATE */}
+                    <div
+                      onClick={() => openNativePicker(visaDateRef)}
+                      className="md:col-span-3 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
+                        Entry Date <Calendar className="w-3 h-3" />
+                      </span>
+                      <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
+                        {visaDateDisplay.main}
+                      </span>
+                      <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
+                        {visaDateDisplay.weekday}
+                      </span>
+                      <input
+                        ref={visaDateRef}
+                        type="date"
+                        value={visaEntryDate}
+                        onChange={(e) => setVisaEntryDate(e.target.value)}
+                        aria-label="Expected Entry Date"
+                        className="sr-only"
+                      />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Overlapping Primary Search CTA Button */}
+            <button
+              type="submit"
+              disabled={isSearching && activeTab === 'flight'}
+              className="-mb-5 absolute left-1/2 -translate-x-1/2 bottom-0 z-20 bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] rounded-[4px] h-11 px-10 font-medium text-sm tracking-[-0.01em] active:scale-[0.98] transition-colors duration-150 cursor-pointer inline-flex items-center gap-2 shadow-sm disabled:opacity-60"
+            >
+              <Search className="w-4 h-4" />
+              <span>{isSearching && activeTab === 'flight' ? 'Searching...' : 'Search'}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Inline Service Results Drawer for Hotel & Visa Searches */}
+      <AnimatePresence>
+        {(hotelResultsOpen || visaResultOpen) && (
+          <motion.section
+            id="hero-service-results"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4"
+          >
+            {hotelResultsOpen && (
+              <div className="rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
+                      Intrega Wings Partner Stays &middot; {hotelCity}
+                    </p>
+                    <h3 className="font-serif text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1 tabular-nums">
+                      {checkInDisplay.main} – {checkOutDisplay.main} &middot; {hotelNights}{' '}
+                      {hotelNights === 1 ? 'Night' : 'Nights'} &middot; {hotelRooms}{' '}
+                      {hotelRooms === 1 ? 'Room' : 'Rooms'}, {hotelGuests}{' '}
+                      {hotelGuests === 1 ? 'Guest' : 'Guests'}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setHotelResultsOpen(false)}
+                    aria-label="Close hotel results"
+                    className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                  {activeHotels.map((hotel) => {
+                    const totalUsd = hotel.nightlyUsd * hotelNights * hotelRooms;
+                    return (
+                      <div
+                        key={hotel.name}
+                        className="p-5 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/50 dark:bg-[#161615] flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2]">
+                            <span>{hotel.rating}</span>
+                            <span>{hotel.board}</span>
+                          </div>
+                          <h4 className="font-serif text-lg font-medium text-[#141517] dark:text-[#F4F3EF] mt-2">
+                            {hotel.name}
+                          </h4>
+                          <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5 shrink-0" /> {hotel.district}
+                          </p>
+                        </div>
+
+                        <div className="mt-5 pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex items-end justify-between gap-2">
+                          <div>
+                            <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                              Total ({hotelNights}N)
+                            </p>
+                            <p className="font-display text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums">
+                              {formatPrice(totalUsd, currency)}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              showToast(
+                                `Stay inquiry queued for ${hotel.name} (${hotelCity}). Our concierge desk will confirm availability.`
+                              );
+                              navigate('/contact');
+                            }}
+                            className="h-9 px-3.5 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            Reserve <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {visaResultOpen && (
+              <div className="rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
+                      Intrega Wings Visa Desk &middot; {visaType} Visa
+                    </p>
+                    <h3 className="font-serif text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1">
+                      {selectedVisaInfo.country} — Requirements &amp; Processing
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setVisaResultOpen(false)}
+                    aria-label="Close visa details"
+                    className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start">
+                  <div className="lg:col-span-4 space-y-3">
+                    <div className="p-4 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/50 dark:bg-[#161615]">
+                      <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                        Processing Window
+                      </p>
+                      <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] mt-1 flex items-center gap-1.5 tabular-nums">
+                        <Clock className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2]" />
+                        {selectedVisaInfo.processing}
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/50 dark:bg-[#161615]">
+                      <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                        Validity &amp; Target Entry
+                      </p>
+                      <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] mt-1 tabular-nums">
+                        {selectedVisaInfo.validity} &middot; Entry {visaDateDisplay.main}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#575652] dark:text-neutral-400 mb-3">
+                      Core Document Checklist
+                    </p>
+                    <ul className="space-y-2.5">
+                      {selectedVisaInfo.docs.map((doc) => (
+                        <li
+                          key={doc}
+                          className="flex items-start gap-2.5 text-sm text-[#141517] dark:text-[#F4F3EF]"
+                        >
+                          <Check className="w-4 h-4 mt-0.5 text-[#0F2942] dark:text-[#8FA8C2] shrink-0" />
+                          <span>{doc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="lg:col-span-3 p-5 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/60 dark:bg-[#161615]">
+                    <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                      Embassy &amp; Handling Fee
+                    </p>
+                    <p className="font-display text-2xl font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-1">
+                      {formatPrice(selectedVisaInfo.feeUsd, currency)}
+                    </p>
+                    <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Verified file pre-check
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        showToast(
+                          `${selectedVisaInfo.country} (${visaType}) visa inquiry opened with our Dhaka Visa Desk.`
+                        );
+                        navigate('/contact');
+                      }}
+                      className="mt-4 w-full h-10 px-4 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      Start Visa Filing <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};

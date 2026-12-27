@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown,
@@ -88,11 +88,29 @@ const pillarItemVariants = {
 export const ToursPage: React.FC = () => {
   const { currency, user, showToast, setSelectedFlight } = useApp();
   const navigate = useNavigate();
+  const [urlParams] = useSearchParams();
 
-  const [activeCategory, setActiveCategory] = useState<TourCategory>('All Packages');
-  const [searchQuery, setSearchQuery] = useState('');
+  const initialCatParam = urlParams.get('category') as TourCategory | null;
+  const initialQueryParam = urlParams.get('q') || '';
+
+  const [activeCategory, setActiveCategory] = useState<TourCategory>(
+    initialCatParam && CATEGORIES.includes(initialCatParam) ? initialCatParam : 'All Packages'
+  );
+  const [searchQuery, setSearchQuery] = useState(initialQueryParam);
   const [expandedId, setExpandedId] = useState<string | null>(TOUR_PACKAGES[0].id);
   const [cabinSelections, setCabinSelections] = useState<Record<string, 'Economy' | 'Business'>>({});
+
+  useEffect(() => {
+    if (initialQueryParam || initialCatParam) {
+      const timer = window.setTimeout(() => {
+        document.getElementById('tour-packages-catalog')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }, 280);
+      return () => window.clearTimeout(timer);
+    }
+  }, [initialQueryParam, initialCatParam]);
 
   const scrollToCatalog = (category?: TourCategory) => {
     if (category) {
