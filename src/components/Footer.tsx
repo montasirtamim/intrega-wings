@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ShieldCheck, Star } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { PaymentMethodIcons } from './PaymentIcons';
 
 const RATING_LABELS = ['', 'Needs Improvement', 'Fair', 'Good', 'Very Good', 'Five-Star Excellence'];
 
@@ -210,6 +211,16 @@ export const Footer: React.FC = () => {
               <li>concierge@intregawings.com</li>
             </ul>
           </div>
+        </div>
+      </div>
+
+      {/* Accepted Payment Methods Strip */}
+      <div className="border-t border-[#E2DFD7] dark:border-[#2B2A27]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <PaymentMethodIcons label="We Accept" />
+          <span className="text-[11px] text-[#575652] dark:text-neutral-400">
+            PCI-DSS &amp; IATA Accredited Settlement
+          </span>
         </div>
       </div>
 

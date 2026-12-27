@@ -13,6 +13,7 @@ import {
   Server,
   SlidersHorizontal,
 } from 'lucide-react';
+import { AirlineLogo } from '../components/AirlineLogo';
 import { FlightSearchEngine } from '../components/FlightSearchEngine';
 import { useApp } from '../context/AppContext';
 import { getAirportByCode } from '../data/airports';
@@ -416,7 +417,10 @@ export const FlightsPage: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2] tabular-nums">
-                  <span>{route.flightNo} &bull; Non-Stop</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <AirlineLogo code={route.flightNo.slice(0, 2)} size="sm" showCode={false} />
+                    <span>{route.flightNo} &bull; Non-Stop</span>
+                  </span>
                   <span>{route.duration}</span>
                 </div>
                 <div className="mt-4 flex items-center gap-3">
@@ -668,21 +672,13 @@ export const FlightsPage: React.FC = () => {
                       <div className="p-5 sm:p-6">
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                           {/* Airline */}
-                          <div className="md:col-span-3 flex items-center gap-3.5">
-                            <div
-                              className={`w-11 h-11 rounded-xl flex items-center justify-center font-serif font-bold text-sm shrink-0 ${
-                                flight.isOfficialIntrega
-                                  ? 'bg-[#1B365D] text-[#0F2942] dark:text-[#8FA8C2] border border-[#0F2942] dark:border-[#8FA8C2]/40'
-                                  : 'bg-[#F6F5F0] dark:bg-[#141413] text-[#141413] dark:text-slate-200 border border-[#E2DFD7] dark:border-[#2B2A27]'
-                              }`}
-                            >
-                              {flight.airlineCode}
-                            </div>
+                          <div className="md:col-span-3 flex items-center gap-3">
+                            <AirlineLogo code={flight.airlineCode} name={flight.airline} size="md" />
                             <div className="min-w-0">
                               <h3 className="font-semibold text-sm sm:text-base text-[#141413] dark:text-white truncate">
                                 {flight.airline}
                               </h3>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                              <p className="text-xs text-slate-500 dark:text-slate-400 truncate tabular-nums">
                                 {flight.flightNumber} &bull; {flight.aircraft}
                               </p>
                             </div>

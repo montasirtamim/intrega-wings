@@ -609,7 +609,8 @@ export const PromotionsSection: React.FC = () => {
       </section>
 
       {/* 4. BOTTOM DUAL FEATURE BANNERS (HORIZONTAL SLIDER) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="gift-cards" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div id="club-limitless" className="scroll-mt-24" />
         <div className="flex items-center justify-between gap-4 mb-5">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
             Membership &amp; Gifting

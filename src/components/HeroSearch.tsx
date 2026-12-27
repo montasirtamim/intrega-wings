@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeftRight,
@@ -296,9 +296,17 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   isSearching = false,
 }) => {
   const navigate = useNavigate();
+  const [urlParams] = useSearchParams();
   const { currency, showToast } = useApp();
 
   const [activeTab, setActiveTab] = useState<ServiceTab>('flight');
+
+  useEffect(() => {
+    const svc = urlParams.get('service');
+    if (svc === 'flight' || svc === 'hotel' || svc === 'tour' || svc === 'visa') {
+      setActiveTab(svc);
+    }
+  }, [urlParams]);
 
   // Flight state (default Dhaka -> Cox's Bazar or initialParams)
   const [tripType, setTripType] = useState<TripType>(initialParams.tripType || 'one-way');

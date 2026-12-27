@@ -21,6 +21,8 @@ import {
   Smartphone,
   Wallet,
 } from 'lucide-react';
+import { AirlineLogo } from '../components/AirlineLogo';
+import { PaymentIcon, PaymentMethodIcons } from '../components/PaymentIcons';
 import { useApp } from '../context/AppContext';
 import type {
   Booking,
@@ -823,16 +825,27 @@ export const BookingPage: React.FC = () => {
                           key={m.id}
                           type="button"
                           onClick={() => setSelectedMethod(m.id)}
-                          className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                          className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
                             selectedMethod === m.id
                               ? 'border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/12 text-[#141413] dark:text-white'
                               : 'border-[#E2DFD7] dark:border-[#2B2A27] text-slate-600 dark:text-slate-400 hover:border-[#0F2942] dark:hover:border-neutral-500'
                           }`}
                         >
-                          <p className="text-xs font-bold">{m.label}</p>
-                          <p className="text-[10px] opacity-75 truncate mt-0.5">{m.network}</p>
+                          <div className="flex items-center justify-between gap-1">
+                            <p className="text-xs font-bold">{m.label}</p>
+                            {m.id === 'BINANCE_PAY' && <PaymentIcon brand="binance" className="!px-1 !py-0.5 scale-90 origin-right" />}
+                            {(m.id === 'USDT_TRC20' || m.id === 'USDT_BEP20') && (
+                              <PaymentIcon brand="usdt" className="!px-1 !py-0.5 scale-90 origin-right" />
+                            )}
+                          </div>
+                          <p className="text-[10px] opacity-75 truncate">{m.network}</p>
                         </button>
                       ))}
+                    </div>
+
+                    {/* Supported Bangladesh MFS, Global Cards & Digital Settlement */}
+                    <div className="p-3.5 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/70 dark:bg-[#161615]">
+                      <PaymentMethodIcons label="Accepted Settlement" />
                     </div>
 
                     {/* QR + UID + Live Binance Launcher */}
@@ -1174,10 +1187,11 @@ export const BookingPage: React.FC = () => {
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <div className="flex justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-slate-500">Carrier</span>
-                <span className="font-semibold text-[#141413] dark:text-white">
-                  {activeFlight.airline} ({activeFlight.flightNumber})
+                <span className="inline-flex items-center gap-2 font-semibold text-[#141413] dark:text-white">
+                  <AirlineLogo code={activeFlight.airlineCode} name={activeFlight.airline} size="sm" showCode={false} />
+                  <span>{activeFlight.airline} ({activeFlight.flightNumber})</span>
                 </span>
               </div>
               <div className="flex justify-between">

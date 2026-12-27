@@ -6,6 +6,7 @@ import { useApp } from '../context/AppContext';
 import type { CurrencyCode } from '../types';
 import { CURRENCIES } from '../utils/currency';
 import { BrandLogo } from './BrandLogo';
+import { MegaMenuDrawer } from './MegaMenuDrawer';
 
 export const Navbar: React.FC = () => {
   const {
@@ -19,6 +20,7 @@ export const Navbar: React.FC = () => {
   } = useApp();
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
@@ -26,6 +28,7 @@ export const Navbar: React.FC = () => {
   // Automatically close menus whenever the route or hash changes
   useEffect(() => {
     setMobileOpen(false);
+    setMegaMenuOpen(false);
     setProfileMenuOpen(false);
   }, [location.pathname, location.hash]);
 
@@ -277,6 +280,17 @@ export const Navbar: React.FC = () => {
                 </Link>
               </div>
             )}
+            {/* Desktop Mega-Menu Trigger */}
+            <button
+              id="desktop-mega-menu-toggle"
+              type="button"
+              onClick={() => setMegaMenuOpen(true)}
+              aria-label="Open full navigation menu"
+              title="Open menu"
+              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white transition-colors cursor-pointer"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Mobile Controls */}
@@ -302,15 +316,18 @@ export const Navbar: React.FC = () => {
             <button
               id="mobile-menu-toggle"
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() => setMegaMenuOpen(true)}
               aria-label="Toggle Menu"
-              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F8FAFC]"
+              className="p-2 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#F8FAFC] cursor-pointer"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {megaMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
+
+      {/* Expandable 4-Column Mega-Menu Drawer */}
+      <MegaMenuDrawer open={megaMenuOpen} onClose={() => setMegaMenuOpen(false)} />
 
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
