@@ -24,10 +24,16 @@ import {
 } from 'lucide-react';
 import { AirlineLogo } from '../components/AirlineLogo';
 import { PaymentIcon, PaymentMethodIcons } from '../components/PaymentIcons';
+import {
+  PaymentProofUploadForm,
+  type PaymentProofPayload,
+} from '../components/PaymentProofUploadForm';
+import { PaymentScreenshotLightbox } from '../components/PaymentScreenshotLightbox';
 import { useApp } from '../context/AppContext';
 import {
   BANGLADESH_MFS_CHANNELS,
   CARD_CHANNELS,
+  getOfficialAccountForChannel,
   initiateLocalGatewayPayment,
   USD_TO_BDT_RATE,
   type LocalGatewayMethod,
@@ -137,7 +143,7 @@ export const BookingPage: React.FC = () => {
     currency,
     bookings,
     createPendingBooking,
-    verifyBookingPayment,
+    submitBookingPaymentProof,
     user,
     showToast,
   } = useApp();
@@ -257,7 +263,7 @@ export const BookingPage: React.FC = () => {
   const [binanceLaunched, setBinanceLaunched] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
-  const [isVerifying, setIsVerifying] = useState(false);
+  const [lightboxData, setLightboxData] = useState<{ src: string; caption: string } | null>(null);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [validationError, setValidationError] = useState('');
 
@@ -396,12 +402,15 @@ export const BookingPage: React.FC = () => {
       currencyAtBooking: currency,
       payment: {
         method: selectedMethod,
+        paymentMethodLabel: methodMeta.label,
+        officialAccountNumber: methodMeta.depositTarget,
         amountUsd: grandTotalUsd,
         cryptoAmount,
         cryptoSymbol: methodMeta.symbol,
         depositTarget: methodMeta.depositTarget,
         orderReference: orderRef,
         txId: cleanedTx,
+        isVerified: false,
         initiatedAt: new Date().toISOString(),
       },
     };
@@ -419,6 +428,58 @@ export const BookingPage: React.FC = () => {
   const localBaseBdt = Math.round(grandTotalUsd * USD_TO_BDT_RATE);
   const localFeeBdt = Math.round((localBaseBdt * activeLocalChannelMeta.feePercent) / 100);
   const localTotalBdt = localBaseBdt + localFeeBdt;
+
+  const handleMfsProofSubmit = (proof: PaymentProofPayload) => {
+    const addOns: BookingAddOns = {
+      extraBaggageKg,
+      loungeAccess,
+      priorityBoarding,
+      addOnsTotalUsd,
+    };
+
+    const officialAccount =
+      getOfficialAccountForChannel(localChannel)?.number || proof.officialAccountNumber;
+
+    const newBooking: Booking = {
+      id: `bk-${Date.now()}`,
+      pnr: generatePnr(),
+      status: 'PENDING_VERIFICATION',
+      createdAt: new Date().toISOString(),
+      flight: activeFlight,
+      tripType: searchParams.tripType,
+      returnDate: searchParams.returnDate,
+      passengers: searchParams.passengers,
+      primaryPassenger: passenger,
+      seatNumber: selectedSeat,
+      addOns,
+      totalPriceUsd: grandTotalUsd,
+      currencyAtBooking: currency,
+      payment: {
+        method: 'BINANCE_PAY',
+        paymentMethodLabel: proof.paymentMethodLabel || activeLocalChannelMeta.label,
+        officialAccountNumber: officialAccount,
+        amountUsd: grandTotalUsd,
+        cryptoAmount: `BDT ${localTotalBdt.toLocaleString()}`,
+        cryptoSymbol: (proof.paymentMethodLabel || activeLocalChannelMeta.label).toUpperCase(),
+        depositTarget: officialAccount,
+        orderReference: orderRef,
+        txId: proof.submittedTxId,
+        senderNumber: proof.senderNumber,
+        submittedTxId: proof.submittedTxId,
+        screenshotDataUrl: proof.screenshotDataUrl,
+        screenshotFileName: proof.screenshotFileName,
+        screenshotFileSize: proof.screenshotFileSize,
+        submittedAt: new Date().toISOString(),
+        isVerified: false,
+        initiatedAt: new Date().toISOString(),
+      },
+    };
+
+    createPendingBooking(newBooking);
+    setActiveBooking(newBooking);
+    setPaymentSubmitted(true);
+    showToast('Payment proof submitted for manual verification.');
+  };
 
   const handleLocalGatewayCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -447,9 +508,12 @@ export const BookingPage: React.FC = () => {
         addOnsTotalUsd,
       };
 
+      const officialAccount = getOfficialAccountForChannel(localChannel)?.number;
+
       const newBooking: Booking = {
         id: `bk-${Date.now()}`,
         pnr: generatePnr(),
+        // Strictly keep PENDING_VERIFICATION until verified via real backend webhook / admin flag (isVerified: true)
         status: 'PENDING_VERIFICATION',
         createdAt: new Date().toISOString(),
         flight: activeFlight,
@@ -463,38 +527,34 @@ export const BookingPage: React.FC = () => {
         currencyAtBooking: currency,
         payment: {
           method: 'BINANCE_PAY',
+          paymentMethodLabel: activeLocalChannelMeta.label,
+          officialAccountNumber: officialAccount,
           amountUsd: grandTotalUsd,
           cryptoAmount: `BDT ${result.totalBdt.toLocaleString()}`,
           cryptoSymbol: activeLocalChannelMeta.label.toUpperCase(),
-          depositTarget: `${result.provider} (${activeLocalChannelMeta.label})`,
+          depositTarget: officialAccount || `${result.provider} (${activeLocalChannelMeta.label})`,
           orderReference: orderRef,
           txId: result.transactionId,
+          isVerified: false,
           initiatedAt: new Date().toISOString(),
         },
       };
 
       createPendingBooking(newBooking);
-      const confirmed = verifyBookingPayment(newBooking.id, result.transactionId);
-      setActiveBooking(confirmed || newBooking);
+      setActiveBooking(newBooking);
       setPaymentSubmitted(true);
     } finally {
       setIsProcessingLocalGateway(false);
     }
   };
 
-  const handleSimulateWebhookVerification = () => {
-    if (!activeBooking || activeBooking.status === 'CONFIRMED') return;
-    setIsVerifying(true);
-    setTimeout(() => {
-      const updated = verifyBookingPayment(
-        activeBooking.id,
-        txIdInput.trim() || activeBooking.payment.txId
-      );
-      if (updated) {
-        setActiveBooking(updated);
-      }
-      setIsVerifying(false);
-    }, 900);
+  const handlePendingProofSubmit = (proof: PaymentProofPayload) => {
+    if (!activeBooking || activeBooking.status !== 'PENDING_VERIFICATION') return;
+    const updated = submitBookingPaymentProof(activeBooking.id, proof);
+    if (updated) {
+      setActiveBooking(updated);
+      showToast('Payment proof submitted — under manual verification.');
+    }
   };
 
   const handleDownloadTicket = async () => {
@@ -944,11 +1004,54 @@ export const BookingPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {paymentTab !== 'crypto' ? (
+                    {paymentTab === 'mfs' ? (
+                      <div className="space-y-5">
+                        {/* Channel Grid */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          {BANGLADESH_MFS_CHANNELS.map((ch) => {
+                            const selected = localChannel === ch.id;
+                            return (
+                              <button
+                                key={ch.id}
+                                type="button"
+                                onClick={() => {
+                                  setLocalChannel(ch.id);
+                                  setValidationError('');
+                                }}
+                                className={`p-3 rounded-[4px] border text-left transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${
+                                  selected
+                                    ? 'border-[#141517] dark:border-[#F4F3EF] bg-[#F6F5F0] dark:bg-[#161615]'
+                                    : 'border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500'
+                                }`}
+                              >
+                                <PaymentIcon brand={ch.id} />
+                                <div>
+                                  <p className="text-xs font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                    {ch.label}
+                                  </p>
+                                  <p className="text-[10px] text-[#575652] dark:text-neutral-400 tabular-nums mt-0.5">
+                                    Manual Verification
+                                  </p>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <PaymentProofUploadForm
+                          expectedBdtAmount={localTotalBdt}
+                          selectedChannel={localChannel}
+                          initialSenderNumber={gatewayAccountInput}
+                          backLabel="← Back to Seats"
+                          onBack={() => setStep(2)}
+                          onSubmit={handleMfsProofSubmit}
+                        />
+                      </div>
+                    ) : paymentTab === 'card' ? (
                       <form onSubmit={handleLocalGatewayCheckout} className="space-y-5">
                         {/* Channel Grid */}
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                          {(paymentTab === 'mfs' ? BANGLADESH_MFS_CHANNELS : CARD_CHANNELS).map(
+                          {CARD_CHANNELS.map(
                             (ch) => {
                               const selected = localChannel === ch.id;
                               return (
@@ -1253,112 +1356,182 @@ export const BookingPage: React.FC = () => {
                     )}
                   </div>
                 ) : activeBooking && activeBooking.status === 'PENDING_VERIFICATION' ? (
-                  <div className="space-y-6">
-                    <div className="p-6 rounded-2xl bg-[#F6F5F0] dark:bg-[#141413] border border-[#0F2942] dark:border-[#8FA8C2]/40 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-[#8FA8C2]/15 flex items-center justify-center text-[#0F2942] dark:text-[#8FA8C2]">
-                            <Radio className="w-5 h-5 animate-pulse" />
+                  (() => {
+                    const hasSubmittedProof = Boolean(
+                      activeBooking.payment.screenshotDataUrl &&
+                        activeBooking.payment.submittedTxId
+                    );
+                    const displayedTxId =
+                      activeBooking.payment.submittedTxId || activeBooking.payment.txId;
+                    const pendingBdtAmount = Math.round(
+                      activeBooking.totalPriceUsd * USD_TO_BDT_RATE
+                    );
+
+                    return (
+                      <div className="space-y-6">
+                        <div className="p-6 rounded-[4px] bg-[#F6F5F0] dark:bg-[#141413] border border-[#0F2942] dark:border-[#8FA8C2]/40 space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-[4px] bg-[#8FA8C2]/15 flex items-center justify-center text-[#0F2942] dark:text-[#8FA8C2] shrink-0">
+                                {hasSubmittedProof ? (
+                                  <ShieldCheck className="w-5 h-5" />
+                                ) : (
+                                  <Radio className="w-5 h-5 animate-pulse" />
+                                )}
+                              </div>
+                              <div>
+                                <span className="inline-block px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wider bg-[#8FA8C2]/15 text-[#0F2942] dark:text-[#C2D1E0]">
+                                  STATUS: PENDING_VERIFICATION
+                                </span>
+                                <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
+                                  {hasSubmittedProof
+                                    ? 'Proof Submitted — Under Manual Verification'
+                                    : 'Waiting for Payment Detection...'}
+                                </h3>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="text-[11px] uppercase tracking-wider text-slate-500">
+                                Verification Window
+                              </p>
+                              <p className="font-mono text-lg font-bold text-[#0F172A] dark:text-white tabular-nums">
+                                {minutesStr}:{secsStr}
+                              </p>
+                            </div>
                           </div>
-                          <div>
-                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#8FA8C2]/15 text-[#0F2942] dark:text-[#C2D1E0]">
-                              STATUS: PENDING_VERIFICATION
-                            </span>
-                            <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
-                              Waiting for Payment Detection...
-                            </h3>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E2DFD7] dark:border-[#2B2A27] text-xs">
+                            <div>
+                              <p className="text-slate-500">PNR Hold Reference</p>
+                              <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5 tabular-nums">
+                                {activeBooking.pnr}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-slate-500">Submitted TxID</p>
+                              <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5 truncate tabular-nums">
+                                {displayedTxId}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-slate-500">Expected Deposit</p>
+                              <p className="font-mono font-bold text-[#141413] dark:text-[#F4F3EF] mt-0.5 tabular-nums">
+                                {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-[11px] uppercase tracking-wider text-slate-500">
-                            Verification Window
-                          </p>
-                          <p className="font-mono text-lg font-bold text-[#0F172A] dark:text-white tabular-nums">
-                            {minutesStr}:{secsStr}
-                          </p>
-                        </div>
-                      </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E2DFD7] dark:border-[#2B2A27] text-xs">
-                        <div>
-                          <p className="text-slate-500">PNR Hold Reference</p>
-                          <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5">
-                            {activeBooking.pnr}
-                          </p>
+                          {hasSubmittedProof && activeBooking.payment.screenshotDataUrl && (
+                            <div className="pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex flex-col sm:flex-row sm:items-center gap-4">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setLightboxData({
+                                    src: activeBooking.payment.screenshotDataUrl!,
+                                    caption: `${activeBooking.payment.paymentMethodLabel || activeBooking.payment.method.replace('_', ' ')} · TxID: ${displayedTxId}`,
+                                  })
+                                }
+                                className="group relative w-28 h-28 rounded-[4px] overflow-hidden border border-[#D4D2CA] dark:border-[#32322E] bg-white shrink-0 cursor-pointer"
+                              >
+                                <img
+                                  src={activeBooking.payment.screenshotDataUrl}
+                                  alt="Uploaded payment proof screenshot"
+                                  className="w-full h-full object-cover"
+                                />
+                                <span className="absolute inset-x-0 bottom-0 bg-black/70 text-white text-[10px] font-medium py-1 text-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                  View Full Size
+                                </span>
+                              </button>
+                              <div className="space-y-1 text-xs">
+                                <p className="font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                  Payment Screenshot Attached
+                                </p>
+                                {activeBooking.payment.paymentMethodLabel && (
+                                  <p className="text-[#575652] dark:text-neutral-400">
+                                    Method: {activeBooking.payment.paymentMethodLabel}
+                                    {activeBooking.payment.officialAccountNumber
+                                      ? ` (${activeBooking.payment.officialAccountNumber})`
+                                      : ''}
+                                  </p>
+                                )}
+                                {activeBooking.payment.senderNumber && (
+                                  <p className="text-[#575652] dark:text-neutral-400 font-mono tabular-nums">
+                                    Sender: {activeBooking.payment.senderNumber}
+                                  </p>
+                                )}
+                                <p className="text-[11px] text-[#575652] dark:text-neutral-400">
+                                  Click the thumbnail to inspect the full-size payment proof.
+                                </p>
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        <div>
-                          <p className="text-slate-500">Submitted TxID</p>
-                          <p className="font-mono font-bold text-[#141413] dark:text-white mt-0.5 truncate">
-                            {activeBooking.payment.txId}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-slate-500">Expected Deposit</p>
-                          <p className="font-mono font-bold text-[#141413] dark:text-[#F4F3EF] mt-0.5">
-                            {activeBooking.payment.cryptoAmount} {activeBooking.payment.cryptoSymbol}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
 
-                    <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-[#2B2A27] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                      <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
-                        <Lock className="w-5 h-5 text-slate-400 shrink-0" />
-                        <div>
-                          <p className="font-semibold text-[#141413] dark:text-white">
-                            E-Ticket PDF Generation is Locked
-                          </p>
-                          <p>
-                            Tickets are strictly locked until payment confirmation is verified.
-                          </p>
+                        {/* Manual Payment Proof Upload Panel (shown until proof screenshot is submitted) */}
+                        {!hasSubmittedProof && (
+                          <div className="p-5 sm:p-6 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] space-y-4">
+                            <div>
+                              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2942] dark:text-[#8FA8C2]">
+                                Manual Payment Proof Verification
+                              </p>
+                              <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1">
+                                Upload your payment confirmation screenshot and confirm your
+                                Transaction ID (TxID) for manual verification against our SMS /
+                                bank statement.
+                              </p>
+                            </div>
+                            <PaymentProofUploadForm
+                              expectedBdtAmount={pendingBdtAmount}
+                              expectedTxId={activeBooking.payment.txId}
+                              initialSenderNumber={
+                                activeBooking.payment.senderNumber ||
+                                activeBooking.primaryPassenger.phone ||
+                                user?.phone ||
+                                ''
+                              }
+                              initialTxId={activeBooking.payment.txId}
+                              onSubmit={handlePendingProofSubmit}
+                            />
+                          </div>
+                        )}
+
+                        {/* Strict E-Ticket Verification Gate:
+                            Tickets remain strictly locked with status PENDING_VERIFICATION until
+                            a backend webhook or admin sets `isVerified: true` and flips status to `CONFIRMED`. */}
+                        <div className="p-4 rounded-[4px] bg-[#EAE8E1]/60 dark:bg-[#161615] border border-[#D4D2CA] dark:border-[#2B2A27] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                          <div className="flex items-center gap-3 text-xs text-[#575652] dark:text-neutral-300">
+                            <Lock className="w-5 h-5 text-[#575652] dark:text-neutral-400 shrink-0" />
+                            <div>
+                              <p className="font-semibold text-[#141517] dark:text-[#F4F3EF]">
+                                E-Ticket PDF Generation is Locked
+                              </p>
+                              <p>
+                                Tickets are strictly locked until your payment SMS / statement is
+                                manually verified and confirmed.
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            disabled
+                            className="h-10 px-4 rounded-[4px] bg-[#D4D2CA] dark:bg-[#2B2A27] text-[#575652] dark:text-neutral-400 text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-not-allowed shrink-0"
+                          >
+                            <Lock className="w-3.5 h-3.5" />
+                            Ticket Locked
+                          </button>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-end gap-3">
+                          <Link
+                            to="/my-bookings"
+                            className="h-11 px-5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center transition-colors"
+                          >
+                            View Pending in My Bookings
+                          </Link>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        disabled
-                        className="px-4 py-2.5 rounded-xl bg-slate-300 dark:bg-slate-700 text-slate-500 text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2 cursor-not-allowed shrink-0"
-                      >
-                        <Lock className="w-3.5 h-3.5" />
-                        Ticket Locked
-                      </button>
-                    </div>
-
-                    <div className="p-5 rounded-2xl border border-dashed border-[#0F2942] dark:border-[#8FA8C2] bg-[#0F2942]/8 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0F2942] dark:text-[#8FA8C2]">
-                          Verification Trigger (Frontend Webhook Simulator)
-                        </p>
-                        <span className="text-[10px] font-mono text-slate-500">
-                          POST /webhooks/binance-pay/confirmed
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-300">
-                        Click below to simulate an incoming Binance Pay / blockchain deposit
-                        confirmation webhook and transition this reservation to{' '}
-                        <strong>CONFIRMED</strong>.
-                      </p>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <button
-                          id="simulate-verify-payment-btn"
-                          type="button"
-                          disabled={isVerifying}
-                          onClick={handleSimulateWebhookVerification}
-                          className="px-6 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
-                        >
-                          <ShieldCheck className="w-4 h-4" />
-                          {isVerifying
-                            ? 'Verifying Binance Webhook...'
-                            : 'Simulate / Verify Payment'}
-                        </button>
-                        <Link
-                          to="/my-bookings"
-                          className="px-5 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
-                        >
-                          View Pending in My Bookings
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
+                    );
+                  })()
                 ) : activeBooking ? (
                   <div className="space-y-6">
                     <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/30 space-y-4">
@@ -1505,6 +1678,12 @@ export const BookingPage: React.FC = () => {
           </motion.aside>
         </div>
       </div>
+
+      <PaymentScreenshotLightbox
+        src={lightboxData?.src || null}
+        caption={lightboxData?.caption}
+        onClose={() => setLightboxData(null)}
+      />
     </div>
   );
 };

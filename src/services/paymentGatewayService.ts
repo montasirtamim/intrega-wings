@@ -96,6 +96,41 @@ export const CARD_CHANNELS: GatewayChannelMeta[] = [
 
 export const USD_TO_BDT_RATE = 119.5;
 
+export interface OfficialPaymentAccount {
+  id: 'bkash' | 'nagad' | 'upay';
+  label: string;
+  number: string;
+  note: string;
+}
+
+export const OFFICIAL_PAYMENT_ACCOUNTS: OfficialPaymentAccount[] = [
+  {
+    id: 'bkash',
+    label: 'bKash',
+    number: '+8801785036880',
+    note: 'Send Money / Payment',
+  },
+  {
+    id: 'nagad',
+    label: 'Nagad',
+    number: '01785036880',
+    note: 'Send Money / Payment',
+  },
+  {
+    id: 'upay',
+    label: 'Upay',
+    number: '01614218407',
+    note: 'Send Money / Payment',
+  },
+];
+
+export function getOfficialAccountForChannel(
+  channel: string
+): OfficialPaymentAccount | undefined {
+  const normalized = channel.toLowerCase();
+  return OFFICIAL_PAYMENT_ACCOUNTS.find((acc) => acc.id === normalized);
+}
+
 export interface GatewayPaymentRequest {
   channel: LocalGatewayMethod;
   amountUsd: number;

@@ -107,12 +107,21 @@ export interface BookingAddOns {
 
 export interface PaymentRecord {
   method: CryptoPaymentMethod;
+  paymentMethodLabel?: string;
+  officialAccountNumber?: string;
   amountUsd: number;
   cryptoAmount: string;
   cryptoSymbol: string;
   depositTarget: string;
   orderReference: string;
   txId: string;
+  senderNumber?: string;
+  submittedTxId?: string;
+  screenshotDataUrl?: string;
+  screenshotFileName?: string;
+  screenshotFileSize?: number;
+  submittedAt?: string;
+  isVerified?: boolean;
   initiatedAt: string;
   verifiedAt?: string;
   webhookEventId?: string;

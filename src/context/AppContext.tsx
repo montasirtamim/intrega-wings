@@ -81,6 +81,19 @@ interface AppContextValue {
   activeBookingsCount: number;
   pendingBookingsCount: number;
   createPendingBooking: (booking: Booking) => boolean;
+  submitBookingPaymentProof: (
+    bookingId: string,
+    proof: {
+      senderNumber: string;
+      submittedTxId: string;
+      screenshotDataUrl: string;
+      screenshotFileName?: string;
+      screenshotFileSize?: number;
+      paymentMethodLabel?: string;
+      officialAccountNumber?: string;
+    }
+  ) => Booking | undefined;
+  /** Backend webhook / admin verification hook: sets isVerified=true and unlocks E-Ticket PDF. */
   verifyBookingPayment: (bookingId: string, txId: string) => Booking | undefined;
   cancelBooking: (bookingId: string) => void;
   user: UserProfile | null;
@@ -256,6 +269,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  const submitBookingPaymentProof = useCallback(
+    (
+      bookingId: string,
+      proof: {
+        senderNumber: string;
+        submittedTxId: string;
+        screenshotDataUrl: string;
+        screenshotFileName?: string;
+        screenshotFileSize?: number;
+        paymentMethodLabel?: string;
+        officialAccountNumber?: string;
+      }
+    ): Booking | undefined => {
+      if (!user) return undefined;
+      let updatedBooking: Booking | undefined;
+      setBookings((prev) => {
+        const next = prev.map((b) => {
+          if (b.id !== bookingId) return b;
+          updatedBooking = {
+            ...b,
+            // Strictly keep PENDING_VERIFICATION until real payment SMS/statement is verified
+            status: 'PENDING_VERIFICATION',
+            payment: {
+              ...b.payment,
+              senderNumber: proof.senderNumber.trim(),
+              submittedTxId: proof.submittedTxId.trim().toUpperCase(),
+              txId: proof.submittedTxId.trim().toUpperCase(),
+              screenshotDataUrl: proof.screenshotDataUrl,
+              screenshotFileName: proof.screenshotFileName,
+              screenshotFileSize: proof.screenshotFileSize,
+              paymentMethodLabel: proof.paymentMethodLabel || b.payment.paymentMethodLabel,
+              officialAccountNumber: proof.officialAccountNumber || b.payment.officialAccountNumber,
+              submittedAt: new Date().toISOString(),
+              isVerified: false,
+            },
+          };
+          return updatedBooking;
+        });
+        saveBookingsForUser(user.email, next);
+        return next;
+      });
+      return updatedBooking;
+    },
+    [user]
+  );
+
+  /**
+   * Backend webhook / admin verification hook.
+   * When payment is confirmed against real SMS / bank statement / gateway IPN,
+   * flip `isVerified: true` and `status: 'CONFIRMED'` to unlock E-Ticket PDF download.
+   */
   const verifyBookingPayment = useCallback(
     (bookingId: string, txId: string): Booking | undefined => {
       if (!user) return undefined;
@@ -269,8 +333,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             payment: {
               ...b.payment,
               txId,
+              isVerified: true,
               verifiedAt: new Date().toISOString(),
-              webhookEventId: `WH-BNP-${Math.floor(100000 + Math.random() * 900000)}`,
+              webhookEventId: `WH-IW-${Math.floor(100000 + Math.random() * 900000)}`,
             },
           };
           return confirmedBooking;
@@ -624,6 +689,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeBookingsCount,
         pendingBookingsCount,
         createPendingBooking,
+        submitBookingPaymentProof,
         verifyBookingPayment,
         cancelBooking,
         user,
