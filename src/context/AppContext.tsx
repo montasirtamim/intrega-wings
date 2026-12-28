@@ -366,6 +366,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
+  const removeBooking = useCallback(
+    (bookingId: string) => {
+      if (!user) return;
+      setBookings((prev) => {
+        const next = prev.filter((b) => b.id !== bookingId);
+        saveBookingsForUser(user.email, next);
+        return next;
+      });
+    },
+    [user]
+  );
+
+  const clearAllBookings = useCallback(() => {
+    try {
+      if (user) {
+        localStorage.removeItem(getUserBookingsKey(user.email));
+      }
+      localStorage.removeItem(STORAGE_KEYS.LEGACY_SHARED_BOOKINGS);
+    } catch {
+      // ignore storage errors
+    }
+    setBookings([]);
+  }, [user]);
+
   const login = useCallback((email: string, password: string): AuthResult => {
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) {
