@@ -1172,12 +1172,12 @@ export const BookingPage: React.FC = () => {
                         </div>
 
                         {selectedMethod === 'BINANCE_PAY' && (
-                          <div className="p-3.5 rounded-xl bg-[#FCD535]/15 dark:bg-[#FCD535]/10 border border-[#FCD535]/50 space-y-2.5">
+                          <div className="p-3.5 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] space-y-2.5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#141413] dark:text-[#FCD535]">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F2942] dark:text-[#F4F3EF]">
                                 Live Binance Pay Checkout
                               </span>
-                              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                              <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-[4px] bg-[#F6F5F0] dark:bg-[#141517] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141517] dark:text-[#F4F3EF]">
                                 UID: 570428214
                               </span>
                             </div>
@@ -1188,7 +1188,7 @@ export const BookingPage: React.FC = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setBinanceLaunched(true)}
-                                className="flex-1 min-w-[180px] px-4 py-2.5 rounded-lg bg-[#FCD535] hover:bg-[#f0c71e] text-[#141413] text-sm font-medium tracking-[-0.01em] inline-flex items-center justify-center gap-2 shadow-sm transition-colors"
+                                className="flex-1 min-w-[180px] px-4 py-2.5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors"
                               >
                                 <span>Open Live Binance Pay</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -1197,7 +1197,7 @@ export const BookingPage: React.FC = () => {
                                 id="open-live-binance-app"
                                 href={BINANCE_APP_DEEP_LINK}
                                 onClick={() => setBinanceLaunched(true)}
-                                className="px-3.5 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#FCD535]/40 bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-[#FCD535] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:border-[#FCD535] transition-colors"
+                                className="px-3.5 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-[#F6F5F0] dark:bg-[#141517] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
                               >
                                 <Smartphone className="w-3.5 h-3.5" />
                                 <span>Binance App</span>
