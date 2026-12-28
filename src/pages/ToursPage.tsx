@@ -242,12 +242,14 @@ export const ToursPage: React.FC = () => {
                 whileHover={{ y: -5 }}
                 whileTap={{ scale: 0.99 }}
                 onClick={() => scrollToCatalog(pillar.category)}
-                className={`group w-full rounded-xl overflow-hidden bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624] hover:border-[#0F2942] dark:hover:border-[#8FA8C2] transition-colors text-left cursor-pointer will-change-transform ${pillar.offsetClass}`}
+                className={`group w-full rounded-xl overflow-hidden bg-white dark:bg-[#1E1E1C] border border-[#DCD9D0] dark:border-[#262624] hover:border-[#0F2942] dark:hover:border-[#8FA8C2] transition-colors text-left cursor-pointer ${pillar.offsetClass}`}
               >
                 <div className="relative h-56 sm:h-64 md:h-72 overflow-hidden border-b border-[#E2E0D8] dark:border-[#262624]">
                   <img
                     src={pillar.image}
                     alt={pillar.subtitle}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -403,6 +405,8 @@ export const ToursPage: React.FC = () => {
                       <img
                         src={pkg.image}
                         alt={pkg.title}
+                        loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover"
                       />
                       <div className="absolute top-4 left-4">

@@ -135,7 +135,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
-            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0F2942] dark:hover:border-neutral-500 transition-all duration-300 flex flex-col"
+            className="group rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] overflow-hidden hover:-translate-y-0.5 hover:border-[#0F2942] dark:hover:border-neutral-500 transition-[translate,border-color] duration-300 flex flex-col"
           >
             {/* Destination Photograph */}
             <div className="relative h-56 overflow-hidden bg-[#1B365D]">
@@ -143,7 +143,8 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                 src={spot.imageUrl}
                 alt={`${spot.name} in ${spot.city}, ${spot.country}`}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                decoding="async"
+                className="w-full h-full object-cover "
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070F1D]/80 via-[#070F1D]/15 to-transparent" />
 

@@ -512,6 +512,9 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           <motion.img
             src={`${import.meta.env.BASE_URL}images/hero-coastal.jpg`}
             alt="Sunlit coastal bay destination"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             style={{ y: heroBgY }}
             className="w-full h-[112%] -mt-[2%] object-cover object-center will-change-transform"
           />

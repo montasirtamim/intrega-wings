@@ -304,15 +304,6 @@ export const FlightsPage: React.FC = () => {
     <div className="min-h-screen pb-20">
       {/* Editorial Page Header with Subtle Gliding Aircraft Motif */}
       <section className="relative overflow-hidden bg-[#1B365D] dark:bg-[#141413] text-white pt-12 pb-28 border-b border-[#0F2942] dark:border-[#8FA8C2]/25">
-        <motion.div
-          aria-hidden="true"
-          initial={{ x: '-10%', opacity: 0 }}
-          animate={{ x: '110%', opacity: [0, 0.14, 0.14, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-10 left-0 pointer-events-none text-[#0F2942] dark:text-[#8FA8C2]"
-        >
-          <Plane className="w-12 h-12 rotate-12" strokeWidth={1.2} />
-        </motion.div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.p

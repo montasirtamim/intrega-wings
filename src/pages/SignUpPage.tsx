@@ -63,13 +63,6 @@ export const SignUpPage: React.FC = () => {
   return (
     <div className="relative overflow-hidden min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-8 bg-[#F6F5F0] dark:bg-[#141413]">
       <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 0.4, scale: 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#0F2942]/10 blur-3xl"
-      />
-      <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

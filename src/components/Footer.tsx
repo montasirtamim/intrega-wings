@@ -47,6 +47,8 @@ export const Footer: React.FC = () => {
             <img
               src={`${import.meta.env.BASE_URL}images/intrega-staff-banner.jpg`}
               alt="Intrega Wings cabin managers in official uniform"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-transparent to-transparent" />

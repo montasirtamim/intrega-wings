@@ -36,10 +36,9 @@ export const ScrollManager = () => {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      lerp: 0.08,
-      duration: 1.15,
+      lerp: 0.12,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
       touchMultiplier: 1.2,
     });
 

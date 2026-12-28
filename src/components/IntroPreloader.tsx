@@ -25,12 +25,10 @@ const letterVariants = {
   hidden: {
     opacity: 0,
     y: 18,
-    filter: 'blur(4px)',
   },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
       duration: 0.75,
       ease: REVEAL_EASE,
@@ -101,7 +99,7 @@ export const IntroPreloader: React.FC<IntroPreloaderProps> = ({ onComplete }) =>
           onComplete();
         }
       }}
-      className="fixed inset-0 z-[100] bg-[#141517] text-[#F4F3EF] flex flex-col items-center justify-center px-6 select-none will-change-transform"
+      className="fixed inset-0 z-[100] bg-[#141517] text-[#F4F3EF] flex flex-col items-center justify-center px-6 select-none"
     >
       {/* Subtle Architectural Corner Metadata */}
       <motion.div
@@ -117,10 +115,10 @@ export const IntroPreloader: React.FC<IntroPreloaderProps> = ({ onComplete }) =>
       {/* Center Kinetic Wordmark */}
       <div className="w-full max-w-2xl text-center">
         <motion.div
-          initial={{ letterSpacing: '0.38em', opacity: 0.9 }}
-          animate={{ letterSpacing: '0.18em', opacity: 1 }}
+          initial={{ opacity: 0.9 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 1.35, ease: REVEAL_EASE }}
-          className="inline-block"
+          className="inline-block tracking-[0.18em]"
         >
           <motion.h1
             variants={letterContainerVariants}
@@ -132,7 +130,7 @@ export const IntroPreloader: React.FC<IntroPreloaderProps> = ({ onComplete }) =>
               <motion.span
                 key={`${char}-${idx}`}
                 variants={letterVariants}
-                className="inline-block will-change-transform"
+                className="inline-block"
               >
                 {char === ' ' ? '\u00A0' : char}
               </motion.span>

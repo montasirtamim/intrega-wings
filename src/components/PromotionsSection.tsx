@@ -292,6 +292,72 @@ const PartnerMark: React.FC<{ partner: string }> = ({ partner }) => {
   return <CreditCard className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2]" />;
 };
 
+interface SpecialOfferCardProps {
+  offer: SpecialOffer;
+  onOpen: (content: DetailModalContent) => void;
+}
+
+const SpecialOfferCard = React.memo(function SpecialOfferCard({ offer, onOpen }: SpecialOfferCardProps) {
+  return (
+        <article
+                    className="group bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 hover:-translate-y-0.5 rounded-[6px] overflow-hidden flex flex-col justify-between transition-[translate,border-color] duration-200 ease-out"
+        >
+          <div>
+            <div className="relative h-44 overflow-hidden bg-[#EFECE4] dark:bg-[#161615]">
+              <img
+                src={offer.image}
+                alt={offer.partner}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-white tracking-tight">
+                  {offer.partner}
+                </span>
+                <span className="px-2 py-0.5 rounded-[3px] bg-white/90 dark:bg-[#141517]/85 text-[10px] font-semibold uppercase tracking-wider text-[#141517] dark:text-[#F4F3EF]">
+                  {offer.tag}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-5">
+              <h3 className="font-serif text-lg font-medium text-[#141517] dark:text-[#F4F3EF] leading-snug line-clamp-2">
+                {offer.title}
+              </h3>
+              <p className="mt-2 text-xs text-[#575652] dark:text-neutral-400 leading-relaxed line-clamp-2">
+                {offer.summary}
+              </p>
+            </div>
+          </div>
+
+          <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+            <span className="text-[11px] text-[#575652] dark:text-neutral-400 tabular-nums">
+              Valid thru {offer.validUntil}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                onOpen({
+                  eyebrow: `${offer.partner} · ${offer.tag}`,
+                  title: offer.title,
+                  description: offer.summary,
+                  validUntil: offer.validUntil,
+                  ctaPath: offer.ctaPath,
+                  ctaLabel: offer.ctaLabel,
+                })
+              }
+              className="group/btn inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
+            >
+              <span>Learn more</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-150" />
+            </button>
+          </div>
+        </article>
+  );
+});
+
 export const PromotionsSection: React.FC = () => {
   const navigate = useNavigate();
   const { showToast } = useApp();
@@ -495,6 +561,8 @@ export const PromotionsSection: React.FC = () => {
             <img
               src={`${import.meta.env.BASE_URL}images/promo-airport-travelers.jpg`}
               alt="Travelers departing at international airport terminal"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
           </div>
@@ -579,61 +647,7 @@ export const PromotionsSection: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {visibleSpecialOffers.map((offer) => (
-            <article
-              key={offer.id}
-              className="group bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 hover:-translate-y-0.5 rounded-[6px] overflow-hidden flex flex-col justify-between transition-[translate,border-color] duration-200 ease-out"
-            >
-              <div>
-                <div className="relative h-44 overflow-hidden bg-[#EFECE4] dark:bg-[#161615]">
-                  <img
-                    src={offer.image}
-                    alt={offer.partner}
-                    className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-white tracking-tight">
-                      {offer.partner}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-[3px] bg-white/90 dark:bg-[#141517]/85 text-[10px] font-semibold uppercase tracking-wider text-[#141517] dark:text-[#F4F3EF]">
-                      {offer.tag}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-5">
-                  <h3 className="font-serif text-lg font-medium text-[#141517] dark:text-[#F4F3EF] leading-snug line-clamp-2">
-                    {offer.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-[#575652] dark:text-neutral-400 leading-relaxed line-clamp-2">
-                    {offer.summary}
-                  </p>
-                </div>
-              </div>
-
-              <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[#575652] dark:text-neutral-400 tabular-nums">
-                  Valid thru {offer.validUntil}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveModal({
-                      eyebrow: `${offer.partner} · ${offer.tag}`,
-                      title: offer.title,
-                      description: offer.summary,
-                      validUntil: offer.validUntil,
-                      ctaPath: offer.ctaPath,
-                      ctaLabel: offer.ctaLabel,
-                    })
-                  }
-                  className="group/btn inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
-                >
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-150" />
-                </button>
-              </div>
-            </article>
+            <SpecialOfferCard key={offer.id} offer={offer} onOpen={setActiveModal} />
           ))}
         </div>
       </motion.section>
@@ -767,7 +781,7 @@ export const PromotionsSection: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveModal(null)}
-            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.98 }}
