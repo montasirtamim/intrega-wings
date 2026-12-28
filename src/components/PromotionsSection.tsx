@@ -9,7 +9,6 @@ import {
   CreditCard,
   Gift,
   ShieldCheck,
-  Sparkles,
   Tag,
   X,
 } from 'lucide-react';
@@ -240,7 +239,7 @@ const FEATURE_BANNERS: FeatureBanner[] = [
       'Redeemable across all Intrega Wings flights, domestic & international hotel stays, and curated expeditions with 18-month validity.',
     visualType: 'gift',
     ctaPath: '/gift-cards',
-    ctaLabel: 'Learn more',
+    ctaLabel: 'Explore Gift Cards',
   },
   {
     id: 'feat-club-limitless',
@@ -250,7 +249,7 @@ const FEATURE_BANNERS: FeatureBanner[] = [
       'Earn tier credits on every international corridor, enjoy complimentary lounge entry at DAC, DXB & LHR, and zero rebooking service fees.',
     visualType: 'club',
     ctaPath: '/profile',
-    ctaLabel: 'Learn more',
+    ctaLabel: 'View Privileges',
   },
   {
     id: 'feat-corporate-desk',
@@ -260,7 +259,7 @@ const FEATURE_BANNERS: FeatureBanner[] = [
       'Priority waitlist clearance, consolidated monthly billing, and verified multi-city PNR issuance for organizations operating globally.',
     visualType: 'corporate',
     ctaPath: '/contact',
-    ctaLabel: 'Learn more',
+    ctaLabel: 'Contact Desk',
   },
 ];
 
@@ -681,23 +680,99 @@ export const PromotionsSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {visibleFeatureBanners.map((banner) => (
-            <div
-              key={banner.id}
-              className="rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
-            >
-              <div className="max-w-md">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
-                  {banner.eyebrow}
-                </p>
-                <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1.5 leading-snug">
-                  {banner.title}
-                </h3>
-                <p className="mt-2 text-xs text-[#575652] dark:text-neutral-400 leading-relaxed">
-                  {banner.description}
-                </p>
-                <div className="mt-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {visibleFeatureBanners.map((banner) => {
+            const isGiftCard = banner.visualType === 'gift';
+
+            return (
+              <div
+                key={banner.id}
+                className="rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6 sm:p-8 flex flex-col md:grid md:grid-cols-[1fr_auto] md:items-center gap-6 md:gap-x-8 md:gap-y-0"
+              >
+                {/* Copy Block */}
+                <div className="order-1 md:col-start-1 md:row-start-1 max-w-md">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
+                    {banner.eyebrow}
+                  </p>
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1.5 leading-snug">
+                    {banner.title}
+                  </h3>
+                  <p className="mt-2.5 text-xs sm:text-[13px] text-[#575652] dark:text-neutral-400 leading-relaxed">
+                    {banner.description}
+                  </p>
+                </div>
+
+                {/* Minimalist Horizontal Card Preview */}
+                <div className="order-2 md:col-start-2 md:row-start-1 md:row-span-2 md:self-center w-full md:w-[208px] shrink-0">
+                  {isGiftCard ? (
+                    <div className="w-full aspect-[1.68/1] rounded-[6px] border border-[#2B2A27] dark:border-white/15 bg-[#141517] dark:bg-[#1E2024] text-[#F6F5F0] p-4 flex flex-col justify-between">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F6F5F0]/75">
+                          Intrega Wings
+                        </span>
+                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-[4px] border border-white/15 text-[#F6F5F0]/85">
+                          <Gift className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="pt-2 border-t border-white/12 flex items-end justify-between gap-2">
+                        <div>
+                          <p className="font-serif text-base font-medium leading-none text-[#F6F5F0]">
+                            Gift Card
+                          </p>
+                          <p className="text-[10px] text-[#F6F5F0]/60 mt-1.5 tabular-nums tracking-wide">
+                            BDT 10K – 250K
+                          </p>
+                        </div>
+                        <span className="text-[8px] font-mono uppercase tracking-[0.16em] text-[#F6F5F0]/55 shrink-0">
+                          18-Mo
+                        </span>
+                      </div>
+                    </div>
+                  ) : banner.visualType === 'club' ? (
+                    <div className="w-full aspect-[1.68/1] rounded-[6px] border border-[#D4D2CA] dark:border-white/15 bg-[#F6F5F0] dark:bg-[#1E2024] text-[#141517] dark:text-[#F4F3EF] p-4 flex flex-col justify-between">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
+                          Tier Emblem
+                        </span>
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-[4px] border border-[#141517]/20 dark:border-white/20 bg-white dark:bg-[#141517] text-[10px] font-semibold tracking-[0.08em] text-[#141517] dark:text-[#F4F3EF]">
+                          IW
+                        </span>
+                      </div>
+                      <div className="pt-2 border-t border-[#141517]/10 dark:border-white/12 flex items-end justify-between gap-2">
+                        <div>
+                          <p className="font-serif text-base font-medium leading-none text-[#141517] dark:text-[#F4F3EF]">
+                            Club Limitless
+                          </p>
+                          <p className="text-[10px] text-[#575652] dark:text-neutral-400 mt-1.5 tracking-wide">
+                            Lounge &amp; Priority
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="w-full aspect-[1.68/1] rounded-[6px] border border-[#D4D2CA] dark:border-white/15 bg-[#F6F5F0] dark:bg-[#1E2024] text-[#141517] dark:text-[#F4F3EF] p-4 flex flex-col justify-between">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#0F2942] dark:text-[#8FA8C2]">
+                          Enterprise
+                        </span>
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-[4px] border border-[#141517]/20 dark:border-white/20 bg-white dark:bg-[#141517] text-[#141517] dark:text-[#F4F3EF]">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="pt-2 border-t border-[#141517]/10 dark:border-white/12">
+                        <p className="font-serif text-base font-medium leading-none text-[#141517] dark:text-[#F4F3EF]">
+                          Corporate Desk
+                        </p>
+                        <p className="text-[10px] text-[#575652] dark:text-neutral-400 mt-1.5 tracking-wide">
+                          24/7 PNR Support
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* High-Contrast CTA Button */}
+                <div className="order-3 md:col-start-1 md:row-start-2 md:mt-6 w-full md:w-auto">
                   <button
                     type="button"
                     onClick={() => {
@@ -713,67 +788,19 @@ export const PromotionsSection: React.FC = () => {
                         ctaLabel: 'Continue',
                       });
                     }}
-                    className="h-9 px-4 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-transparent text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
+                    className={`group w-full md:w-auto h-10 px-5 rounded-[4px] text-sm font-medium tracking-wide inline-flex items-center justify-between md:justify-center gap-2.5 transition-colors duration-150 cursor-pointer ${
+                      isGiftCard
+                        ? 'bg-[#141517] text-[#F6F5F0] hover:bg-[#27292D] hover:text-white dark:bg-[#F6F5F0] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517]'
+                        : 'bg-[#F6F5F0] text-[#141517] border border-[#141517]/20 hover:bg-[#EAE8E1] hover:border-[#141517]/40 dark:bg-white/10 dark:text-[#F4F3EF] dark:border-white/20 dark:hover:bg-white/16 dark:hover:border-white/35'
+                    }`}
                   >
                     <span>{banner.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
                   </button>
                 </div>
               </div>
-
-              {/* Minimalist Architectural Card / Emblem Graphic */}
-              <div className="shrink-0 self-end sm:self-center">
-                {banner.visualType === 'gift' ? (
-                  <div className="w-36 h-24 rounded-[6px] border border-[#D4D2CA] dark:border-[#3A3935] bg-[#141517] dark:bg-[#F4F3EF] text-white dark:text-[#141517] p-3.5 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] opacity-80">
-                        Intrega Wings
-                      </span>
-                      <Gift className="w-3.5 h-3.5 opacity-85" />
-                    </div>
-                    <div>
-                      <p className="font-serif text-sm font-medium leading-none">Gift Card</p>
-                      <p className="text-[9px] opacity-65 mt-1 tabular-nums">BDT 10K – 250K</p>
-                    </div>
-                  </div>
-                ) : banner.visualType === 'club' ? (
-                  <div className="w-36 h-24 rounded-[6px] border border-[#E2DFD7] dark:border-[#32322E] bg-[#F6F5F0] dark:bg-[#161615] p-3.5 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
-                        Tier Emblem
-                      </span>
-                      <Sparkles className="w-3.5 h-3.5 text-[#141517] dark:text-[#F4F3EF]" />
-                    </div>
-                    <div>
-                      <p className="font-serif text-sm font-medium text-[#141517] dark:text-[#F4F3EF] leading-none">
-                        Club Limitless
-                      </p>
-                      <p className="text-[9px] text-[#575652] dark:text-neutral-400 mt-1">
-                        Lounge &amp; Priority
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="w-36 h-24 rounded-[6px] border border-[#E2DFD7] dark:border-[#32322E] bg-[#F6F5F0] dark:bg-[#161615] p-3.5 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
-                        Enterprise
-                      </span>
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#141517] dark:text-[#F4F3EF]" />
-                    </div>
-                    <div>
-                      <p className="font-serif text-sm font-medium text-[#141517] dark:text-[#F4F3EF] leading-none">
-                        Corporate Desk
-                      </p>
-                      <p className="text-[9px] text-[#575652] dark:text-neutral-400 mt-1">
-                        24/7 PNR Support
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
