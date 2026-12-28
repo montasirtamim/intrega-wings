@@ -1,3 +1,4 @@
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
@@ -65,6 +66,7 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
+    <RouteErrorBoundary resetKey={location.pathname}>
     <Suspense fallback={<RouteFallback />}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
@@ -152,6 +154,7 @@ function AnimatedRoutes() {
         </Routes>
       </AnimatePresence>
     </Suspense>
+    </RouteErrorBoundary>
   );
 }
 
