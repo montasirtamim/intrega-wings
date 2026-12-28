@@ -96,6 +96,8 @@ interface AppContextValue {
   /** Backend webhook / admin verification hook: sets isVerified=true and unlocks E-Ticket PDF. */
   verifyBookingPayment: (bookingId: string, txId: string) => Booking | undefined;
   cancelBooking: (bookingId: string) => void;
+  removeBooking: (bookingId: string) => void;
+  clearAllBookings: () => void;
   user: UserProfile | null;
   login: (email: string, password: string) => AuthResult;
   signup: (fullName: string, email: string, phone: string, password: string) => AuthResult;
@@ -692,6 +694,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         submitBookingPaymentProof,
         verifyBookingPayment,
         cancelBooking,
+        removeBooking,
+        clearAllBookings,
         user,
         login,
         signup,

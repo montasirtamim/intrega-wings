@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
   Check,
   CheckCircle2,
   Clock,
@@ -12,9 +13,12 @@ import {
   Plane,
   ShieldCheck,
   Ticket,
+  Trash2,
+  X,
   XCircle,
 } from 'lucide-react';
 import { PaymentScreenshotLightbox } from '../components/PaymentScreenshotLightbox';
+import { pauseLenis, resumeLenis } from '../components/ScrollManager';
 import { useApp } from '../context/AppContext';
 import type { Booking } from '../types';
 import { formatPrice } from '../utils/currency';
@@ -23,13 +27,42 @@ import { generateETicketPdf } from '../utils/pdfGenerator';
 type StatusTab = 'ALL' | 'CONFIRMED' | 'PENDING_VERIFICATION' | 'CANCELLED';
 
 export const MyBookingsPage: React.FC = () => {
-  const { bookings, currency, cancelBooking, user } = useApp();
+  const {
+    bookings,
+    currency,
+    cancelBooking,
+    removeBooking,
+    clearAllBookings,
+    user,
+    showToast,
+  } = useApp();
   const [activeTab, setActiveTab] = useState<StatusTab>('ALL');
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
   const [copiedTxBookingId, setCopiedTxBookingId] = useState<string | null>(null);
   const [lightboxData, setLightboxData] = useState<{ src: string; caption: string } | null>(null);
+  const [showResetModal, setShowResetModal] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!showResetModal) return;
+    pauseLenis();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowResetModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      resumeLenis();
+    };
+  }, [showResetModal]);
+
+  const handleConfirmResetHistory = () => {
+    clearAllBookings();
+    setActiveTab('ALL');
+    setShowResetModal(false);
+    showToast('Booking history cleared.');
+  };
 
   const handleCopyTxId = async (bookingId: string, txId: string) => {
     try {
@@ -106,10 +139,22 @@ export const MyBookingsPage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.16 }}
+            className="flex flex-wrap items-center gap-2.5 shrink-0"
           >
+            {user && bookings.length > 0 && (
+              <button
+                id="reset-booking-history-btn"
+                type="button"
+                onClick={() => setShowResetModal(true)}
+                className="h-11 px-4 rounded-[4px] border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Reset History</span>
+              </button>
+            )}
             <Link
               to="/flights"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] shrink-0 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="h-11 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 shrink-0 transition-colors"
             >
               <Plane className="w-4 h-4" />
               Book New Flight
@@ -191,23 +236,23 @@ export const MyBookingsPage: React.FC = () => {
 
         {/* Bookings Grid */}
         {visibleBookings.length === 0 ? (
-          <div className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-14 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#1B365D]/6 dark:bg-[#8FA8C2]/15 text-[#0F2942] dark:text-[#8FA8C2] flex items-center justify-center mx-auto mb-4">
-              <Ticket className="w-7 h-7" />
+          <div className="rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-14 text-center">
+            <div className="w-12 h-12 rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#161615] text-[#0F2942] dark:text-[#8FA8C2] flex items-center justify-center mx-auto mb-4">
+              <Ticket className="w-6 h-6" />
             </div>
-            <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
-              No Reservations Found
+            <h2 className="font-serif text-2xl text-[#141517] dark:text-[#F4F3EF]">
+              No bookings yet
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
-              Search our international flights and book with Binance Pay or crypto to see your
-              reservations and downloadable PDF E-Tickets here.
+            <p className="text-sm text-[#575652] dark:text-neutral-400 mt-2 max-w-md mx-auto">
+              Search our international flights and submit your booking to track payment verification
+              status and download verified PDF E-Tickets here.
             </p>
             <Link
               to="/flights"
-              className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em]"
+              className="group inline-flex items-center gap-2 mt-6 h-11 px-6 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] transition-colors"
             >
-              <Plane className="w-4 h-4" />
-              Search Flights
+              <span>Explore Flights</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
             </Link>
           </div>
         ) : (
@@ -226,7 +271,7 @@ export const MyBookingsPage: React.FC = () => {
                 >
                   {/* Top Status Banner */}
                   <div
-                    className={`px-5 py-3 flex items-center justify-between text-xs font-semibold border-b ${
+                    className={`px-5 py-3 flex items-center justify-between gap-2 text-xs font-semibold border-b ${
                       isConfirmed
                         ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
                         : isPending
@@ -244,7 +289,21 @@ export const MyBookingsPage: React.FC = () => {
                       )}
                       {booking.status}
                     </span>
-                    <span className="font-mono font-bold">PNR: {booking.pnr}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold tabular-nums">PNR: {booking.pnr}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          removeBooking(booking.id);
+                          showToast(`Removed booking ${booking.pnr}.`);
+                        }}
+                        title="Remove booking"
+                        aria-label={`Remove booking ${booking.pnr}`}
+                        className="p-1 rounded-[4px] border border-red-500/25 text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Body */}
@@ -483,6 +542,74 @@ export const MyBookingsPage: React.FC = () => {
         caption={lightboxData?.caption}
         onClose={() => setLightboxData(null)}
       />
+
+      {/* Reset Booking History Confirmation Modal */}
+      <AnimatePresence>
+        {showResetModal && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reset-history-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setShowResetModal(false)}
+            className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-[4px] bg-[#F6F5F0] dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-6 space-y-5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2
+                    id="reset-history-title"
+                    className="font-serif text-xl font-medium text-[#141517] dark:text-[#F4F3EF]"
+                  >
+                    Clear All Booking History?
+                  </h2>
+                  <p className="mt-2 text-sm text-[#575652] dark:text-neutral-400 leading-relaxed">
+                    This will permanently remove all saved bookings, pending payment proofs, and
+                    uploaded screenshots from this browser&apos;s local storage. This action cannot
+                    be undone.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close confirmation dialog"
+                  onClick={() => setShowResetModal(false)}
+                  className="w-8 h-8 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#E2DFD7] dark:border-[#2B2A27]">
+                <button
+                  type="button"
+                  onClick={() => setShowResetModal(false)}
+                  className="h-10 px-4 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#141517] text-xs font-medium text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="confirm-reset-history-btn"
+                  type="button"
+                  onClick={handleConfirmResetHistory}
+                  className="h-10 px-4 rounded-[4px] bg-red-600 hover:bg-red-700 text-white text-xs font-medium transition-colors cursor-pointer"
+                >
+                  Yes, Reset History
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
