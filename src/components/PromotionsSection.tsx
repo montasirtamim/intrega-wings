@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { pauseLenis, resumeLenis } from './ScrollManager';
 
 type HotDealCategory = 'All' | 'Flight' | 'Hotel' | 'Tour' | 'Partner Offers';
 type SpecialOfferCategory = 'All' | 'Flight' | 'Hotel' | 'Corporate';
@@ -301,6 +302,17 @@ export const PromotionsSection: React.FC = () => {
   const [featureSlide, setFeatureSlide] = useState(0);
   const [activeModal, setActiveModal] = useState<DetailModalContent | null>(null);
 
+  useEffect(() => {
+    if (!activeModal) return;
+    pauseLenis();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      resumeLenis();
+    };
+  }, [activeModal]);
+
   const visibleHotDeals = useMemo(() => {
     if (hotDealTab === 'All') return HOT_DEALS.slice(0, 3);
     return HOT_DEALS.filter((d) => d.category === hotDealTab);
@@ -459,7 +471,13 @@ export const PromotionsSection: React.FC = () => {
       </section>
 
       {/* 2. FULL-WIDTH PROMOTIONAL BANNER (MID-SECTION AD) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.section
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <div className="relative rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Small Muted Ad Tag */}
           <span className="absolute top-3 left-3 z-10 px-2 py-0.5 rounded-[3px] bg-white/90 dark:bg-[#141517]/85 border border-[#E2DFD7] dark:border-[#2B2A27] text-[10px] font-semibold uppercase tracking-wider text-[#575652] dark:text-neutral-400">
@@ -504,10 +522,16 @@ export const PromotionsSection: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* 3. SPECIAL OFFERS SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.section
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
@@ -606,7 +630,7 @@ export const PromotionsSection: React.FC = () => {
             </article>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* 4. BOTTOM DUAL FEATURE BANNERS (HORIZONTAL SLIDER) */}
       <section id="gift-cards" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">

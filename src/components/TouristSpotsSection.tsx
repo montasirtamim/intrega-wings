@@ -226,6 +226,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
       <AnimatePresence>
         {selectedSpot && activePackage && (
           <div
+            data-lenis-prevent
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#070F1D]/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
@@ -257,7 +258,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                 </button>
               </div>
 
-              <div className="p-6 overflow-y-auto space-y-5">
+              <div data-lenis-prevent className="p-6 overflow-y-auto space-y-5">
                 {/* Date & Guest Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>

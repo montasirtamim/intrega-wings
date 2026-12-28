@@ -93,7 +93,7 @@ const AirportPicker: React.FC<AirportPickerProps> = ({ id, label, value, onChang
               />
             </div>
           </div>
-          <ul className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+          <ul data-lenis-prevent className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
             {matches.length === 0 ? (
               <li className="px-4 py-4 text-sm text-slate-500 text-center">
                 No matching international airports found.

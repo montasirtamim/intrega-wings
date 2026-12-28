@@ -537,7 +537,7 @@ export const FlightsPage: React.FC = () => {
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Airlines
               </p>
-              <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto">
+              <div data-lenis-prevent className="flex flex-col gap-1.5 max-h-56 overflow-y-auto">
                 <button
                   type="button"
                   onClick={() => setAirlineFilter('ALL')}

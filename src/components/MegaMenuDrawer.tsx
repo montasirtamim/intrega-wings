@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { BrandLogo } from './BrandLogo';
+import { pauseLenis, resumeLenis } from './ScrollManager';
 
 interface MegaMenuDrawerProps {
   open: boolean;
@@ -26,11 +27,12 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
   const { user, logout, showToast } = useApp();
   const navigate = useNavigate();
 
-  // Lock body scrolling and close on Escape
+  // Lock body scrolling, pause Lenis, and close on Escape
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    pauseLenis();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -38,6 +40,7 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      resumeLenis();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);
@@ -77,6 +80,7 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
 
           {/* Full-Width Top Slide-Down Drawer */}
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}

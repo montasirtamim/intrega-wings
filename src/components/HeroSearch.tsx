@@ -235,57 +235,65 @@ const BoxAirportPicker: React.FC<BoxAirportPickerProps> = ({
         </span>
       </button>
 
-      {open && (
-        <div className="absolute left-0 right-0 sm:min-w-[300px] mt-1.5 z-50 rounded-[6px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] shadow-lg overflow-hidden">
-          <div className="p-2.5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#575652] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search city, country, or IATA..."
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-[4px] bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"
-              />
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-0 right-0 sm:min-w-[300px] mt-1.5 z-50 rounded-[6px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] shadow-lg overflow-hidden"
+          >
+            <div className="p-2.5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+              <div className="relative">
+                <Search className="w-4 h-4 text-[#575652] dark:text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  autoFocus
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search city, country, or IATA..."
+                  className="w-full pl-9 pr-3 py-2 text-sm rounded-[4px] bg-[#F6F5F0] dark:bg-[#141413] border border-[#E2DFD7] dark:border-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"
+                />
+              </div>
             </div>
-          </div>
-          <ul className="max-h-60 overflow-y-auto divide-y divide-[#EFECE4] dark:divide-[#262624]">
-            {matches.length === 0 ? (
-              <li className="px-4 py-4 text-xs text-[#575652] dark:text-neutral-400 text-center">
-                No matching airports found.
-              </li>
-            ) : (
-              matches.map((airport) => (
-                <li key={airport.code}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange(airport.code);
-                      setOpen(false);
-                    }}
-                    className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-[#F6F5F0] dark:hover:bg-[#242422] transition-colors cursor-pointer ${
-                      airport.code === value ? 'bg-[#F6F5F0] dark:bg-[#242422]' : ''
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] truncate">
-                        {airport.city}, {airport.country}
-                      </p>
-                      <p className="text-xs text-[#575652] dark:text-neutral-400 truncate">
-                        {airport.name}
-                      </p>
-                    </div>
-                    <span className="px-2 py-0.5 text-[11px] font-bold tracking-wider rounded-[4px] bg-[#EAE8E1] dark:bg-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] shrink-0 tabular-nums">
-                      {airport.code}
-                    </span>
-                  </button>
+            <ul data-lenis-prevent className="max-h-60 overflow-y-auto divide-y divide-[#EFECE4] dark:divide-[#262624]">
+              {matches.length === 0 ? (
+                <li className="px-4 py-4 text-xs text-[#575652] dark:text-neutral-400 text-center">
+                  No matching airports found.
                 </li>
-              ))
-            )}
-          </ul>
-        </div>
-      )}
+              ) : (
+                matches.map((airport) => (
+                  <li key={airport.code}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange(airport.code);
+                        setOpen(false);
+                      }}
+                      className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-[#F6F5F0] dark:hover:bg-[#242422] transition-colors cursor-pointer ${
+                        airport.code === value ? 'bg-[#F6F5F0] dark:bg-[#242422]' : ''
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] truncate">
+                          {airport.city}, {airport.country}
+                        </p>
+                        <p className="text-xs text-[#575652] dark:text-neutral-400 truncate">
+                          {airport.name}
+                        </p>
+                      </div>
+                      <span className="px-2 py-0.5 text-[11px] font-bold tracking-wider rounded-[4px] bg-[#EAE8E1] dark:bg-[#2B2A27] text-[#141517] dark:text-[#F4F3EF] shrink-0 tabular-nums">
+                        {airport.code}
+                      </span>
+                    </button>
+                  </li>
+                ))
+              )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -577,7 +585,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                               }`}
                             >
                               {checked && (
-                                <span className="w-2 h-2 rounded-full bg-[#141517] dark:bg-[#F4F3EF]" />
+                                <motion.span
+                                  layoutId="hero-trip-type-dot"
+                                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                                  className="w-2 h-2 rounded-full bg-[#141517] dark:bg-[#F4F3EF]"
+                                />
                               )}
                             </span>
                             <span
