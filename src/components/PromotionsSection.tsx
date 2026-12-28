@@ -345,7 +345,13 @@ export const PromotionsSection: React.FC = () => {
   return (
     <div className="space-y-16 py-8">
       {/* 1. HOT DEALS SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#0F2942] dark:text-[#8FA8C2]">
@@ -392,7 +398,7 @@ export const PromotionsSection: React.FC = () => {
             return (
               <article
                 key={deal.id}
-                className="min-w-[84%] sm:min-w-[62%] md:min-w-0 snap-start bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 rounded-[6px] overflow-hidden flex flex-col justify-between transition-colors duration-200"
+                className="min-w-[84%] sm:min-w-[62%] md:min-w-0 snap-start bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 hover:-translate-y-0.5 rounded-[6px] overflow-hidden flex flex-col justify-between transition-[translate,border-color] duration-200 ease-out"
               >
                 <div>
                   {/* Partner Discount Badge Header */}
@@ -458,24 +464,24 @@ export const PromotionsSection: React.FC = () => {
                         ctaLabel: deal.ctaLabel,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
                   >
                     <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-150" />
                   </button>
                 </div>
               </article>
             );
           })}
         </div>
-      </section>
+      </motion.section>
 
       {/* 2. FULL-WIDTH PROMOTIONAL BANNER (MID-SECTION AD) */}
       <motion.section
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         <div className="relative rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
@@ -514,10 +520,10 @@ export const PromotionsSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/flights')}
-                className="h-11 px-5 rounded-[4px] border border-[#141517] dark:border-[#F4F3EF] bg-transparent text-[#141517] dark:text-[#F4F3EF] hover:bg-[#141517] hover:text-white dark:hover:bg-[#F4F3EF] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 active:scale-[0.98] transition-colors duration-150 cursor-pointer"
+                className="group/btn h-11 px-5 rounded-[4px] border border-[#141517] dark:border-[#F4F3EF] bg-transparent text-[#141517] dark:text-[#F4F3EF] hover:bg-[#141517] hover:text-white dark:hover:bg-[#F4F3EF] dark:hover:text-[#141517] text-sm font-medium tracking-[-0.01em] inline-flex items-center gap-2 active:scale-[0.98] transition-colors duration-150 cursor-pointer"
               >
                 <span>Explore Deals</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-150" />
               </button>
             </div>
           </div>
@@ -526,10 +532,10 @@ export const PromotionsSection: React.FC = () => {
 
       {/* 3. SPECIAL OFFERS SECTION */}
       <motion.section
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
@@ -575,7 +581,7 @@ export const PromotionsSection: React.FC = () => {
           {visibleSpecialOffers.map((offer) => (
             <article
               key={offer.id}
-              className="group bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 rounded-[6px] overflow-hidden flex flex-col justify-between transition-colors duration-200"
+              className="group bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] hover:border-[#A8A59C] dark:hover:border-neutral-500 hover:-translate-y-0.5 rounded-[6px] overflow-hidden flex flex-col justify-between transition-[translate,border-color] duration-200 ease-out"
             >
               <div>
                 <div className="relative h-44 overflow-hidden bg-[#EFECE4] dark:bg-[#161615]">
@@ -621,10 +627,10 @@ export const PromotionsSection: React.FC = () => {
                       ctaLabel: offer.ctaLabel,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
+                  className="group/btn inline-flex items-center gap-1.5 rounded-[4px] h-9 px-4 text-xs font-medium bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] active:scale-[0.98] transition-colors duration-150 cursor-pointer shrink-0"
                 >
                   <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-150" />
                 </button>
               </div>
             </article>

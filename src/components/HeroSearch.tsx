@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -494,15 +494,26 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   const hotelNights = nightsBetween(hotelCheckIn, hotelCheckOut);
   const activeHotels = CURATED_HOTELS[hotelCity] || CURATED_HOTELS["Cox's Bazar"];
 
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroBgY = useTransform(heroScrollProgress, [0, 1], ['0%', '12%']);
+
   return (
     <div id="top">
       {/* Scenic Full-Bleed Daylight Coastal Hero Banner */}
-      <section className="relative min-h-[460px] md:min-h-[520px] w-full flex flex-col justify-end pt-20 pb-14 md:pb-16">
+      <section
+        ref={heroSectionRef}
+        className="relative min-h-[460px] md:min-h-[520px] w-full flex flex-col justify-end pt-20 pb-14 md:pb-16"
+      >
         <div className="absolute inset-0 overflow-hidden">
-          <img
+          <motion.img
             src={`${import.meta.env.BASE_URL}images/hero-coastal.jpg`}
             alt="Sunlit coastal bay destination"
-            className="w-full h-full object-cover object-center"
+            style={{ y: heroBgY }}
+            className="w-full h-[112%] -mt-[2%] object-cover object-center will-change-transform"
           />
           <div
             aria-hidden="true"
@@ -576,10 +587,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 {activeTab === 'flight' && (
                   <motion.div
                     key="tab-flight"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {/* Radio Selector Row */}
                     <div className="flex flex-wrap items-center gap-6 mb-5">
@@ -911,10 +922,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 {activeTab === 'hotel' && (
                   <motion.div
                     key="tab-hotel"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
                   >
                     {/* CITY / DESTINATION */}
@@ -1069,10 +1080,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 {activeTab === 'tour' && (
                   <motion.div
                     key="tab-tour"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
                   >
                     {/* DESTINATION / DIVISION */}
@@ -1158,10 +1169,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 {activeTab === 'visa' && (
                   <motion.div
                     key="tab-visa"
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch"
                   >
                     {/* COUNTRY */}

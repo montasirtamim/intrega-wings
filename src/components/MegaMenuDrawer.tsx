@@ -73,7 +73,7 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={onClose}
             className="fixed inset-0 bg-black/40 backdrop-blur-[2px]"
           />
@@ -81,11 +81,11 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
           {/* Full-Width Top Slide-Down Drawer */}
           <motion.div
             data-lenis-prevent
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 inset-x-0 z-50 bg-white dark:bg-[#161615] border-b border-[#E2DFD7] dark:border-[#2B2A27] max-h-[90vh] overflow-y-auto"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-0 inset-x-0 z-50 bg-white dark:bg-[#161615] border-b border-[#E2DFD7] dark:border-[#2B2A27] max-h-[90vh] overflow-y-auto will-change-transform"
           >
             {/* Top Bar Inside Drawer */}
             <div className="border-b border-[#E2DFD7] dark:border-[#2B2A27]">

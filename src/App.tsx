@@ -1,8 +1,9 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
 import { Footer } from './components/Footer';
+import { IntroPreloader } from './components/IntroPreloader';
 import { Navbar } from './components/Navbar';
 import { PageTransition } from './components/PageTransition';
 import { ScrollManager } from './components/ScrollManager';
@@ -190,7 +191,26 @@ function AppShell() {
   );
 }
 
+const INTRO_SESSION_KEY = 'intrega_intro_played_v1';
+
 export function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return sessionStorage.getItem(INTRO_SESSION_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleIntroComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // ignore storage errors
+    }
+    setShowIntro(false);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
@@ -198,6 +218,7 @@ export function App() {
           <ScrollManager />
           <GlobalAuthToast />
           <AppShell />
+          {showIntro && <IntroPreloader onComplete={handleIntroComplete} />}
         </BrowserRouter>
       </AppProvider>
     </MotionConfig>
