@@ -21,6 +21,9 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ defa
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
 const SignUpPage = lazy(() => import('./pages/SignUpPage').then((m) => ({ default: m.SignUpPage })));
+const GiftCardsPage = lazy(() =>
+  import('./pages/GiftCardsPage').then((m) => ({ default: m.GiftCardsPage }))
+);
 
 function RouteFallback() {
   return (
@@ -150,6 +153,14 @@ function AnimatedRoutes() {
             </PageTransition>
           }
         />
+        <Route
+          path="/gift-cards"
+          element={
+            <PageTransition>
+              <GiftCardsPage />
+            </PageTransition>
+          }
+        />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>
@@ -162,6 +173,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'Intrega Wings — International Air Agency',
   '/flights': 'Flights — Intrega Wings',
   '/tours': 'Tours — Intrega Wings',
+  '/gift-cards': 'Gift Cards | Intrega Wings',
   '/my-bookings': 'My Bookings — Intrega Wings',
   '/profile': 'Profile — Intrega Wings',
   '/contact': 'Contact — Intrega Wings',

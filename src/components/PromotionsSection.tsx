@@ -239,7 +239,7 @@ const FEATURE_BANNERS: FeatureBanner[] = [
     description:
       'Redeemable across all Intrega Wings flights, domestic & international hotel stays, and curated expeditions with 18-month validity.',
     visualType: 'gift',
-    ctaPath: '/contact',
+    ctaPath: '/gift-cards',
     ctaLabel: 'Learn more',
   },
   {
@@ -700,15 +700,19 @@ export const PromotionsSection: React.FC = () => {
                 <div className="mt-5">
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      if (banner.id === 'feat-gift-cards') {
+                        navigate('/gift-cards');
+                        return;
+                      }
                       setActiveModal({
                         eyebrow: banner.eyebrow,
                         title: banner.title,
                         description: banner.description,
                         ctaPath: banner.ctaPath,
                         ctaLabel: 'Continue',
-                      })
-                    }
+                      });
+                    }}
                     className="h-9 px-4 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-transparent text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] hover:text-[#141517] dark:hover:bg-[#272724] dark:hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
                   >
                     <span>{banner.ctaLabel}</span>

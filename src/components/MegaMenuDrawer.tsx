@@ -171,7 +171,7 @@ export const MegaMenuDrawer: React.FC<MegaMenuDrawerProps> = ({ open, onClose })
                     <li>
                       <button
                         type="button"
-                        onClick={() => handleNavigate('/#gift-cards')}
+                        onClick={() => handleNavigate('/gift-cards')}
                         className={linkClass}
                       >
                         <Gift className={iconClass} />
