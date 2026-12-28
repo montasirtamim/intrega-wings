@@ -32,7 +32,7 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '248313680638-arli04rsaifulfmq5v3c42e2m7nk622t.apps.googleusercontent.com' }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID || '230665591333-l51dnq6kd9cvkc1k87ee0hf35d1hl6ep.apps.googleusercontent.com' }}
         run: npm run build && cp dist/index.html dist/404.html
 
       - name: Setup Pages
