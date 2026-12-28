@@ -206,7 +206,7 @@ function AppShell() {
   );
 }
 
-const INTRO_SESSION_KEY = 'intrega_intro_played_v1';
+const INTRO_SESSION_KEY = 'iw_intro_seen';
 
 export function App() {
   const [showIntro, setShowIntro] = useState(() => {

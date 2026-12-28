@@ -515,6 +515,9 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             loading="eager"
             fetchPriority="high"
             decoding="async"
+            initial={{ scale: 1.03 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
             style={{ y: heroBgY }}
             className="w-full h-[112%] -mt-[2%] object-cover object-center will-change-transform"
           />
