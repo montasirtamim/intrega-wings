@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeftRight,
-  ArrowRight,
+  ArrowUpRight,
   Building2,
   Calendar,
   Check,
@@ -56,42 +56,49 @@ const HOTEL_DESTINATIONS = [
 
 const CURATED_HOTELS: Record<
   string,
-  Array<{ name: string; district: string; rating: string; nightlyUsd: number; board: string }>
+  Array<{
+    name: string;
+    district: string;
+    rating: string;
+    nightlyUsd: number;
+    board: string;
+    officialUrl: string;
+  }>
 > = {
   "Cox's Bazar": [
-    { name: 'Sayeman Beach Resort', district: 'Marine Drive · Sea View', rating: '5-Star Coastal', nightlyUsd: 118, board: 'Breakfast included' },
-    { name: 'Sea Pearl Beach Resort & Spa', district: 'Inani Beach · Private Bay', rating: '5-Star Resort', nightlyUsd: 135, board: 'Half-board option' },
-    { name: 'Ocean Paradise Hotel', district: 'Kolatoli · Beach Access', rating: '4-Star Superior', nightlyUsd: 86, board: 'Breakfast included' },
+    { name: 'Sayeman Beach Resort', district: 'Marine Drive · Sea View', rating: '5-Star Coastal', nightlyUsd: 118, board: 'Breakfast included', officialUrl: 'https://www.sayemanresort.com/' },
+    { name: 'Sea Pearl Beach Resort & Spa', district: 'Inani Beach · Private Bay', rating: '5-Star Resort', nightlyUsd: 135, board: 'Half-board option', officialUrl: 'https://www.seapearlbd.com/' },
+    { name: 'Ocean Paradise Hotel', district: 'Kolatoli · Beach Access', rating: '4-Star Superior', nightlyUsd: 86, board: 'Breakfast included', officialUrl: 'https://www.oceanparadisehotel.com/' },
   ],
   Dubai: [
-    { name: 'Address Downtown', district: 'Downtown Dubai · Burj View', rating: '5-Star Flagship', nightlyUsd: 385, board: 'Breakfast included' },
-    { name: 'Jumeirah Emirates Towers', district: 'DIFC · Business Corridor', rating: '5-Star Business', nightlyUsd: 295, board: 'Lounge access' },
-    { name: 'Palace Downtown', district: 'Old Town Island · Waterfront', rating: '5-Star Heritage', nightlyUsd: 340, board: 'Breakfast included' },
+    { name: 'Address Downtown', district: 'Downtown Dubai · Burj View', rating: '5-Star Flagship', nightlyUsd: 385, board: 'Breakfast included', officialUrl: 'https://www.addresshotels.com/en/hotels/address-downtown/' },
+    { name: 'Jumeirah Emirates Towers', district: 'DIFC · Business Corridor', rating: '5-Star Business', nightlyUsd: 295, board: 'Lounge access', officialUrl: 'https://www.jumeirah.com/en/stay/dubai/jumeirah-emirates-towers' },
+    { name: 'Palace Downtown', district: 'Old Town Island · Waterfront', rating: '5-Star Heritage', nightlyUsd: 340, board: 'Breakfast included', officialUrl: 'https://www.addresshotels.com/en/hotels/palace-downtown/' },
   ],
   Singapore: [
-    { name: 'The Fullerton Hotel Singapore', district: 'Marina Bay · Heritage', rating: '5-Star Landmark', nightlyUsd: 360, board: 'Breakfast included' },
-    { name: 'PARKROYAL COLLECTION Marina Bay', district: 'Marina Centre', rating: '5-Star Design', nightlyUsd: 275, board: 'Breakfast included' },
-    { name: 'Pan Pacific Orchard', district: 'Orchard Road', rating: '5-Star Urban', nightlyUsd: 290, board: 'Room + Lounge' },
+    { name: 'The Fullerton Hotel Singapore', district: 'Marina Bay · Heritage', rating: '5-Star Landmark', nightlyUsd: 360, board: 'Breakfast included', officialUrl: 'https://www.fullertonhotels.com/fullerton-hotel-singapore' },
+    { name: 'PARKROYAL COLLECTION Marina Bay', district: 'Marina Centre', rating: '5-Star Design', nightlyUsd: 275, board: 'Breakfast included', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pr-collection-marina-bay.html' },
+    { name: 'Pan Pacific Orchard', district: 'Orchard Road', rating: '5-Star Urban', nightlyUsd: 290, board: 'Room + Lounge', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pp-orchard-singapore.html' },
   ],
   Dhaka: [
-    { name: 'The Westin Dhaka', district: 'Gulshan-2 · Diplomatic Zone', rating: '5-Star Business', nightlyUsd: 210, board: 'Breakfast included' },
-    { name: 'InterContinental Dhaka', district: 'Minto Road · Central', rating: '5-Star Heritage', nightlyUsd: 195, board: 'Breakfast included' },
-    { name: 'Renaissance Dhaka Gulshan', district: 'Gulshan Avenue', rating: '5-Star Executive', nightlyUsd: 185, board: 'Airport transfer' },
+    { name: 'The Westin Dhaka', district: 'Gulshan-2 · Diplomatic Zone', rating: '5-Star Business', nightlyUsd: 210, board: 'Breakfast included', officialUrl: 'https://www.marriott.com/en-us/hotels/dacwi-the-westin-dhaka/overview/' },
+    { name: 'InterContinental Dhaka', district: 'Minto Road · Central', rating: '5-Star Heritage', nightlyUsd: 195, board: 'Breakfast included', officialUrl: 'https://www.ihg.com/intercontinental/hotels/us/en/dhaka/dachb/hoteldetail' },
+    { name: 'Renaissance Dhaka Gulshan', district: 'Gulshan Avenue', rating: '5-Star Executive', nightlyUsd: 185, board: 'Airport transfer', officialUrl: 'https://www.marriott.com/en-us/hotels/dacbr-renaissance-dhaka-gulshan-hotel/overview/' },
   ],
   Bangkok: [
-    { name: 'The Peninsula Bangkok', district: 'Chao Phraya Riverside', rating: '5-Star Luxury', nightlyUsd: 285, board: 'Breakfast included' },
-    { name: 'Park Hyatt Bangkok', district: 'Central Embassy · Ploenchit', rating: '5-Star Modern', nightlyUsd: 310, board: 'Breakfast included' },
-    { name: 'Kimpton Maa-Lai Bangkok', district: 'Langsuan · Lumphini', rating: '5-Star Boutique', nightlyUsd: 240, board: 'Breakfast included' },
+    { name: 'The Peninsula Bangkok', district: 'Chao Phraya Riverside', rating: '5-Star Luxury', nightlyUsd: 285, board: 'Breakfast included', officialUrl: 'https://www.peninsula.com/en/bangkok/5-star-luxury-hotel-riverside' },
+    { name: 'Park Hyatt Bangkok', district: 'Central Embassy · Ploenchit', rating: '5-Star Modern', nightlyUsd: 310, board: 'Breakfast included', officialUrl: 'https://www.hyatt.com/park-hyatt/en-US/bkkph-park-hyatt-bangkok' },
+    { name: 'Kimpton Maa-Lai Bangkok', district: 'Langsuan · Lumphini', rating: '5-Star Boutique', nightlyUsd: 240, board: 'Breakfast included', officialUrl: 'https://www.kimptonmaalaibangkok.com/' },
   ],
   London: [
-    { name: 'The Langham, London', district: 'Regent Street · West End', rating: '5-Star Heritage', nightlyUsd: 460, board: 'Breakfast included' },
-    { name: 'Pan Pacific London', district: 'Bishopsgate · City', rating: '5-Star Business', nightlyUsd: 390, board: 'Wellness access' },
-    { name: 'The Marylebone Hotel', district: 'Marylebone Village', rating: '5-Star Boutique', nightlyUsd: 345, board: 'Breakfast included' },
+    { name: 'The Langham, London', district: 'Regent Street · West End', rating: '5-Star Heritage', nightlyUsd: 460, board: 'Breakfast included', officialUrl: 'https://www.langhamhotels.com/en/the-langham/london/' },
+    { name: 'Pan Pacific London', district: 'Bishopsgate · City', rating: '5-Star Business', nightlyUsd: 390, board: 'Wellness access', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pp-london.html' },
+    { name: 'The Marylebone Hotel', district: 'Marylebone Village', rating: '5-Star Boutique', nightlyUsd: 345, board: 'Breakfast included', officialUrl: 'https://www.doylecollection.com/hotels/the-marylebone-hotel' },
   ],
   Tokyo: [
-    { name: 'Palace Hotel Tokyo', district: 'Marunouchi · Imperial Moat', rating: '5-Star Flagship', nightlyUsd: 520, board: 'Breakfast included' },
-    { name: 'The Capitol Hotel Tokyu', district: 'Nagatacho · Central', rating: '5-Star Architectural', nightlyUsd: 410, board: 'Breakfast included' },
-    { name: 'Andaz Tokyo Toranomon Hills', district: 'Minato · Skyline', rating: '5-Star Contemporary', nightlyUsd: 455, board: 'Lounge access' },
+    { name: 'Palace Hotel Tokyo', district: 'Marunouchi · Imperial Moat', rating: '5-Star Flagship', nightlyUsd: 520, board: 'Breakfast included', officialUrl: 'https://en.palacehoteltokyo.com/' },
+    { name: 'The Capitol Hotel Tokyu', district: 'Nagatacho · Central', rating: '5-Star Architectural', nightlyUsd: 410, board: 'Breakfast included', officialUrl: 'https://www.tokyuhotels.co.jp/capitol-h/' },
+    { name: 'Andaz Tokyo Toranomon Hills', district: 'Minato · Skyline', rating: '5-Star Contemporary', nightlyUsd: 455, board: 'Lounge access', officialUrl: 'https://www.hyatt.com/andaz/en-US/tyoaz-andaz-tokyo-toranomon-hills' },
   ],
 };
 
@@ -111,6 +118,8 @@ const VISA_COUNTRIES: Array<{
   validity: string;
   feeUsd: number;
   docs: string[];
+  portalUrl: string;
+  portalLabel: string;
 }> = [
   {
     country: 'United Arab Emirates',
@@ -119,6 +128,8 @@ const VISA_COUNTRIES: Array<{
     validity: '30 / 60 days single entry',
     feeUsd: 115,
     docs: ['Passport valid 6+ months', 'Recent white-background photo', 'Confirmed return itinerary'],
+    portalUrl: 'https://www.gdrfad.gov.ae/',
+    portalLabel: 'GDRFA Dubai Official Portal',
   },
   {
     country: 'Japan',
@@ -127,6 +138,8 @@ const VISA_COUNTRIES: Array<{
     validity: '90 days · 15-day stay',
     feeUsd: 95,
     docs: ['Valid passport & NID copy', '6-month bank statement & solvency', 'Employer NOC / trade license'],
+    portalUrl: 'https://www.bd.emb-japan.go.jp/itprtop_en/index.html',
+    portalLabel: 'Embassy of Japan in Bangladesh',
   },
   {
     country: 'South Korea',
@@ -135,6 +148,8 @@ const VISA_COUNTRIES: Array<{
     validity: '90 days single entry',
     feeUsd: 105,
     docs: ['Passport valid 6+ months', 'Bank statement (6 months)', 'Confirmed hotel & flight reservation'],
+    portalUrl: 'https://overseas.mofa.go.kr/bd-en/index.do',
+    portalLabel: 'Embassy of Republic of Korea (BD)',
   },
   {
     country: 'Thailand',
@@ -143,6 +158,8 @@ const VISA_COUNTRIES: Array<{
     validity: '90 days · 60-day stay',
     feeUsd: 82,
     docs: ['Passport bio page scan', 'Bank solvency certificate', 'Return ticket & hotel voucher'],
+    portalUrl: 'https://www.thaievisa.go.th/',
+    portalLabel: 'Official Thai E-Visa Portal',
   },
   {
     country: 'Singapore',
@@ -151,6 +168,8 @@ const VISA_COUNTRIES: Array<{
     validity: '35 days to 2 years',
     feeUsd: 78,
     docs: ['Passport valid 6+ months', 'LOI / Form 14A (prepared by Intrega)', 'Bank statement & NOC'],
+    portalUrl: 'https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements',
+    portalLabel: 'Singapore ICA Official Portal',
   },
   {
     country: 'United Kingdom',
@@ -159,6 +178,8 @@ const VISA_COUNTRIES: Array<{
     validity: '6 months multiple entry',
     feeUsd: 185,
     docs: ['Valid passport & travel history', 'Financial & income documentation', 'Biometric appointment via VFS'],
+    portalUrl: 'https://www.gov.uk/standard-visitor',
+    portalLabel: 'UK GOV.UK Official Visa Portal',
   },
 ];
 
@@ -305,7 +326,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 }) => {
   const navigate = useNavigate();
   const [urlParams] = useSearchParams();
-  const { currency, showToast } = useApp();
+  const { currency } = useApp();
 
   const [activeTab, setActiveTab] = useState<ServiceTab>('flight');
 
@@ -1295,18 +1316,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                               {formatPrice(totalUsd, currency)}
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              showToast(
-                                `Stay inquiry queued for ${hotel.name} (${hotelCity}). Our concierge desk will confirm availability.`
-                              );
-                              navigate('/contact');
-                            }}
-                            className="h-9 px-3.5 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          <a
+                            href={hotel.officialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="h-9 px-3.5 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                           >
-                            Reserve <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                            View Rates on Official Site <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
                         </div>
                       </div>
                     );
@@ -1384,18 +1401,17 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Verified file pre-check
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        showToast(
-                          `${selectedVisaInfo.country} (${visaType}) visa inquiry opened with our Dhaka Visa Desk.`
-                        );
-                        navigate('/contact');
-                      }}
-                      className="mt-4 w-full h-10 px-4 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    <a
+                      href={selectedVisaInfo.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 w-full h-10 px-4 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      Start Visa Filing <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                      Apply on Official Portal <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                    <p className="text-[10px] text-[#575652] dark:text-neutral-400 text-center mt-2">
+                      Opens {selectedVisaInfo.portalLabel}
+                    </p>
                   </div>
                 </div>
               </div>
