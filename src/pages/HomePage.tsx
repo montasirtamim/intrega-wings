@@ -34,18 +34,34 @@ export const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
   const handleQuickSearch = (params: FlightSearchParams) => {
+    const rawFrom =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].origin
+        : params.origin;
+    const rawTo =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].destination
+        : params.destination;
+    const rawDeparture =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].departureDate
+        : params.departureDate;
+
+    const totalPassengers = Math.max(
+      1,
+      params.passengers.adults + params.passengers.children + params.passengers.infants
+    );
+
     const query = new URLSearchParams({
-      trip: params.tripType,
-      from: params.origin,
-      to: params.destination,
-      dep: params.departureDate,
+      from: rawFrom.trim().toUpperCase(),
+      to: rawTo.trim().toUpperCase(),
+      departure: rawDeparture,
+      tripType: params.tripType,
+      passengers: String(totalPassengers),
       cabin: params.cabinClass,
-      adults: String(params.passengers.adults),
-      children: String(params.passengers.children),
-      infants: String(params.passengers.infants),
     });
-    if (params.returnDate) {
-      query.set('ret', params.returnDate);
+    if (params.tripType === 'round-trip' && params.returnDate) {
+      query.set('return', params.returnDate);
     }
     navigate(`/flights?${query.toString()}`);
   };

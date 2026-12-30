@@ -17,6 +17,7 @@ import { AirlineLogo } from '../components/AirlineLogo';
 import { FlightSearchEngine } from '../components/FlightSearchEngine';
 import { useApp } from '../context/AppContext';
 import { getAirportByCode } from '../data/airports';
+import { getAllScheduledFlights } from '../data/intregaWingsFlights';
 import type { CabinClass, Flight, FlightSearchParams, TripType } from '../types';
 import { formatDuration, formatPrice } from '../utils/currency';
 
@@ -141,9 +142,6 @@ const FEATURED_CORRIDORS = [
 export const FlightsPage: React.FC = () => {
   const {
     searchParams: ctxSearchParams,
-    flights,
-    isSearching,
-    executeSearch,
     currency,
     setSelectedFlight,
     user,
@@ -159,10 +157,110 @@ export const FlightsPage: React.FC = () => {
   const [sortMode, setSortMode] = useState<SortMode>('RECOMMENDED');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
+  // Reactive search criteria parsed directly from URL query params
+  const urlCriteria = useMemo(() => {
+    const searchFrom = (urlParams.get('from') || '').trim().toUpperCase();
+    const searchTo = (urlParams.get('to') || '').trim().toUpperCase();
+    const hasActiveSearch = Boolean(searchFrom || searchTo);
+    const departure =
+      urlParams.get('departure') || urlParams.get('dep') || ctxSearchParams.departureDate;
+    const returnDate = urlParams.get('return') || urlParams.get('ret') || '';
+    const tripType = (urlParams.get('tripType') ||
+      urlParams.get('trip') ||
+      (returnDate ? 'round-trip' : ctxSearchParams.tripType)) as TripType;
+    const cabinClass = (urlParams.get('cabin') || ctxSearchParams.cabinClass) as CabinClass;
+
+    const paxParam = urlParams.get('passengers');
+    let totalPassengers = 1;
+    if (paxParam !== null && Number.isFinite(Number(paxParam))) {
+      totalPassengers = Math.max(1, Math.floor(Number(paxParam)));
+    } else if (
+      urlParams.has('adults') ||
+      urlParams.has('children') ||
+      urlParams.has('infants')
+    ) {
+      totalPassengers = Math.max(
+        1,
+        (Number(urlParams.get('adults')) || 0) +
+          (Number(urlParams.get('children')) || 0) +
+          (Number(urlParams.get('infants')) || 0)
+      );
+    } else {
+      totalPassengers = Math.max(
+        1,
+        ctxSearchParams.passengers.adults +
+          ctxSearchParams.passengers.children +
+          ctxSearchParams.passengers.infants
+      );
+    }
+
+    return {
+      searchFrom,
+      searchTo,
+      hasActiveSearch,
+      departure,
+      returnDate,
+      tripType,
+      cabinClass,
+      totalPassengers,
+    };
+  }, [urlParams, ctxSearchParams]);
+
+  const {
+    searchFrom,
+    searchTo,
+    hasActiveSearch,
+    departure,
+    returnDate,
+    tripType,
+    cabinClass,
+    totalPassengers,
+  } = urlCriteria;
+
+  // Build search engine initialParams synced to current URL query params
+  const consoleParams: FlightSearchParams = useMemo(
+    () => ({
+      tripType,
+      origin: searchFrom || ctxSearchParams.origin,
+      destination: searchTo || ctxSearchParams.destination,
+      departureDate: departure,
+      returnDate: returnDate || ctxSearchParams.returnDate,
+      cabinClass,
+      passengers: {
+        adults: totalPassengers,
+        children: 0,
+        infants: 0,
+      },
+    }),
+    [tripType, searchFrom, searchTo, departure, returnDate, cabinClass, totalPassengers, ctxSearchParams]
+  );
+
+  // Strict dataset built from INTREGA_WINGS_SCHEDULE (date is NOT used to exclude routes)
+  const allScheduledFlights = useMemo(
+    () => getAllScheduledFlights(cabinClass, departure),
+    [cabinClass, departure]
+  );
+
+  // Case A: active search -> strict normalized IATA origin/destination match (ZERO fallback)
+  // Case C: no search params -> display all scheduled Intrega Wings flights
+  const routeMatchedFlights = useMemo(() => {
+    if (!hasActiveSearch) {
+      return allScheduledFlights;
+    }
+
+    return allScheduledFlights.filter((flight) => {
+      const flightFrom = flight.origin.code.trim().toUpperCase();
+      const flightTo = flight.destination.code.trim().toUpperCase();
+      if (searchFrom && flightFrom !== searchFrom) return false;
+      if (searchTo && flightTo !== searchTo) return false;
+      return true;
+    });
+  }, [allScheduledFlights, hasActiveSearch, searchFrom, searchTo]);
+
   const maxAvailablePriceUsd = useMemo(() => {
-    if (flights.length === 0) return 5000;
-    return Math.ceil(Math.max(...flights.map((f) => f.priceUsd)) / 50) * 50;
-  }, [flights]);
+    if (routeMatchedFlights.length === 0) return 5000;
+    return Math.ceil(Math.max(...routeMatchedFlights.map((f) => f.priceUsd)) / 50) * 50;
+  }, [routeMatchedFlights]);
 
   const [maxPriceUsd, setMaxPriceUsd] = useState<number>(maxAvailablePriceUsd);
 
@@ -170,57 +268,55 @@ export const FlightsPage: React.FC = () => {
     setMaxPriceUsd(maxAvailablePriceUsd);
   }, [maxAvailablePriceUsd]);
 
-  // Sync URL query params -> search execution on arrival from HomePage or direct link
-  useEffect(() => {
-    const from = urlParams.get('from');
-    const to = urlParams.get('to');
-    if (!from || !to) return;
-
-    const parsed: FlightSearchParams = {
-      tripType: (urlParams.get('trip') as TripType) || 'round-trip',
-      origin: from,
-      destination: to,
-      departureDate: urlParams.get('dep') || ctxSearchParams.departureDate,
-      returnDate: urlParams.get('ret') || ctxSearchParams.returnDate,
-      cabinClass: (urlParams.get('cabin') as CabinClass) || ctxSearchParams.cabinClass,
-      passengers: {
-        adults: Math.max(1, Number(urlParams.get('adults')) || 1),
-        children: Math.max(0, Number(urlParams.get('children')) || 0),
-        infants: Math.max(0, Number(urlParams.get('infants')) || 0),
-      },
-    };
-    executeSearch(parsed);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlParams.toString()]);
-
   const handleSearchSubmit = (params: FlightSearchParams) => {
+    const rawFrom =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].origin
+        : params.origin;
+    const rawTo =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].destination
+        : params.destination;
+    const rawDeparture =
+      params.tripType === 'multi-city' && params.multiCityLegs && params.multiCityLegs.length > 0
+        ? params.multiCityLegs[0].departureDate
+        : params.departureDate;
+
+    const totalPax = Math.max(
+      1,
+      params.passengers.adults + params.passengers.children + params.passengers.infants
+    );
+
     const next = new URLSearchParams({
-      trip: params.tripType,
-      from: params.origin,
-      to: params.destination,
-      dep: params.departureDate,
+      from: rawFrom.trim().toUpperCase(),
+      to: rawTo.trim().toUpperCase(),
+      departure: rawDeparture,
+      tripType: params.tripType,
+      passengers: String(totalPax),
       cabin: params.cabinClass,
-      adults: String(params.passengers.adults),
-      children: String(params.passengers.children),
-      infants: String(params.passengers.infants),
     });
-    if (params.returnDate) next.set('ret', params.returnDate);
+    if (params.tripType === 'round-trip' && params.returnDate) {
+      next.set('return', params.returnDate);
+    }
+    setStopsFilter('ALL');
+    setAirlineFilter('ALL');
     setUrlParams(next);
-    executeSearch(params);
+  };
+
+  const handleClearSearch = () => {
+    setStopsFilter('ALL');
+    setAirlineFilter('ALL');
+    setSortMode('RECOMMENDED');
+    navigate('/flights');
   };
 
   const uniqueAirlines = useMemo(() => {
-    const names = Array.from(new Set(flights.map((f) => f.airline)));
+    const names = Array.from(new Set(routeMatchedFlights.map((f) => f.airline)));
     return names.sort((a, b) => (a === 'Intrega Wings' ? -1 : b === 'Intrega Wings' ? 1 : a.localeCompare(b)));
-  }, [flights]);
-
-  const totalPassengers =
-    ctxSearchParams.passengers.adults +
-    ctxSearchParams.passengers.children +
-    ctxSearchParams.passengers.infants;
+  }, [routeMatchedFlights]);
 
   const filteredFlights = useMemo(() => {
-    let list = flights.filter((f) => f.priceUsd <= maxPriceUsd);
+    let list = routeMatchedFlights.filter((f) => f.priceUsd <= maxPriceUsd);
 
     if (stopsFilter === 'NON_STOP') {
       list = list.filter((f) => f.stops === 0);
@@ -242,7 +338,12 @@ export const FlightsPage: React.FC = () => {
       list.sort((a, b) => a.departureTime.localeCompare(b.departureTime));
     }
     return list;
-  }, [flights, maxPriceUsd, stopsFilter, airlineFilter, sortMode]);
+  }, [routeMatchedFlights, maxPriceUsd, stopsFilter, airlineFilter, sortMode]);
+
+  const hasSidebarFilter =
+    stopsFilter !== 'ALL' || airlineFilter !== 'ALL' || maxPriceUsd < maxAvailablePriceUsd;
+
+  const isSearching = false;
 
   const handleSelectFlight = (flight: Flight) => {
     setSelectedFlight(flight);
@@ -264,7 +365,7 @@ export const FlightsPage: React.FC = () => {
   };
 
   const handleFeaturedRouteBook = (route: (typeof FEATURED_CORRIDORS)[number]) => {
-    const existing = flights.find(
+    const existing = allScheduledFlights.find(
       (f) => f.flightNumber === route.flightNo && f.origin.code === route.from && f.destination.code === route.to
     );
     if (existing) {
@@ -337,7 +438,7 @@ export const FlightsPage: React.FC = () => {
 
       {/* Search Console */}
       <FlightSearchEngine
-        initialParams={ctxSearchParams}
+        initialParams={consoleParams}
         onSearch={handleSearchSubmit}
         isSearching={isSearching}
       />
@@ -350,27 +451,27 @@ export const FlightsPage: React.FC = () => {
           </span>
           {[
             { from: 'DAC', to: 'DXB', label: 'Dhaka → Dubai' },
+            { from: 'CGP', to: 'DXB', label: 'Chattogram → Dubai' },
             { from: 'LHR', to: 'DAC', label: 'London → Dhaka' },
             { from: 'DAC', to: 'JFK', label: 'Dhaka → New York' },
             { from: 'LHR', to: 'JFK', label: 'London → New York' },
             { from: 'DXB', to: 'HND', label: 'Dubai → Tokyo' },
-            { from: 'SIN', to: 'SYD', label: 'Singapore → Sydney' },
-            { from: 'CDG', to: 'ICN', label: 'Paris → Seoul' },
-            { from: 'JFK', to: 'GRU', label: 'New York → São Paulo' },
-            { from: 'CAI', to: 'JNB', label: 'Cairo → Johannesburg' },
+            { from: 'SIN', to: 'ZRH', label: 'Singapore → Zurich' },
+            { from: 'JFK', to: 'CDG', label: 'New York → Paris' },
+            { from: 'DAC', to: 'CXB', label: "Dhaka → Cox's Bazar" },
           ].map((corridor) => (
             <button
               key={`${corridor.from}-${corridor.to}`}
               type="button"
               onClick={() =>
                 handleSearchSubmit({
-                  ...ctxSearchParams,
+                  ...consoleParams,
                   tripType: 'round-trip',
                   origin: corridor.from,
                   destination: corridor.to,
                 })
               }
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500 hover:text-[#141517] dark:hover:text-white transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-[4px] text-xs font-medium bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] text-slate-700 dark:text-slate-300 hover:border-[#0F2942] dark:hover:border-neutral-500 hover:text-[#141517] dark:hover:text-white transition-colors cursor-pointer"
             >
               {corridor.label}
             </button>
@@ -538,7 +639,7 @@ export const FlightsPage: React.FC = () => {
                       : 'text-slate-600 dark:text-slate-300 hover:bg-[#1B365D]/5 dark:hover:bg-white/5'
                   }`}
                 >
-                  All Carriers ({flights.length})
+                  All Carriers ({routeMatchedFlights.length})
                 </button>
                 <button
                   type="button"
@@ -576,31 +677,54 @@ export const FlightsPage: React.FC = () => {
             {/* Sort & Count Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="font-serif text-2xl text-[#141413] dark:text-white">
-                  {flights[0]
-                    ? `${flights[0].origin.city} (${flights[0].origin.code}) → ${flights[0].destination.city} (${flights[0].destination.code})`
-                    : 'Available International Flights'}
+                <h2 className="font-serif text-2xl text-[#141517] dark:text-[#F4F3EF]">
+                  {hasActiveSearch
+                    ? `${searchFrom || 'Any'} → ${searchTo || 'Any'}`
+                    : 'All Available Intrega Wings Routes'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                  Showing <strong>{filteredFlights.length}</strong> of {flights.length} departures
-                  &bull; {ctxSearchParams.cabinClass} &bull; {totalPassengers} passenger
-                  {totalPassengers > 1 ? 's' : ''}
+                <p className="text-xs sm:text-sm text-[#575652] dark:text-neutral-400 mt-1 tabular-nums">
+                  <strong>
+                    {filteredFlights.length} {filteredFlights.length === 1 ? 'flight' : 'flights'} found
+                    {hasActiveSearch ? ` for ${searchFrom || 'Any'} → ${searchTo || 'Any'}` : ''}
+                  </strong>
+                  {' '}&bull;{' '}
+                  {tripType === 'round-trip'
+                    ? 'Round Trip'
+                    : tripType === 'multi-city'
+                      ? 'Multi City'
+                      : 'One Way'}
+                  {departure ? ` • Dep: ${departure}` : ''}
+                  {tripType === 'round-trip' && returnDate ? ` • Ret: ${returnDate}` : ''}
+                  {' '}&bull; {totalPassengers} passenger{totalPassengers > 1 ? 's' : ''}
+                  {' '}&bull; {cabinClass}
                 </p>
               </div>
 
-              <div className="relative flex items-center">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3 pointer-events-none" />
-                <select
-                  aria-label="Sort flights"
-                  value={sortMode}
-                  onChange={(e) => setSortMode(e.target.value as SortMode)}
-                  className="pl-8 pr-3 py-2 text-xs font-semibold rounded-xl border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] cursor-pointer"
-                >
-                  <option value="RECOMMENDED">Sort: Recommended</option>
-                  <option value="PRICE_ASC">Sort: Lowest Fare</option>
-                  <option value="DURATION_ASC">Sort: Shortest Duration</option>
-                  <option value="DEPARTURE_ASC">Sort: Earliest Departure</option>
-                </select>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {(hasActiveSearch || hasSidebarFilter) && (
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="h-9 px-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-white dark:bg-[#1C1C1A] text-xs font-medium text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] transition-colors cursor-pointer"
+                  >
+                    Clear Filters
+                  </button>
+                )}
+
+                <div className="relative flex items-center">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3 pointer-events-none" />
+                  <select
+                    aria-label="Sort flights"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                    className="h-9 pl-8 pr-3 text-xs font-semibold rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2] cursor-pointer"
+                  >
+                    <option value="RECOMMENDED">Sort: Recommended</option>
+                    <option value="PRICE_ASC">Sort: Lowest Fare</option>
+                    <option value="DURATION_ASC">Sort: Shortest Duration</option>
+                    <option value="DEPARTURE_ASC">Sort: Earliest Departure</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -609,26 +733,58 @@ export const FlightsPage: React.FC = () => {
                 {[1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="h-36 rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] animate-pulse"
+                    className="h-36 rounded-[4px] bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] animate-pulse"
                   />
                 ))}
               </div>
             ) : filteredFlights.length === 0 ? (
-              <div className="rounded-2xl bg-white dark:bg-[#1C1C1A] border border-[#E2DFD7] dark:border-[#2B2A27] p-10 text-center">
-                <p className="font-serif text-xl text-[#141413] dark:text-white">
-                  No flights match your active filter criteria.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStopsFilter('ALL');
-                    setAirlineFilter('ALL');
-                    setMaxPriceUsd(maxAvailablePriceUsd);
-                  }}
-                  className="mt-4 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-xl bg-[#1B365D] text-white dark:bg-[#F4F3EF] dark:text-[#141517] cursor-pointer"
-                >
-                  Clear All Filters
-                </button>
+              <div className="rounded-[4px] bg-[#F6F5F0] dark:bg-[#141517] border border-[#E2DFD7] dark:border-[#2B2A27] p-12 text-center space-y-4">
+                {routeMatchedFlights.length === 0 ? (
+                  <>
+                    <h3 className="font-serif text-2xl font-medium text-[#141517] dark:text-[#F4F3EF]">
+                      No flights found for {searchFrom || 'Any'} → {searchTo || 'Any'}
+                    </h3>
+                    <p className="text-sm text-[#575652] dark:text-neutral-400 max-w-md mx-auto leading-relaxed">
+                      No scheduled flights match this route right now. Try swapping airports or
+                      viewing all available routes.
+                    </p>
+                    <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        className="h-10 px-5 rounded-[4px] bg-[#141517] text-[#F6F5F0] hover:bg-[#27292D] dark:bg-[#F6F5F0] dark:text-[#141517] dark:hover:bg-white text-sm font-medium transition-colors cursor-pointer"
+                      >
+                        Clear Search / Show All Routes
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="font-serif text-xl font-medium text-[#141517] dark:text-[#F4F3EF]">
+                      No flights match your active filter criteria.
+                    </h3>
+                    <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStopsFilter('ALL');
+                          setAirlineFilter('ALL');
+                          setMaxPriceUsd(maxAvailablePriceUsd);
+                        }}
+                        className="h-10 px-5 rounded-[4px] bg-[#141517] text-[#F6F5F0] hover:bg-[#27292D] dark:bg-[#F6F5F0] dark:text-[#141517] dark:hover:bg-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                      >
+                        Reset Sidebar Filters
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        className="h-10 px-5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] text-xs font-semibold uppercase tracking-wider text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] transition-colors cursor-pointer"
+                      >
+                        Show All Routes
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             ) : (
               <div className="space-y-4">

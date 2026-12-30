@@ -163,6 +163,28 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
   const paxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setTripType(initialParams.tripType);
+    setOrigin(initialParams.origin.trim().toUpperCase());
+    setDestination(initialParams.destination.trim().toUpperCase());
+    setDepartureDate(initialParams.departureDate);
+    if (initialParams.returnDate) {
+      setReturnDate(initialParams.returnDate);
+    }
+    setPassengers(initialParams.passengers);
+    setCabinClass(initialParams.cabinClass);
+  }, [
+    initialParams.tripType,
+    initialParams.origin,
+    initialParams.destination,
+    initialParams.departureDate,
+    initialParams.returnDate,
+    initialParams.cabinClass,
+    initialParams.passengers.adults,
+    initialParams.passengers.children,
+    initialParams.passengers.infants,
+  ]);
+
+  useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (paxRef.current && !paxRef.current.contains(e.target as Node)) {
         setPaxOpen(false);

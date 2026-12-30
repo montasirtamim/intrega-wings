@@ -87,37 +87,20 @@ const CABIN_AMENITIES: Record<CabinClass, string[]> = {
   'First Class': ['Private Enclosed Suite', 'Dedicated In-Flight Sommelier', 'Chauffeur Airport Transfer', 'Unlimited Wi-Fi'],
 };
 
-function hashRoute(origin: string, destination: string): number {
-  const str = `${origin}-${destination}`;
-  let h = 0;
-  for (let i = 0; i < str.length; i++) {
-    h = (h * 31 + str.charCodeAt(i)) % 997;
-  }
-  return h;
-}
-
 export function getAllIntregaFleetRoutes(): IntregaFleetRouteConfig[] {
   return [...INTREGA_WINGS_SCHEDULE];
 }
 
-export function getIntregaWingsInjectedFlights(
-  originCode: string,
-  destinationCode: string,
-  departureDate: string,
-  cabinClass: CabinClass
+export function getAllScheduledFlights(
+  cabinClass: CabinClass,
+  departureDate: string
 ): Flight[] {
-  const origin = getAirportByCode(originCode);
-  const destination = getAirportByCode(destinationCode);
   const multiplier = CABIN_MULTIPLIER[cabinClass];
-
-  const allRoutes = getAllIntregaFleetRoutes();
-  const exactMatches = allRoutes.filter(
-    (r) => r.originCode === origin.code && r.destinationCode === destination.code
-  );
-
-  if (exactMatches.length > 0) {
-    return exactMatches.map((route, idx) => ({
-      id: `iw-direct-${route.flightNumber}-${departureDate}-${idx}`,
+  return getAllIntregaFleetRoutes().map((route, idx) => {
+    const origin = getAirportByCode(route.originCode.trim().toUpperCase());
+    const destination = getAirportByCode(route.destinationCode.trim().toUpperCase());
+    return {
+      id: `iw-direct-${route.flightNumber}-${origin.code}-${destination.code}-${idx}`,
       source: 'INTREGA_FLEET',
       isOfficialIntrega: true,
       airline: 'Intrega Wings',
@@ -141,92 +124,58 @@ export function getIntregaWingsInjectedFlights(
       refundable: true,
       terminalDep: route.terminalDep,
       terminalArr: route.terminalArr,
-    }));
+    };
+  });
+}
+
+export function getIntregaWingsInjectedFlights(
+  originCode: string,
+  destinationCode: string,
+  departureDate: string,
+  cabinClass: CabinClass
+): Flight[] {
+  const normalizedFrom = originCode.trim().toUpperCase();
+  const normalizedTo = destinationCode.trim().toUpperCase();
+  const origin = getAirportByCode(normalizedFrom);
+  const destination = getAirportByCode(normalizedTo);
+  const multiplier = CABIN_MULTIPLIER[cabinClass];
+
+  const allRoutes = getAllIntregaFleetRoutes();
+  const exactMatches = allRoutes.filter(
+    (r) =>
+      r.originCode.trim().toUpperCase() === normalizedFrom &&
+      r.destinationCode.trim().toUpperCase() === normalizedTo
+  );
+
+  // Strict matching: return [] if no scheduled route matches (no synthetic fallback).
+  if (exactMatches.length === 0) {
+    return [];
   }
 
-  // Synthesize two official Intrega Wings departures for any domestic or global corridor
-  const seed = hashRoute(origin.code, destination.code);
-  const isDomesticBD = origin.country === 'Bangladesh' && destination.country === 'Bangladesh';
-  const sameRegion = origin.region === destination.region;
-
-  const baseDuration = isDomesticBD
-    ? 45 + (seed % 20)
-    : sameRegion
-      ? 175 + (seed % 140)
-      : 410 + (seed % 320);
-
-  const basePrice = isDomesticBD
-    ? 58 + (seed % 22)
-    : sameRegion
-      ? 310 + (seed % 180)
-      : 560 + (seed % 340);
-
-  const depHour1 = 8 + (seed % 4);
-  const depMin1 = (seed % 4) * 15;
-  const arrTotal1 = depHour1 * 60 + depMin1 + baseDuration;
-  const arrHour1 = Math.floor(arrTotal1 / 60) % 24;
-  const arrMin1 = arrTotal1 % 60;
-
-  const depHour2 = 18 + (seed % 4);
-  const depMin2 = ((seed + 2) % 4) * 15;
-  const dur2 = baseDuration + (isDomesticBD ? 5 : 25);
-  const arrTotal2 = depHour2 * 60 + depMin2 + dur2;
-  const arrHour2 = Math.floor(arrTotal2 / 60) % 24;
-  const arrMin2 = arrTotal2 % 60;
-
-  const fmt = (h: number, m: number) =>
-    `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
-
-  return [
-    {
-      id: `iw-flagship-1-${origin.code}-${destination.code}-${departureDate}`,
-      source: 'INTREGA_FLEET',
-      isOfficialIntrega: true,
-      airline: 'Intrega Wings',
-      airlineCode: 'IW',
-      flightNumber: `IW-${110 + (seed % 780)}`,
-      aircraft: isDomesticBD ? 'Airbus A220-300' : 'Airbus A350-1000',
-      origin,
-      destination,
-      departureDate,
-      departureTime: fmt(depHour1, depMin1),
-      arrivalTime: fmt(arrHour1, arrMin1),
-      nextDayArrival: arrTotal1 >= 1440,
-      durationMinutes: baseDuration,
-      stops: 0,
-      cabinClass,
-      priceUsd: Math.round(basePrice * multiplier),
-      seatsAvailable: 7,
-      baggageAllowance: CABIN_BAGGAGE[cabinClass],
-      amenities: CABIN_AMENITIES[cabinClass],
-      refundable: true,
-      terminalDep: isDomesticBD ? 'Domestic Terminal' : 'Terminal 1',
-      terminalArr: isDomesticBD ? 'Main Terminal' : 'Terminal 3',
-    },
-    {
-      id: `iw-flagship-2-${origin.code}-${destination.code}-${departureDate}`,
-      source: 'INTREGA_FLEET',
-      isOfficialIntrega: true,
-      airline: 'Intrega Wings',
-      airlineCode: 'IW',
-      flightNumber: `IW-${220 + (seed % 650)}`,
-      aircraft: isDomesticBD ? 'ATR 72-600 Executive' : 'Boeing 787-9 Dreamliner',
-      origin,
-      destination,
-      departureDate,
-      departureTime: fmt(depHour2, depMin2),
-      arrivalTime: fmt(arrHour2, arrMin2),
-      nextDayArrival: arrTotal2 >= 1440,
-      durationMinutes: dur2,
-      stops: 0,
-      cabinClass,
-      priceUsd: Math.round(Math.max(48, basePrice - (isDomesticBD ? 6 : 35)) * multiplier),
-      seatsAvailable: 11,
-      baggageAllowance: CABIN_BAGGAGE[cabinClass],
-      amenities: CABIN_AMENITIES[cabinClass],
-      refundable: true,
-      terminalDep: isDomesticBD ? 'Domestic Terminal' : 'Terminal 1',
-      terminalArr: isDomesticBD ? 'Main Terminal' : 'Terminal 2',
-    },
-  ];
+  return exactMatches.map((route, idx) => ({
+    id: `iw-direct-${route.flightNumber}-${departureDate}-${idx}`,
+    source: 'INTREGA_FLEET',
+    isOfficialIntrega: true,
+    airline: 'Intrega Wings',
+    airlineCode: 'IW',
+    flightNumber: route.flightNumber,
+    aircraft: route.aircraft,
+    origin,
+    destination,
+    departureDate,
+    departureTime: route.departureTime,
+    arrivalTime: route.arrivalTime,
+    nextDayArrival: route.nextDayArrival,
+    durationMinutes: route.durationMinutes,
+    stops: route.stops,
+    stopoverCity: route.stopoverCity,
+    cabinClass,
+    priceUsd: Math.round(route.baseEconomyUsd * multiplier),
+    seatsAvailable: 6 + ((idx * 3 + 4) % 9),
+    baggageAllowance: CABIN_BAGGAGE[cabinClass],
+    amenities: CABIN_AMENITIES[cabinClass],
+    refundable: true,
+    terminalDep: route.terminalDep,
+    terminalArr: route.terminalArr,
+  }));
 }
