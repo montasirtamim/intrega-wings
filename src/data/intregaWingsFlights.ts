@@ -95,7 +95,9 @@ export function getAllScheduledFlights(
   cabinClass: CabinClass,
   departureDate: string
 ): Flight[] {
-  const multiplier = CABIN_MULTIPLIER[cabinClass];
+  const safeCabin: CabinClass =
+    cabinClass in CABIN_MULTIPLIER ? cabinClass : 'Economy';
+  const multiplier = CABIN_MULTIPLIER[safeCabin];
   return getAllIntregaFleetRoutes().map((route, idx) => {
     const origin = getAirportByCode(route.originCode.trim().toUpperCase());
     const destination = getAirportByCode(route.destinationCode.trim().toUpperCase());
@@ -116,11 +118,11 @@ export function getAllScheduledFlights(
       durationMinutes: route.durationMinutes,
       stops: route.stops,
       stopoverCity: route.stopoverCity,
-      cabinClass,
+      cabinClass: safeCabin,
       priceUsd: Math.round(route.baseEconomyUsd * multiplier),
       seatsAvailable: 6 + ((idx * 3 + 4) % 9),
-      baggageAllowance: CABIN_BAGGAGE[cabinClass],
-      amenities: CABIN_AMENITIES[cabinClass],
+      baggageAllowance: CABIN_BAGGAGE[safeCabin],
+      amenities: CABIN_AMENITIES[safeCabin],
       refundable: true,
       terminalDep: route.terminalDep,
       terminalArr: route.terminalArr,

@@ -168,7 +168,11 @@ export const FlightsPage: React.FC = () => {
     const tripType = (urlParams.get('tripType') ||
       urlParams.get('trip') ||
       (returnDate ? 'round-trip' : ctxSearchParams.tripType)) as TripType;
-    const cabinClass = (urlParams.get('cabin') || ctxSearchParams.cabinClass) as CabinClass;
+    const rawCabin = urlParams.get('cabin') || ctxSearchParams.cabinClass;
+    const cabinClass: CabinClass =
+      rawCabin === 'Economy' || rawCabin === 'Business' || rawCabin === 'First Class'
+        ? rawCabin
+        : 'Economy';
 
     const paxParam = urlParams.get('passengers');
     let totalPassengers = 1;

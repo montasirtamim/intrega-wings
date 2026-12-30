@@ -423,17 +423,35 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setTravelerOpen(false);
 
     if (activeTab === 'flight') {
+      const safeOrigin = (origin || 'DAC').trim().toUpperCase();
+      const safeDestination = (destination || 'DXB').trim().toUpperCase();
+      const safeDeparture = departureDate || new Date().toISOString().slice(0, 10);
+      const safeReturn =
+        tripType === 'round-trip' && returnDate ? returnDate : undefined;
+      const safeCabin: CabinClass =
+        cabinClass === 'Economy' ||
+        cabinClass === 'Business' ||
+        cabinClass === 'First Class'
+          ? cabinClass
+          : 'Economy';
+      const safePassengers = {
+        adults: Math.max(1, Number(passengers?.adults) || 1),
+        children: Math.max(0, Number(passengers?.children) || 0),
+        infants: Math.max(0, Number(passengers?.infants) || 0),
+      };
+
       onFlightSearch({
-        tripType,
-        origin,
-        destination,
-        departureDate,
-        returnDate: tripType === 'round-trip' ? returnDate : undefined,
+        tripType: tripType || 'round-trip',
+        origin: safeOrigin,
+        destination: safeDestination,
+        departureDate: safeDeparture,
+        returnDate: safeReturn,
         multiCityLegs: tripType === 'multi-city' ? multiCityLegs : undefined,
-        passengers,
-        cabinClass,
+        passengers: safePassengers,
+        cabinClass: safeCabin,
       });
       return;
     }
@@ -804,7 +822,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                 </p>
                                 <div className="grid grid-cols-2 gap-1.5">
                                   {(
-                                    ['Economy', 'Premium Economy', 'Business', 'First Class'] as CabinClass[]
+                                    ['Economy', 'Business', 'First Class'] as CabinClass[]
                                   ).map((cls) => (
                                     <button
                                       key={cls}
@@ -1257,12 +1275,12 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 
             {/* Overlapping Primary Search CTA Button */}
             <button
+              id="hero-search-submit"
               type="submit"
-              disabled={isSearching && activeTab === 'flight'}
-              className="-mb-5 absolute left-1/2 -translate-x-1/2 bottom-0 z-20 bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] rounded-[4px] h-11 px-10 font-medium text-sm tracking-[-0.01em] active:scale-[0.98] transition-colors duration-150 cursor-pointer inline-flex items-center gap-2 shadow-sm disabled:opacity-60"
+              className="-mb-5 absolute left-1/2 -translate-x-1/2 bottom-0 z-30 bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] rounded-[4px] h-11 px-10 font-medium text-sm tracking-[-0.01em] active:scale-[0.98] transition-colors duration-150 cursor-pointer inline-flex items-center gap-2 shadow-sm"
             >
               <Search className="w-4 h-4" />
-              <span>{isSearching && activeTab === 'flight' ? 'Searching...' : 'Search'}</span>
+              <span>{isSearching && activeTab === 'flight' ? 'Search flights' : 'Search'}</span>
             </button>
           </form>
         </div>

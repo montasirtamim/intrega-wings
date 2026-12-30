@@ -231,15 +231,20 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setPaxOpen(false);
     onSearch({
-      tripType,
-      origin,
-      destination,
-      departureDate,
-      returnDate: tripType === 'round-trip' ? returnDate : undefined,
+      tripType: tripType || 'round-trip',
+      origin: (origin || 'DAC').trim().toUpperCase(),
+      destination: (destination || 'DXB').trim().toUpperCase(),
+      departureDate: departureDate || new Date().toISOString().slice(0, 10),
+      returnDate: tripType === 'round-trip' && returnDate ? returnDate : undefined,
       multiCityLegs: tripType === 'multi-city' ? multiCityLegs : undefined,
-      passengers,
-      cabinClass,
+      passengers: {
+        adults: Math.max(1, Number(passengers?.adults) || 1),
+        children: Math.max(0, Number(passengers?.children) || 0),
+        infants: Math.max(0, Number(passengers?.infants) || 0),
+      },
+      cabinClass: cabinClass || 'Economy',
     });
   };
 
@@ -582,7 +587,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                 id="search-flights-submit"
                 type="submit"
                 disabled={isSearching}
-                className="w-full h-11 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] border border-[#141517] dark:border-[#F4F3EF] font-medium text-sm tracking-[-0.01em] flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-60"
+                className="relative z-10 w-full h-11 px-5 rounded-[4px] bg-[#141517] hover:bg-[#27292D] text-white hover:text-white dark:bg-[#F4F3EF] dark:hover:bg-white dark:text-[#141517] dark:hover:text-[#141517] border border-[#141517] dark:border-[#F4F3EF] font-medium text-sm tracking-[-0.01em] flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer disabled:opacity-60"
               >
                 <PlaneTakeoff className="w-4 h-4" />
                 <span>{isSearching ? 'Searching flights...' : 'Search flights'}</span>
