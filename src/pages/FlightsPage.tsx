@@ -245,9 +245,11 @@ export const FlightsPage: React.FC = () => {
     [cabinClass, departure]
   );
 
-  // Case A: active search -> strict normalized IATA origin/destination match (ZERO fallback)
-  // Case C: no search params -> display all scheduled Intrega Wings flights
-  const routeMatchedFlights = useMemo(() => {
+  const isRoundTripSearch =
+    hasActiveSearch && tripType === 'round-trip' && Boolean(searchFrom && searchTo);
+
+  // Strict Outbound matching (normalized IATA codes, ZERO date exclusion, ZERO fallback)
+  const outboundMatchedFlights = useMemo(() => {
     if (!hasActiveSearch) {
       return allScheduledFlights;
     }
@@ -260,6 +262,25 @@ export const FlightsPage: React.FC = () => {
       return true;
     });
   }, [allScheduledFlights, hasActiveSearch, searchFrom, searchTo]);
+
+  // Strict Return matching (only when tripType === 'round-trip' and both origin & destination set)
+  const returnMatchedFlights = useMemo(() => {
+    if (!isRoundTripSearch) return [];
+
+    return allScheduledFlights.filter((flight) => {
+      const flightFrom = flight.origin.code.trim().toUpperCase();
+      const flightTo = flight.destination.code.trim().toUpperCase();
+      return flightFrom === searchTo && flightTo === searchFrom;
+    });
+  }, [allScheduledFlights, isRoundTripSearch, searchFrom, searchTo]);
+
+  const routeMatchedFlights = useMemo(
+    () =>
+      isRoundTripSearch
+        ? [...outboundMatchedFlights, ...returnMatchedFlights]
+        : outboundMatchedFlights,
+    [isRoundTripSearch, outboundMatchedFlights, returnMatchedFlights]
+  );
 
   const maxAvailablePriceUsd = useMemo(() => {
     if (routeMatchedFlights.length === 0) return 5000;
@@ -319,30 +340,48 @@ export const FlightsPage: React.FC = () => {
     return names.sort((a, b) => (a === 'Intrega Wings' ? -1 : b === 'Intrega Wings' ? 1 : a.localeCompare(b)));
   }, [routeMatchedFlights]);
 
-  const filteredFlights = useMemo(() => {
-    let list = routeMatchedFlights.filter((f) => f.priceUsd <= maxPriceUsd);
+  const applySidebarFilters = useMemo(
+    () => (source: Flight[]) => {
+      let list = source.filter((f) => f.priceUsd <= maxPriceUsd);
 
-    if (stopsFilter === 'NON_STOP') {
-      list = list.filter((f) => f.stops === 0);
-    } else if (stopsFilter === 'ONE_STOP') {
-      list = list.filter((f) => f.stops >= 1);
-    }
+      if (stopsFilter === 'NON_STOP') {
+        list = list.filter((f) => f.stops === 0);
+      } else if (stopsFilter === 'ONE_STOP') {
+        list = list.filter((f) => f.stops >= 1);
+      }
 
-    if (airlineFilter === 'INTREGA_ONLY') {
-      list = list.filter((f) => f.isOfficialIntrega);
-    } else if (airlineFilter !== 'ALL') {
-      list = list.filter((f) => f.airline === airlineFilter);
-    }
+      if (airlineFilter === 'INTREGA_ONLY') {
+        list = list.filter((f) => f.isOfficialIntrega);
+      } else if (airlineFilter !== 'ALL') {
+        list = list.filter((f) => f.airline === airlineFilter);
+      }
 
-    if (sortMode === 'PRICE_ASC') {
-      list.sort((a, b) => a.priceUsd - b.priceUsd);
-    } else if (sortMode === 'DURATION_ASC') {
-      list.sort((a, b) => a.durationMinutes - b.durationMinutes);
-    } else if (sortMode === 'DEPARTURE_ASC') {
-      list.sort((a, b) => a.departureTime.localeCompare(b.departureTime));
-    }
-    return list;
-  }, [routeMatchedFlights, maxPriceUsd, stopsFilter, airlineFilter, sortMode]);
+      if (sortMode === 'PRICE_ASC') {
+        list.sort((a, b) => a.priceUsd - b.priceUsd);
+      } else if (sortMode === 'DURATION_ASC') {
+        list.sort((a, b) => a.durationMinutes - b.durationMinutes);
+      } else if (sortMode === 'DEPARTURE_ASC') {
+        list.sort((a, b) => a.departureTime.localeCompare(b.departureTime));
+      }
+      return list;
+    },
+    [maxPriceUsd, stopsFilter, airlineFilter, sortMode]
+  );
+
+  const outboundFlights = useMemo(
+    () => applySidebarFilters(outboundMatchedFlights),
+    [applySidebarFilters, outboundMatchedFlights]
+  );
+
+  const returnFlights = useMemo(
+    () => applySidebarFilters(returnMatchedFlights),
+    [applySidebarFilters, returnMatchedFlights]
+  );
+
+  const filteredFlights = useMemo(
+    () => (isRoundTripSearch ? [...outboundFlights, ...returnFlights] : outboundFlights),
+    [isRoundTripSearch, outboundFlights, returnFlights]
+  );
 
   const hasSidebarFilter =
     stopsFilter !== 'ALL' || airlineFilter !== 'ALL' || maxPriceUsd < maxAvailablePriceUsd;
@@ -483,7 +522,8 @@ export const FlightsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Featured Official Intrega Wings Routes */}
+      {/* Featured Official Intrega Wings Routes (hidden during active search for strict route isolation) */}
+      {!hasActiveSearch && (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -549,6 +589,7 @@ export const FlightsPage: React.FC = () => {
           ))}
         </div>
       </section>
+      )}
 
       {/* Main Results + Sidebar Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -683,13 +724,15 @@ export const FlightsPage: React.FC = () => {
               <div>
                 <h2 className="font-serif text-2xl text-[#141517] dark:text-[#F4F3EF]">
                   {hasActiveSearch
-                    ? `${searchFrom || 'Any'} → ${searchTo || 'Any'}`
+                    ? `${searchFrom || 'Any'} ${isRoundTripSearch ? '↔' : '→'} ${searchTo || 'Any'}`
                     : 'All Available Intrega Wings Routes'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#575652] dark:text-neutral-400 mt-1 tabular-nums">
                   <strong>
                     {filteredFlights.length} {filteredFlights.length === 1 ? 'flight' : 'flights'} found
-                    {hasActiveSearch ? ` for ${searchFrom || 'Any'} → ${searchTo || 'Any'}` : ''}
+                    {hasActiveSearch
+                      ? ` for ${searchFrom || 'Any'} ${isRoundTripSearch ? '↔' : '→'} ${searchTo || 'Any'}`
+                      : ''}
                   </strong>
                   {' '}&bull;{' '}
                   {tripType === 'round-trip'
@@ -791,8 +834,8 @@ export const FlightsPage: React.FC = () => {
                 )}
               </div>
             ) : (
-              <div className="space-y-4">
-                {filteredFlights.map((flight, index) => {
+              (() => {
+                const renderFlightCard = (flight: Flight, index: number) => {
                   const isExpanded = expandedId === flight.id;
                   const totalFareUsd = flight.priceUsd * totalPassengers;
 
@@ -976,8 +1019,62 @@ export const FlightsPage: React.FC = () => {
                       </div>
                     </motion.article>
                   );
-                })}
-              </div>
+                };
+
+                if (isRoundTripSearch) {
+                  return (
+                    <div className="space-y-8">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+                          <h3 className="font-serif text-xl font-medium text-[#141517] dark:text-[#F4F3EF]">
+                            Outbound: {searchFrom} &rarr; {searchTo}
+                          </h3>
+                          <span className="text-xs font-medium text-[#575652] dark:text-neutral-400 tabular-nums">
+                            {outboundFlights.length} {outboundFlights.length === 1 ? 'flight' : 'flights'}
+                            {departure ? ` · ${departure}` : ''}
+                          </span>
+                        </div>
+                        {outboundFlights.length === 0 ? (
+                          <div className="rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141517] p-6 text-center text-sm text-[#575652] dark:text-neutral-400">
+                            0 outbound flights found for {searchFrom} &rarr; {searchTo}.
+                          </div>
+                        ) : (
+                          <div className="space-y-4">
+                            {outboundFlights.map((flight, index) => renderFlightCard(flight, index))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
+                          <h3 className="font-serif text-xl font-medium text-[#141517] dark:text-[#F4F3EF]">
+                            Return: {searchTo} &rarr; {searchFrom}
+                          </h3>
+                          <span className="text-xs font-medium text-[#575652] dark:text-neutral-400 tabular-nums">
+                            {returnFlights.length} {returnFlights.length === 1 ? 'flight' : 'flights'}
+                            {returnDate ? ` · ${returnDate}` : ''}
+                          </span>
+                        </div>
+                        {returnFlights.length === 0 ? (
+                          <div className="rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141517] p-6 text-center text-sm text-[#575652] dark:text-neutral-400">
+                            0 return flights found for {searchTo} &rarr; {searchFrom}.
+                          </div>
+                        ) : (
+                          <div className="space-y-4">
+                            {returnFlights.map((flight, index) => renderFlightCard(flight, index))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="space-y-4">
+                    {outboundFlights.map((flight, index) => renderFlightCard(flight, index))}
+                  </div>
+                );
+              })()
             )}
           </div>
         </div>

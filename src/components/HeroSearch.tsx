@@ -3,7 +3,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowLeftRight,
+  ArrowRight,
   ArrowUpRight,
+  BedDouble,
   Building2,
   Calendar,
   Check,
@@ -18,10 +20,12 @@ import {
   Search,
   ShieldCheck,
   Trash2,
+  Users,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getAirportByCode, searchAirports } from '../data/airports';
+import { HOTEL_FALLBACK_IMAGE, searchHotels } from '../data/hotels';
 import type { CabinClass, FlightSearchParams, MultiCityLeg, TripType } from '../types';
 import { formatPrice } from '../utils/currency';
 
@@ -53,54 +57,6 @@ const HOTEL_DESTINATIONS = [
   { city: 'London', country: 'United Kingdom', subtitle: 'Mayfair, Kensington & Canary Wharf' },
   { city: 'Tokyo', country: 'Japan', subtitle: 'Marunouchi, Ginza & Shinjuku' },
 ];
-
-const CURATED_HOTELS: Record<
-  string,
-  Array<{
-    name: string;
-    district: string;
-    rating: string;
-    nightlyUsd: number;
-    board: string;
-    officialUrl: string;
-  }>
-> = {
-  "Cox's Bazar": [
-    { name: 'Sayeman Beach Resort', district: 'Marine Drive · Sea View', rating: '5-Star Coastal', nightlyUsd: 118, board: 'Breakfast included', officialUrl: 'https://www.sayemanresort.com/' },
-    { name: 'Sea Pearl Beach Resort & Spa', district: 'Inani Beach · Private Bay', rating: '5-Star Resort', nightlyUsd: 135, board: 'Half-board option', officialUrl: 'https://www.seapearlbd.com/' },
-    { name: 'Ocean Paradise Hotel', district: 'Kolatoli · Beach Access', rating: '4-Star Superior', nightlyUsd: 86, board: 'Breakfast included', officialUrl: 'https://www.oceanparadisehotel.com/' },
-  ],
-  Dubai: [
-    { name: 'Address Downtown', district: 'Downtown Dubai · Burj View', rating: '5-Star Flagship', nightlyUsd: 385, board: 'Breakfast included', officialUrl: 'https://www.addresshotels.com/en/hotels/address-downtown/' },
-    { name: 'Jumeirah Emirates Towers', district: 'DIFC · Business Corridor', rating: '5-Star Business', nightlyUsd: 295, board: 'Lounge access', officialUrl: 'https://www.jumeirah.com/en/stay/dubai/jumeirah-emirates-towers' },
-    { name: 'Palace Downtown', district: 'Old Town Island · Waterfront', rating: '5-Star Heritage', nightlyUsd: 340, board: 'Breakfast included', officialUrl: 'https://www.addresshotels.com/en/hotels/palace-downtown/' },
-  ],
-  Singapore: [
-    { name: 'The Fullerton Hotel Singapore', district: 'Marina Bay · Heritage', rating: '5-Star Landmark', nightlyUsd: 360, board: 'Breakfast included', officialUrl: 'https://www.fullertonhotels.com/fullerton-hotel-singapore' },
-    { name: 'PARKROYAL COLLECTION Marina Bay', district: 'Marina Centre', rating: '5-Star Design', nightlyUsd: 275, board: 'Breakfast included', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pr-collection-marina-bay.html' },
-    { name: 'Pan Pacific Orchard', district: 'Orchard Road', rating: '5-Star Urban', nightlyUsd: 290, board: 'Room + Lounge', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pp-orchard-singapore.html' },
-  ],
-  Dhaka: [
-    { name: 'The Westin Dhaka', district: 'Gulshan-2 · Diplomatic Zone', rating: '5-Star Business', nightlyUsd: 210, board: 'Breakfast included', officialUrl: 'https://www.marriott.com/en-us/hotels/dacwi-the-westin-dhaka/overview/' },
-    { name: 'InterContinental Dhaka', district: 'Minto Road · Central', rating: '5-Star Heritage', nightlyUsd: 195, board: 'Breakfast included', officialUrl: 'https://www.ihg.com/intercontinental/hotels/us/en/dhaka/dachb/hoteldetail' },
-    { name: 'Renaissance Dhaka Gulshan', district: 'Gulshan Avenue', rating: '5-Star Executive', nightlyUsd: 185, board: 'Airport transfer', officialUrl: 'https://www.marriott.com/en-us/hotels/dacbr-renaissance-dhaka-gulshan-hotel/overview/' },
-  ],
-  Bangkok: [
-    { name: 'The Peninsula Bangkok', district: 'Chao Phraya Riverside', rating: '5-Star Luxury', nightlyUsd: 285, board: 'Breakfast included', officialUrl: 'https://www.peninsula.com/en/bangkok/5-star-luxury-hotel-riverside' },
-    { name: 'Park Hyatt Bangkok', district: 'Central Embassy · Ploenchit', rating: '5-Star Modern', nightlyUsd: 310, board: 'Breakfast included', officialUrl: 'https://www.hyatt.com/park-hyatt/en-US/bkkph-park-hyatt-bangkok' },
-    { name: 'Kimpton Maa-Lai Bangkok', district: 'Langsuan · Lumphini', rating: '5-Star Boutique', nightlyUsd: 240, board: 'Breakfast included', officialUrl: 'https://www.kimptonmaalaibangkok.com/' },
-  ],
-  London: [
-    { name: 'The Langham, London', district: 'Regent Street · West End', rating: '5-Star Heritage', nightlyUsd: 460, board: 'Breakfast included', officialUrl: 'https://www.langhamhotels.com/en/the-langham/london/' },
-    { name: 'Pan Pacific London', district: 'Bishopsgate · City', rating: '5-Star Business', nightlyUsd: 390, board: 'Wellness access', officialUrl: 'https://www.panpacific.com/en/hotels-and-resorts/pp-london.html' },
-    { name: 'The Marylebone Hotel', district: 'Marylebone Village', rating: '5-Star Boutique', nightlyUsd: 345, board: 'Breakfast included', officialUrl: 'https://www.doylecollection.com/hotels/the-marylebone-hotel' },
-  ],
-  Tokyo: [
-    { name: 'Palace Hotel Tokyo', district: 'Marunouchi · Imperial Moat', rating: '5-Star Flagship', nightlyUsd: 520, board: 'Breakfast included', officialUrl: 'https://en.palacehoteltokyo.com/' },
-    { name: 'The Capitol Hotel Tokyu', district: 'Nagatacho · Central', rating: '5-Star Architectural', nightlyUsd: 410, board: 'Breakfast included', officialUrl: 'https://www.tokyuhotels.co.jp/capitol-h/' },
-    { name: 'Andaz Tokyo Toranomon Hills', district: 'Minato · Skyline', rating: '5-Star Contemporary', nightlyUsd: 455, board: 'Lounge access', officialUrl: 'https://www.hyatt.com/andaz/en-US/tyoaz-andaz-tokyo-toranomon-hills' },
-  ],
-};
 
 const TOUR_DESTINATIONS = [
   { name: 'Sajek', division: 'Rangamati · Hills & Peaks', category: 'Hills & Peaks' },
@@ -362,6 +318,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   const [hotelGuests, setHotelGuests] = useState(2);
   const [hotelGuestOpen, setHotelGuestOpen] = useState(false);
   const [hotelResultsOpen, setHotelResultsOpen] = useState(false);
+  const [expandedHotelId, setExpandedHotelId] = useState<string | null>(null);
   const hotelGuestRef = useRef<HTMLDivElement>(null);
 
   // Tour state
@@ -510,7 +467,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   const selectedVisaInfo =
     VISA_COUNTRIES.find((v) => v.country === visaCountry) || VISA_COUNTRIES[0];
   const hotelNights = nightsBetween(hotelCheckIn, hotelCheckOut);
-  const activeHotels = CURATED_HOTELS[hotelCity] || CURATED_HOTELS["Cox's Bazar"];
+  const activeHotels = searchHotels(hotelCity);
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -1298,18 +1255,21 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4"
           >
             {hotelResultsOpen && (
-              <div className="rounded-[8px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6">
+              <div className="rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-6 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2DFD7] dark:border-[#2B2A27]">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F2942] dark:text-[#8FA8C2]">
-                      Intrega Wings Partner Stays &middot; {hotelCity}
+                      Intrega Wings Partner Stays &middot; {hotelCity || 'All Destinations'}
                     </p>
                     <h3 className="font-serif text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1 tabular-nums">
-                      {checkInDisplay.main} – {checkOutDisplay.main} &middot; {hotelNights}{' '}
-                      {hotelNights === 1 ? 'Night' : 'Nights'} &middot; {hotelRooms}{' '}
-                      {hotelRooms === 1 ? 'Room' : 'Rooms'}, {hotelGuests}{' '}
-                      {hotelGuests === 1 ? 'Guest' : 'Guests'}
+                      {activeHotels.length} {activeHotels.length === 1 ? 'hotel' : 'hotels'} found &middot;{' '}
+                      {checkInDisplay.main} – {checkOutDisplay.main} ({hotelNights}{' '}
+                      {hotelNights === 1 ? 'Night' : 'Nights'})
                     </h3>
+                    <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 tabular-nums">
+                      {hotelRooms} {hotelRooms === 1 ? 'Room' : 'Rooms'} &middot; {hotelGuests}{' '}
+                      {hotelGuests === 1 ? 'Guest' : 'Guests'}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -1321,49 +1281,205 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
-                  {activeHotels.map((hotel) => {
-                    const totalUsd = hotel.nightlyUsd * hotelNights * hotelRooms;
-                    return (
-                      <div
-                        key={hotel.name}
-                        className="p-5 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/50 dark:bg-[#161615] flex flex-col justify-between"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2]">
-                            <span>{hotel.rating}</span>
-                            <span>{hotel.board}</span>
-                          </div>
-                          <h4 className="font-serif text-lg font-medium text-[#141517] dark:text-[#F4F3EF] mt-2">
-                            {hotel.name}
-                          </h4>
-                          <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 shrink-0" /> {hotel.district}
-                          </p>
-                        </div>
+                {activeHotels.length === 0 ? (
+                  <div className="py-12 text-center space-y-2">
+                    <p className="font-serif text-xl text-[#141517] dark:text-[#F4F3EF]">
+                      0 hotels found for &ldquo;{hotelCity}&rdquo;
+                    </p>
+                    <p className="text-xs text-[#575652] dark:text-neutral-400">
+                      No partner stays match this destination right now. Try searching Cox&apos;s Bazar, Dubai, Singapore, Dhaka, Bangkok, London, or Tokyo.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-5 mt-6">
+                    {activeHotels.map((hotel) => {
+                      const startingPriceBdt = Math.min(
+                        ...hotel.rooms.map((r) => r.pricePerNight)
+                      );
+                      const isExpanded = expandedHotelId === hotel.id;
 
-                        <div className="mt-5 pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex items-end justify-between gap-2">
-                          <div>
-                            <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
-                              Total ({hotelNights}N)
-                            </p>
-                            <p className="font-display text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums">
-                              {formatPrice(totalUsd, currency)}
-                            </p>
+                      return (
+                        <article
+                          key={hotel.id}
+                          className="rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/45 dark:bg-[#161615] overflow-hidden"
+                        >
+                          <div className="grid grid-cols-1 md:grid-cols-12 gap-0">
+                            {/* Cover Photo */}
+                            <div className="md:col-span-4 relative bg-[#EAE8E1] dark:bg-[#141517] overflow-hidden">
+                              <img
+                                src={hotel.coverImage}
+                                alt={hotel.name}
+                                loading="lazy"
+                                decoding="async"
+                                onError={(e) => {
+                                  const img = e.currentTarget;
+                                  if (img.src !== HOTEL_FALLBACK_IMAGE) {
+                                    img.src = HOTEL_FALLBACK_IMAGE;
+                                  }
+                                }}
+                                className="w-full h-full aspect-[16/10] md:aspect-auto object-cover"
+                              />
+                              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#141517]/85 text-[#F6F5F0] text-[10px] font-semibold uppercase tracking-wider">
+                                {hotel.starCount}-Star
+                              </span>
+                            </div>
+
+                            {/* Hotel Info & Actions */}
+                            <div className="md:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                              <div>
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#0F2942] dark:text-[#8FA8C2]">
+                                  <span>{hotel.rating}</span>
+                                  <span>{hotel.board}</span>
+                                </div>
+                                <h4 className="font-serif text-xl sm:text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1.5">
+                                  {hotel.name}
+                                </h4>
+                                <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 flex items-center gap-1.5">
+                                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                                  <span>
+                                    {hotel.city}, {hotel.country} &middot; {hotel.district}
+                                  </span>
+                                </p>
+                              </div>
+
+                              <div className="pt-4 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex flex-wrap items-end justify-between gap-4">
+                                <div>
+                                  <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                                    Starting from
+                                  </p>
+                                  <p className="font-display text-xl font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums">
+                                    BDT {startingPriceBdt.toLocaleString()}{' '}
+                                    <span className="text-xs font-normal text-[#575652] dark:text-neutral-400">
+                                      / night
+                                    </span>
+                                  </p>
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setExpandedHotelId(isExpanded ? null : hotel.id)
+                                    }
+                                    className="group h-9 px-4 rounded-[4px] border border-[#141517]/25 dark:border-white/25 bg-white dark:bg-[#1C1C1A] text-[#141517] dark:text-[#F4F3EF] hover:bg-[#EAE8E1] dark:hover:bg-[#272724] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                  >
+                                    <span>{isExpanded ? 'Hide Rooms' : 'View Rooms & Prices'}</span>
+                                    <ArrowRight
+                                      className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                        isExpanded ? 'rotate-90' : 'group-hover:translate-x-0.5'
+                                      }`}
+                                    />
+                                  </button>
+
+                                  <a
+                                    href={hotel.officialUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="h-9 px-4 rounded-[4px] bg-[#141517] text-[#F6F5F0] hover:bg-[#27292D] hover:text-white dark:bg-[#F6F5F0] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                                  >
+                                    View Rates on Official Site <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                          <a
-                            href={hotel.officialUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="h-9 px-3.5 rounded-[4px] bg-[#141517] text-white hover:bg-[#27292D] hover:text-white dark:bg-[#F4F3EF] dark:text-[#141517] dark:hover:bg-white dark:hover:text-[#141517] text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-                          >
-                            View Rates on Official Site <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+
+                          {/* Expandable Room Options Grid */}
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.2 }}
+                                className="border-t border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] p-5 sm:p-6"
+                              >
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2942] dark:text-[#8FA8C2] mb-4">
+                                  Available Room Types &middot; {hotelNights}{' '}
+                                  {hotelNights === 1 ? 'Night' : 'Nights'} &times; {hotelRooms}{' '}
+                                  {hotelRooms === 1 ? 'Room' : 'Rooms'}
+                                </p>
+
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                  {hotel.rooms.map((room) => {
+                                    const totalBdt = room.pricePerNight * hotelNights * hotelRooms;
+                                    return (
+                                      <div
+                                        key={room.id}
+                                        className="rounded-[4px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-[#F6F5F0]/55 dark:bg-[#141517] overflow-hidden flex flex-col justify-between"
+                                      >
+                                        <div>
+                                          <img
+                                            src={room.image}
+                                            alt={room.name}
+                                            loading="lazy"
+                                            decoding="async"
+                                            onError={(e) => {
+                                              const img = e.currentTarget;
+                                              if (img.src !== HOTEL_FALLBACK_IMAGE) {
+                                                img.src = HOTEL_FALLBACK_IMAGE;
+                                              }
+                                            }}
+                                            className="w-full aspect-[16/10] object-cover"
+                                          />
+                                          <div className="p-4 space-y-2.5">
+                                            <h5 className="font-serif text-base font-medium text-[#141517] dark:text-[#F4F3EF]">
+                                              {room.name}
+                                            </h5>
+                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#575652] dark:text-neutral-400">
+                                              <span className="inline-flex items-center gap-1">
+                                                <BedDouble className="w-3.5 h-3.5" />
+                                                {room.bedType}
+                                              </span>
+                                              <span className="inline-flex items-center gap-1 tabular-nums">
+                                                <Users className="w-3.5 h-3.5" />
+                                                Max {room.maxGuests}
+                                              </span>
+                                              <span className="tabular-nums">{room.sizeSqm} m&sup2;</span>
+                                            </div>
+                                            <div className="flex flex-wrap gap-1.5 pt-1">
+                                              {room.highlights.map((hl) => (
+                                                <span
+                                                  key={hl}
+                                                  className="px-2 py-0.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-[10px] font-medium text-[#141517] dark:text-neutral-300"
+                                                >
+                                                  {hl}
+                                                </span>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        </div>
+
+                                        <div className="px-4 py-3 border-t border-[#E2DFD7] dark:border-[#2B2A27] flex items-end justify-between gap-2">
+                                          <div>
+                                            <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400">
+                                              Per Night
+                                            </p>
+                                            <p className="font-display text-sm font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums">
+                                              BDT {room.pricePerNight.toLocaleString()}
+                                            </p>
+                                          </div>
+                                          <div className="text-right">
+                                            <p className="text-[10px] uppercase tracking-wider text-[#575652] dark:text-neutral-400 tabular-nums">
+                                              Total ({hotelNights}N &middot; {hotelRooms}R)
+                                            </p>
+                                            <p className="font-display text-sm font-bold text-[#0F2942] dark:text-[#8FA8C2] tabular-nums">
+                                              BDT {totalBdt.toLocaleString()}
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
