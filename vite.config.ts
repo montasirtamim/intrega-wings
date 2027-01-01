@@ -11,7 +11,6 @@ export default defineConfig(({ command }) => ({
         manualChunks(id) {
           if (id.includes('node_modules/framer-motion')) return 'framer-motion'
           if (id.includes('node_modules/jspdf')) return 'jspdf'
-          if (id.includes('node_modules/three')) return 'three'
         },
       },
     },

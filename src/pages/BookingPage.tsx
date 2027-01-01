@@ -295,6 +295,11 @@ export const BookingPage: React.FC = () => {
     [grandTotalUsd, methodMeta]
   );
 
+  const activeLocalChannelMeta = useMemo(() => {
+    const all = [...BANGLADESH_MFS_CHANNELS, ...CARD_CHANNELS];
+    return all.find((c) => c.id === localChannel) || BANGLADESH_MFS_CHANNELS[0];
+  }, [localChannel]);
+
   useEffect(() => {
     if (!activeFlight || selectedMethod === 'BINANCE_PAY') return;
     const qrContent = `${methodMeta.symbol.toLowerCase()}:${methodMeta.depositTarget}?amount=${cryptoAmount}&label=IntregaWings-${orderRef}`;
@@ -419,11 +424,6 @@ export const BookingPage: React.FC = () => {
     setActiveBooking(newBooking);
     setPaymentSubmitted(true);
   };
-
-  const activeLocalChannelMeta = useMemo(() => {
-    const all = [...BANGLADESH_MFS_CHANNELS, ...CARD_CHANNELS];
-    return all.find((c) => c.id === localChannel) || BANGLADESH_MFS_CHANNELS[0];
-  }, [localChannel]);
 
   const localBaseBdt = Math.round(grandTotalUsd * USD_TO_BDT_RATE);
   const localFeeBdt = Math.round((localBaseBdt * activeLocalChannelMeta.feePercent) / 100);

@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { getAllScheduledFlights } from '../data/intregaWingsFlights';
 import { searchInternationalFlights } from '../services/flightApiService';
 import type {
   Booking,
@@ -141,8 +142,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   const [searchParams, setSearchParams] = useState<FlightSearchParams>(DEFAULT_SEARCH_PARAMS);
-  const [flights, setFlights] = useState<Flight[]>([]);
-  const [isSearching, setIsSearching] = useState(true);
+  const [flights, setFlights] = useState<Flight[]>(() =>
+    getAllScheduledFlights(
+      DEFAULT_SEARCH_PARAMS.cabinClass,
+      DEFAULT_SEARCH_PARAMS.departureDate
+    )
+  );
+  const [isSearching, setIsSearching] = useState(false);
 
   const [selectedFlight, setSelectedFlightState] = useState<Flight | null>(() => {
     try {
@@ -244,10 +250,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setIsSearching(false);
     }
   }, []);
-
-  useEffect(() => {
-    executeSearch(DEFAULT_SEARCH_PARAMS);
-  }, [executeSearch]);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
