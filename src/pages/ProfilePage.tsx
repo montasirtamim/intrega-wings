@@ -17,8 +17,10 @@ import {
   User,
   X,
 } from 'lucide-react';
+import { EditorialDatePicker } from '../components/ui/EditorialDatePicker';
 import { useApp } from '../context/AppContext';
 import type { UserProfile } from '../types';
+import { formatEditorialDate, getLocalISODate, isExpired } from '../utils/dateUtils';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -105,11 +107,43 @@ export const ProfilePage: React.FC = () => {
     .join('')
     .toUpperCase();
 
-  const memberSinceLabel = new Date(user.createdAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  const today = getLocalISODate(0);
+  const currentYear = Number(today.slice(0, 4));
+
+  const memberSinceLabel =
+    formatEditorialDate(user.createdAt).fullDate ||
+    formatEditorialDate(user.createdAt).shortDate;
+
+  const passportStatus: {
+    label: 'Not Added' | 'Expired' | 'Expiring Soon' | 'Valid';
+    badgeClass: string;
+    warning?: string;
+  } = !passportExpiry
+    ? {
+        label: 'Not Added',
+        badgeClass:
+          'bg-[#EAE8E1] dark:bg-[#272724] text-[#575652] dark:text-neutral-300 border-[#D4D2CA] dark:border-[#32322E]',
+      }
+    : isExpired(passportExpiry, 0)
+      ? {
+          label: 'Expired',
+          badgeClass:
+            'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30',
+          warning: 'This passport has expired. Renew it before booking international flights.',
+        }
+      : isExpired(passportExpiry, 6)
+        ? {
+            label: 'Expiring Soon',
+            badgeClass:
+              'bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/25',
+            warning:
+              'Expiring within 6 months — most countries require at least 6 months of passport validity.',
+          }
+        : {
+            label: 'Valid',
+            badgeClass:
+              'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+          };
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -168,6 +202,10 @@ export const ProfilePage: React.FC = () => {
     }
     if (phone.trim().length < 7) {
       setError('Please enter a valid phone number including country code.');
+      return;
+    }
+    if (dateOfBirth && dateOfBirth > today) {
+      setError('Date of Birth cannot be in the future.');
       return;
     }
     if (passportNumber.trim() && passportNumber.trim().length < 5) {
@@ -325,6 +363,11 @@ export const ProfilePage: React.FC = () => {
                   <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-slate-200">
                     {user.seatPreference || 'Window'} Seat
                   </span>
+                  <span
+                    className={`px-2.5 py-1 rounded-[4px] border font-medium ${passportStatus.badgeClass}`}
+                  >
+                    Passport: {passportStatus.label}
+                  </span>
                   <span className="sm:hidden px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-slate-200 tabular-nums">
                     Joined {memberSinceLabel}
                   </span>
@@ -433,18 +476,16 @@ export const ProfilePage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                      Date of Birth
-                    </label>
-                    <input
-                      type="date"
-                      readOnly={!isEditing}
-                      value={dateOfBirth}
-                      onChange={(e) => setDateOfBirth(e.target.value)}
-                      className={`${inputClass(isEditing)} tabular-nums`}
-                    />
-                  </div>
+                  <EditorialDatePicker
+                    id="profile-dob"
+                    label="Date of Birth"
+                    placeholder="Select date of birth"
+                    value={dateOfBirth}
+                    maxDate={today}
+                    yearRange={[1930, currentYear]}
+                    disabled={!isEditing}
+                    onChange={setDateOfBirth}
+                  />
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
                       Gender
@@ -500,7 +541,14 @@ export const ProfilePage: React.FC = () => {
                     Aviation &amp; Passport Details
                   </h2>
                 </div>
-                <Globe className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2]" />
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`px-2.5 py-1 rounded-[4px] border text-[10px] font-semibold uppercase tracking-wider ${passportStatus.badgeClass}`}
+                  >
+                    {passportStatus.label}
+                  </span>
+                  <Globe className="w-5 h-5 text-[#0F2942] dark:text-[#8FA8C2]" />
+                </div>
               </div>
 
               <div className="space-y-4">
@@ -518,18 +566,16 @@ export const ProfilePage: React.FC = () => {
                       className={`${inputClass(isEditing)} font-mono uppercase tabular-nums`}
                     />
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                      Passport Expiry Date
-                    </label>
-                    <input
-                      type="date"
-                      readOnly={!isEditing}
-                      value={passportExpiry}
-                      onChange={(e) => setPassportExpiry(e.target.value)}
-                      className={`${inputClass(isEditing)} tabular-nums`}
-                    />
-                  </div>
+                  <EditorialDatePicker
+                    id="profile-passport-expiry"
+                    label="Passport Expiry Date"
+                    placeholder="Select expiry date"
+                    value={passportExpiry}
+                    yearRange={[currentYear, currentYear + 15]}
+                    disabled={!isEditing}
+                    error={passportStatus.warning}
+                    onChange={setPassportExpiry}
+                  />
                 </div>
 
                 <div>

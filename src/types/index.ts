@@ -93,7 +93,9 @@ export interface PassengerInfo {
   lastName: string;
   email: string;
   phone: string;
+  dateOfBirth?: string;
   passportNumber: string;
+  passportExpiry?: string;
   nationality: string;
   seatPreference: string;
 }
@@ -133,6 +135,7 @@ export interface Booking {
   userEmail?: string;
   pnr: string;
   status: BookingStatus;
+  bookingDate?: string;
   createdAt: string;
   cancelledAt?: string;
   flight: Flight;

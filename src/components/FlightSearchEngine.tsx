@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeftRight,
-  Calendar,
   ChevronDown,
   MapPin,
   Minus,
@@ -20,6 +19,7 @@ import {
   ensureValidEndDate,
   getLocalISODate,
 } from '../utils/dateUtils';
+import { EditorialDatePicker } from './ui/EditorialDatePicker';
 
 interface FlightSearchEngineProps {
   initialParams: FlightSearchParams;
@@ -379,53 +379,38 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
 
               {/* Departure Date */}
               <div className={tripType === 'round-trip' ? 'md:col-span-2' : 'md:col-span-3'}>
-                <label
-                  htmlFor="flight-departure-date"
-                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-1.5"
-                >
-                  Departure
-                </label>
-                <div className="relative">
-                  <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    id="flight-departure-date"
-                    type="date"
-                    required
-                    min={today}
-                    value={departureDate}
-                    onChange={(e) => {
-                      const nextDep = e.target.value;
-                      setDepartureDate(nextDep);
-                      if (nextDep && (!returnDate || returnDate < nextDep)) {
-                        setReturnDate(addDaysToISODate(nextDep, 7));
-                      }
-                    }}
-                    className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
-                  />
-                </div>
+                <EditorialDatePicker
+                  id="flight-departure-date"
+                  label="Departure"
+                  required
+                  value={departureDate}
+                  minDate={today}
+                  showWeekday={tripType !== 'round-trip'}
+                  onChange={(nextDep) => {
+                    setDepartureDate(nextDep);
+                    if (nextDep && (!returnDate || returnDate < nextDep)) {
+                      setReturnDate(addDaysToISODate(nextDep, 7));
+                    }
+                  }}
+                />
               </div>
 
               {/* Return Date (Round-Trip) */}
               {tripType === 'round-trip' && (
                 <div className="md:col-span-3">
-                  <label
-                    htmlFor="flight-return-date"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-1.5"
-                  >
-                    Return
-                  </label>
-                  <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      id="flight-return-date"
-                      type="date"
-                      required
-                      min={departureDate || today}
-                      value={returnDate}
-                      onChange={(e) => setReturnDate(e.target.value)}
-                      className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
-                    />
-                  </div>
+                  <EditorialDatePicker
+                    id="flight-return-date"
+                    label="Return"
+                    required
+                    value={returnDate}
+                    minDate={departureDate || today}
+                    showWeekday
+                    onChange={(nextRet) => {
+                      setReturnDate(
+                        nextRet < departureDate ? departureDate : nextRet
+                      );
+                    }}
+                  />
                 </div>
               )}
             </div>
@@ -462,22 +447,19 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                     />
                   </div>
                   <div className="md:col-span-3">
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-1.5">
-                      Date
-                    </label>
-                    <input
-                      type="date"
+                    <EditorialDatePicker
+                      id={`multi-date-${leg.id}`}
+                      label="Date"
                       required
-                      min={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
                       value={leg.departureDate}
-                      onChange={(e) =>
+                      minDate={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
+                      onChange={(nextDate) =>
                         setMultiCityLegs((prev) =>
                           prev.map((l) =>
-                            l.id === leg.id ? { ...l, departureDate: e.target.value } : l
+                            l.id === leg.id ? { ...l, departureDate: nextDate } : l
                           )
                         )
                       }
-                      className="w-full px-3.5 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
                     />
                   </div>
                   <div className="md:col-span-1 flex justify-end pb-2">

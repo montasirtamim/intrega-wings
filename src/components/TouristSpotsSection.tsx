@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Calendar,
   Check,
   Code2,
   Compass,
@@ -19,6 +18,7 @@ import {
 import type { CurrencyCode, TouristSpot } from '../types';
 import { formatPrice } from '../utils/currency';
 import { getLocalISODate } from '../utils/dateUtils';
+import { EditorialDatePicker } from './ui/EditorialDatePicker';
 
 interface TouristSpotsSectionProps {
   currency: CurrencyCode;
@@ -264,19 +264,14 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                 {/* Date & Guest Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
-                      Visit Date
-                    </label>
-                    <div className="relative">
-                      <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="date"
-                        min={getLocalISODate(0)}
-                        value={visitDate}
-                        onChange={(e) => setVisitDate(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
-                      />
-                    </div>
+                    <EditorialDatePicker
+                      id="spot-visit-date"
+                      label="Visit Date"
+                      value={visitDate}
+                      minDate={getLocalISODate(0)}
+                      showWeekday
+                      onChange={setVisitDate}
+                    />
                   </div>
 
                   <div>

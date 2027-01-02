@@ -29,7 +29,9 @@ import {
   type PaymentProofPayload,
 } from '../components/PaymentProofUploadForm';
 import { PaymentScreenshotLightbox } from '../components/PaymentScreenshotLightbox';
+import { EditorialDatePicker } from '../components/ui/EditorialDatePicker';
 import { useApp } from '../context/AppContext';
+import { formatEditorialDate, getLocalISODate, isExpired } from '../utils/dateUtils';
 import {
   BANGLADESH_MFS_CHANNELS,
   CARD_CHANNELS,
@@ -215,7 +217,9 @@ export const BookingPage: React.FC = () => {
       lastName: nameParts.slice(1).join(' ') || '',
       email: user?.email || '',
       phone: user?.phone || '',
+      dateOfBirth: user?.dateOfBirth || '',
       passportNumber: user?.passportNumber || '',
+      passportExpiry: user?.passportExpiry || '',
       nationality: user?.nationality || 'Bangladesh',
       seatPreference: user?.seatPreference || 'Window',
     };
@@ -397,6 +401,7 @@ export const BookingPage: React.FC = () => {
       id: `bk-${Date.now()}`,
       pnr: generatePnr(),
       status: 'PENDING_VERIFICATION',
+      bookingDate: getLocalISODate(0),
       createdAt: new Date().toISOString(),
       flight: activeFlight,
       tripType: searchParams.tripType,
@@ -446,6 +451,7 @@ export const BookingPage: React.FC = () => {
       id: `bk-${Date.now()}`,
       pnr: generatePnr(),
       status: 'PENDING_VERIFICATION',
+      bookingDate: getLocalISODate(0),
       createdAt: new Date().toISOString(),
       flight: activeFlight,
       tripType: searchParams.tripType,
@@ -517,6 +523,7 @@ export const BookingPage: React.FC = () => {
         pnr: generatePnr(),
         // Strictly keep PENDING_VERIFICATION until verified via real backend webhook / admin flag (isVerified: true)
         status: 'PENDING_VERIFICATION',
+        bookingDate: getLocalISODate(0),
         createdAt: new Date().toISOString(),
         flight: activeFlight,
         tripType: searchParams.tripType,
@@ -751,6 +758,35 @@ export const BookingPage: React.FC = () => {
                       className="w-full px-3.5 py-3 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                     />
                   </div>
+                  <EditorialDatePicker
+                    id="pax-dob"
+                    label="Date of Birth"
+                    placeholder="Select date of birth"
+                    value={passenger.dateOfBirth || ''}
+                    maxDate={getLocalISODate(0)}
+                    yearRange={[1930, Number(getLocalISODate(0).slice(0, 4))]}
+                    onChange={(nextDob) => setPassenger({ ...passenger, dateOfBirth: nextDob })}
+                  />
+                  <EditorialDatePicker
+                    id="pax-passport-expiry"
+                    label="Passport Expiry Date"
+                    placeholder="Select expiry date"
+                    value={passenger.passportExpiry || ''}
+                    yearRange={[
+                      Number(getLocalISODate(0).slice(0, 4)),
+                      Number(getLocalISODate(0).slice(0, 4)) + 15,
+                    ]}
+                    error={
+                      passenger.passportExpiry && isExpired(passenger.passportExpiry, 0)
+                        ? 'This passport has expired.'
+                        : passenger.passportExpiry && isExpired(passenger.passportExpiry, 6)
+                          ? 'Expires within 6 months — international travel typically requires 6+ months validity.'
+                          : undefined
+                    }
+                    onChange={(nextExp) =>
+                      setPassenger({ ...passenger, passportExpiry: nextExp })
+                    }
+                  />
                 </div>
 
                 <div className="flex justify-end pt-2">
@@ -1634,7 +1670,7 @@ export const BookingPage: React.FC = () => {
               <div className="flex justify-between">
                 <span className="text-slate-500">Departure</span>
                 <span className="font-semibold text-[#141413] dark:text-white tabular-nums">
-                  {activeFlight.departureDate} &bull; {activeFlight.departureTime}
+                  {formatEditorialDate(activeFlight.departureDate).shortDate} &bull; {activeFlight.departureTime}
                 </span>
               </div>
               <div className="flex justify-between">

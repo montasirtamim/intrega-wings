@@ -22,6 +22,7 @@ import { pauseLenis, resumeLenis } from '../components/ScrollManager';
 import { useApp } from '../context/AppContext';
 import type { Booking } from '../types';
 import { formatPrice } from '../utils/currency';
+import { formatEditorialDate } from '../utils/dateUtils';
 import { generateETicketPdf } from '../utils/pdfGenerator';
 
 type StatusTab = 'ALL' | 'CONFIRMED' | 'PENDING_VERIFICATION' | 'CANCELLED';
@@ -316,9 +317,12 @@ export const MyBookingsPage: React.FC = () => {
                         <h3 className="font-serif text-2xl text-[#141413] dark:text-white mt-0.5">
                           {booking.flight.origin.code} &rarr; {booking.flight.destination.code}
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                           {booking.flight.origin.city} to {booking.flight.destination.city} &bull;{' '}
-                          {booking.flight.departureDate} at {booking.flight.departureTime}
+                          {formatEditorialDate(booking.flight.departureDate).shortDate} ({formatEditorialDate(booking.flight.departureDate).weekday}) at {booking.flight.departureTime}
+                          {booking.tripType === 'round-trip' && booking.returnDate
+                            ? ` • Return ${formatEditorialDate(booking.returnDate).shortDate}`
+                            : ''}
                         </p>
                       </div>
                       <div className="text-right">
@@ -522,9 +526,11 @@ export const MyBookingsPage: React.FC = () => {
                         </button>
                       </>
                     ) : (
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-500 tabular-nums">
                         Cancelled on{' '}
-                        {new Date(booking.cancelledAt || booking.createdAt).toLocaleDateString()}
+                        {formatEditorialDate(
+                          booking.cancelledAt || booking.bookingDate || booking.createdAt
+                        ).fullDate}
                       </span>
                     )}
                   </div>

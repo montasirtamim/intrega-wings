@@ -17,11 +17,17 @@ import {
 } from 'lucide-react';
 import { PaymentIcon, PaymentMethodIcons, type PaymentBrand } from '../components/PaymentIcons';
 import { PaymentScreenshotLightbox } from '../components/PaymentScreenshotLightbox';
+import { EditorialDatePicker } from '../components/ui/EditorialDatePicker';
 import {
   OFFICIAL_PAYMENT_ACCOUNTS,
   USD_TO_BDT_RATE,
 } from '../services/paymentGatewayService';
-import { getLocalISODate } from '../utils/dateUtils';
+import {
+  addMonthsToISODate,
+  formatEditorialDate,
+  getLocalISODate,
+  isExpired,
+} from '../utils/dateUtils';
 
 const STORAGE_KEY = 'intrega_gift_cards';
 const MIN_AMOUNT_BDT = 10000;
@@ -106,6 +112,7 @@ interface GiftCardRecord {
   message: string;
   deliveryTiming: DeliveryTiming;
   scheduledDate?: string;
+  validUntil?: string;
   paymentMethod: string;
   officialAccountNumber: string;
   senderNumber: string;
@@ -159,7 +166,7 @@ export const GiftCardsPage: React.FC = () => {
   const [senderName, setSenderName] = useState('');
   const [message, setMessage] = useState('');
   const [deliveryTiming, setDeliveryTiming] = useState<DeliveryTiming>('immediate');
-  const [scheduledDate, setScheduledDate] = useState('');
+  const [scheduledDate, setScheduledDate] = useState(() => getLocalISODate(0));
   const [builderError, setBuilderError] = useState('');
   const [serialPreview] = useState<string>(() => generatePlaceholderSerial());
 
@@ -281,6 +288,10 @@ export const GiftCardsPage: React.FC = () => {
     txIdInput.trim().length >= 3 &&
     Boolean(screenshotDataUrl);
 
+  const effectiveIssueDate =
+    deliveryTiming === 'scheduled' && scheduledDate ? scheduledDate : getLocalISODate(0);
+  const validUntilIso = addMonthsToISODate(effectiveIssueDate, 18);
+
   const handleSubmitProof = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmitProof) return;
@@ -301,6 +312,7 @@ export const GiftCardsPage: React.FC = () => {
       message: message.trim(),
       deliveryTiming,
       scheduledDate: deliveryTiming === 'scheduled' ? scheduledDate : undefined,
+      validUntil: validUntilIso,
       paymentMethod: selectedPayment.label,
       officialAccountNumber: selectedPayment.accountNumber,
       senderNumber: senderNumber.trim(),
@@ -475,10 +487,10 @@ export const GiftCardsPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Bottom Row — Serial */}
+              {/* Bottom Row — Valid Until & Serial */}
               <div className="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-current/15">
-                <span className="text-[10px] uppercase tracking-[0.18em] opacity-60">
-                  Digital Travel Card
+                <span className="text-[10px] uppercase tracking-[0.14em] opacity-70 tabular-nums">
+                  Valid until {formatEditorialDate(validUntilIso).shortDate}
                 </span>
                 <code className="text-[11px] font-mono tracking-wider tabular-nums opacity-85">
                   {stage === 'submitted' ? 'IW-GC-••••-••••' : serialPreview}
@@ -687,21 +699,18 @@ export const GiftCardsPage: React.FC = () => {
 
                     {deliveryTiming === 'scheduled' && (
                       <div className="pt-1">
-                        <label
-                          htmlFor="gc-scheduled-date"
-                          className="block text-xs font-medium text-[#141517] dark:text-[#F4F3EF] mb-1.5"
-                        >
-                          Select Delivery Date *
-                        </label>
-                        <input
+                        <EditorialDatePicker
                           id="gc-scheduled-date"
-                          type="date"
+                          label="Select Delivery Date"
                           required
-                          min={getLocalISODate(0)}
                           value={scheduledDate}
-                          onChange={(e) => setScheduledDate(e.target.value)}
-                          className="w-full h-11 px-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"
+                          minDate={getLocalISODate(0)}
+                          showWeekday
+                          onChange={setScheduledDate}
                         />
+                        <p className="mt-1.5 text-[11px] text-[#575652] dark:text-neutral-400 tabular-nums">
+                          Valid until <strong>{formatEditorialDate(validUntilIso).fullDate}</strong> (18 months from delivery)
+                        </p>
                       </div>
                     )}
                   </div>
@@ -1179,6 +1188,18 @@ export const GiftCardsPage: React.FC = () => {
                         ? ' (Code locked pending manual verification)'
                         : ` · Remaining: BDT ${balanceResult.record.remainingBalanceBdt.toLocaleString()}`}
                     </p>
+                    {balanceResult.record.validUntil && (
+                      <p
+                        className={`tabular-nums ${
+                          isExpired(balanceResult.record.validUntil)
+                            ? 'text-red-600 dark:text-red-400 font-medium'
+                            : 'text-[#575652] dark:text-neutral-400'
+                        }`}
+                      >
+                        {isExpired(balanceResult.record.validUntil) ? 'Expired on ' : 'Valid until '}
+                        <strong>{formatEditorialDate(balanceResult.record.validUntil).shortDate}</strong>
+                      </p>
+                    )}
                   </>
                 ) : (
                   <p className="text-[#575652] dark:text-neutral-400">

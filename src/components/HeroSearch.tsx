@@ -7,9 +7,7 @@ import {
   ArrowUpRight,
   BedDouble,
   Building2,
-  Calendar,
   Check,
-  ChevronDown,
   Clock,
   FileCheck,
   MapPin,
@@ -33,8 +31,10 @@ import {
   clampToTodayOrLater,
   ensureValidEndDate,
   formatEditorialDate,
+  getDaysBetween,
   getLocalISODate,
 } from '../utils/dateUtils';
+import { EditorialDatePicker } from './ui/EditorialDatePicker';
 
 type ServiceTab = 'flight' | 'hotel' | 'tour' | 'visa';
 
@@ -147,13 +147,6 @@ const VISA_COUNTRIES: Array<{
 ];
 
 const VISA_TYPES = ['Tourist', 'Business', 'Student'] as const;
-
-function nightsBetween(checkIn: string, checkOut: string): number {
-  const a = new Date(`${checkIn}T00:00:00`).getTime();
-  const b = new Date(`${checkOut}T00:00:00`).getTime();
-  if (Number.isNaN(a) || Number.isNaN(b) || b <= a) return 1;
-  return Math.max(1, Math.round((b - a) / (1000 * 60 * 60 * 24)));
-}
 
 interface BoxAirportPickerProps {
   id: string;
@@ -340,13 +333,6 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   const [visaEntryDate, setVisaEntryDate] = useState(() => getLocalISODate(14));
   const [visaResultOpen, setVisaResultOpen] = useState(false);
 
-  const depInputRef = useRef<HTMLInputElement>(null);
-  const retInputRef = useRef<HTMLInputElement>(null);
-  const hotelInRef = useRef<HTMLInputElement>(null);
-  const hotelOutRef = useRef<HTMLInputElement>(null);
-  const tourDateRef = useRef<HTMLInputElement>(null);
-  const visaDateRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (travelerRef.current && !travelerRef.current.contains(e.target as Node)) {
@@ -361,11 +347,8 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   }, []);
 
   const totalPassengers = passengers.adults + passengers.children + passengers.infants;
-  const depDisplay = formatEditorialDate(departureDate);
-  const retDisplay = formatEditorialDate(returnDate);
   const checkInDisplay = formatEditorialDate(hotelCheckIn);
   const checkOutDisplay = formatEditorialDate(hotelCheckOut);
-  const tourDateDisplay = formatEditorialDate(tourDate);
   const visaDateDisplay = formatEditorialDate(visaEntryDate);
 
   const handleSwap = () => {
@@ -461,22 +444,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     }
   };
 
-  const openNativePicker = (ref: React.RefObject<HTMLInputElement | null>) => {
-    if (!ref.current) return;
-    if (typeof ref.current.showPicker === 'function') {
-      try {
-        ref.current.showPicker();
-      } catch {
-        ref.current.focus();
-      }
-    } else {
-      ref.current.focus();
-    }
-  };
-
   const selectedVisaInfo =
     VISA_COUNTRIES.find((v) => v.country === visaCountry) || VISA_COUNTRIES[0];
-  const hotelNights = nightsBetween(hotelCheckIn, hotelCheckOut);
+  const hotelNights = Math.max(1, getDaysBetween(hotelCheckIn, hotelCheckOut));
+  const flightTripNights =
+    tripType === 'round-trip' ? Math.max(0, getDaysBetween(departureDate, returnDate)) : 0;
   const activeHotels = searchHotels(hotelCity);
 
   const heroSectionRef = useRef<HTMLElement>(null);
@@ -659,84 +631,44 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         </div>
 
                         {/* Combined DEPARTURE DATE | RETURN DATE Split Box */}
-                        <div className="md:col-span-1 lg:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27] overflow-hidden">
-                          {/* Departure Date */}
-                          <div
-                            onClick={() => openNativePicker(depInputRef)}
-                            className="relative px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
-                          >
-                            <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                              Departure Date
-                              <ChevronDown className="w-3 h-3" />
-                            </span>
-                            <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                              {depDisplay.shortDate}
-                            </span>
-                            <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
-                              {depDisplay.weekday}
-                            </span>
-                            <input
-                              ref={depInputRef}
-                              type="date"
-                              min={today}
-                              value={departureDate}
-                              onChange={(e) => {
-                                const nextDep = e.target.value;
-                                if (!nextDep) return;
-                                setDepartureDate(nextDep);
-                                if (!returnDate || returnDate < nextDep) {
-                                  setReturnDate(addDaysToISODate(nextDep, 7));
-                                }
-                              }}
-                              aria-label="Departure Date"
-                              className="sr-only"
-                            />
-                          </div>
-
-                          {/* Return Date */}
-                          <div
-                            onClick={() => {
+                        <div className="md:col-span-1 lg:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27]">
+                          <EditorialDatePicker
+                            id="hero-departure-date"
+                            variant="hero-cell"
+                            label="Departure Date"
+                            value={departureDate}
+                            minDate={today}
+                            onChange={(nextDep) => {
+                              setDepartureDate(nextDep);
+                              if (!returnDate || returnDate < nextDep) {
+                                setReturnDate(addDaysToISODate(nextDep, 7));
+                              }
+                            }}
+                          />
+                          <EditorialDatePicker
+                            id="hero-return-date"
+                            variant="hero-cell"
+                            label="Return Date"
+                            value={tripType === 'round-trip' ? returnDate : ''}
+                            emptySubtext="Save more on return flight"
+                            durationBadge={
+                              tripType === 'round-trip' && flightTripNights > 0
+                                ? `${flightTripNights} ${flightTripNights === 1 ? 'night' : 'nights'}`
+                                : undefined
+                            }
+                            minDate={departureDate || today}
+                            onBeforeOpen={() => {
                               if (tripType === 'one-way') {
                                 setTripType('round-trip');
                               }
-                              window.setTimeout(() => openNativePicker(retInputRef), 40);
                             }}
-                            className="relative px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
-                          >
-                            <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                              Return Date
-                              <ChevronDown className="w-3 h-3" />
-                            </span>
-                            {tripType === 'round-trip' ? (
-                              <>
-                                <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                                  {retDisplay.shortDate}
-                                </span>
-                                <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
-                                  {retDisplay.weekday}
-                                </span>
-                              </>
-                            ) : (
-                              <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-1.5 leading-snug">
-                                Save more on return flight
-                              </span>
-                            )}
-                            <input
-                              ref={retInputRef}
-                              type="date"
-                              value={returnDate}
-                              min={departureDate || today}
-                              onChange={(e) => {
-                                const nextRet = e.target.value;
-                                if (!nextRet) return;
-                                setReturnDate(
-                                  nextRet < departureDate ? departureDate : nextRet
-                                );
-                              }}
-                              aria-label="Return Date"
-                              className="sr-only"
-                            />
-                          </div>
+                            onChange={(nextRet) => {
+                              if (tripType === 'one-way') setTripType('round-trip');
+                              setReturnDate(
+                                nextRet < departureDate ? departureDate : nextRet
+                              );
+                            }}
+                          />
                         </div>
 
                         {/* TRAVELER, CLASS */}
@@ -861,26 +793,21 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                               />
                             </div>
                             <div className="md:col-span-3">
-                              <label className="block h-full px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615]">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                                  Departure
-                                </span>
-                                <input
-                                  type="date"
-                                  min={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
-                                  value={leg.departureDate}
-                                  onChange={(e) =>
-                                    setMultiCityLegs((prev) =>
-                                      prev.map((item) =>
-                                        item.id === leg.id
-                                          ? { ...item, departureDate: e.target.value }
-                                          : item
-                                      )
+                              <EditorialDatePicker
+                                id={`hero-mc-date-${idx}`}
+                                label="Departure"
+                                value={leg.departureDate}
+                                minDate={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
+                                onChange={(nextDate) =>
+                                  setMultiCityLegs((prev) =>
+                                    prev.map((item) =>
+                                      item.id === leg.id
+                                        ? { ...item, departureDate: nextDate }
+                                        : item
                                     )
-                                  }
-                                  className="mt-1 w-full bg-transparent text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] tabular-nums focus:outline-none"
-                                />
-                              </label>
+                                  )
+                                }
+                              />
                             </div>
                             <div className="md:col-span-1 flex items-center justify-end">
                               {multiCityLegs.length > 2 && (
@@ -961,65 +888,29 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     </div>
 
                     {/* CHECK-IN | CHECK-OUT */}
-                    <div className="md:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27] overflow-hidden">
-                      <div
-                        onClick={() => openNativePicker(hotelInRef)}
-                        className="px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
-                      >
-                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                          Check-In <ChevronDown className="w-3 h-3" />
-                        </span>
-                        <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                          {checkInDisplay.shortDate}
-                        </span>
-                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
-                          {checkInDisplay.weekday}
-                        </span>
-                        <input
-                          ref={hotelInRef}
-                          type="date"
-                          min={today}
-                          value={hotelCheckIn}
-                          onChange={(e) => {
-                            const nextIn = e.target.value;
-                            if (!nextIn) return;
-                            setHotelCheckIn(nextIn);
-                            if (!hotelCheckOut || hotelCheckOut <= nextIn) {
-                              setHotelCheckOut(addDaysToISODate(nextIn, 3));
-                            }
-                          }}
-                          aria-label="Check-in Date"
-                          className="sr-only"
-                        />
-                      </div>
-
-                      <div
-                        onClick={() => openNativePicker(hotelOutRef)}
-                        className="px-3.5 py-3 hover:bg-[#F6F5F0]/70 dark:hover:bg-[#1C1C1A] transition-colors cursor-pointer"
-                      >
-                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                          Check-Out <ChevronDown className="w-3 h-3" />
-                        </span>
-                        <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                          {checkOutDisplay.shortDate}
-                        </span>
-                        <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
-                          {checkOutDisplay.weekday}
-                        </span>
-                        <input
-                          ref={hotelOutRef}
-                          type="date"
-                          value={hotelCheckOut}
-                          min={addDaysToISODate(hotelCheckIn, 1)}
-                          onChange={(e) => {
-                            const nextOut = e.target.value;
-                            if (!nextOut) return;
-                            setHotelCheckOut(nextOut);
-                          }}
-                          aria-label="Check-out Date"
-                          className="sr-only"
-                        />
-                      </div>
+                    <div className="md:col-span-4 grid grid-cols-2 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] divide-x divide-[#E2DFD7] dark:divide-[#2B2A27]">
+                      <EditorialDatePicker
+                        id="hero-hotel-checkin"
+                        variant="hero-cell"
+                        label="Check-In"
+                        value={hotelCheckIn}
+                        minDate={today}
+                        onChange={(nextIn) => {
+                          setHotelCheckIn(nextIn);
+                          if (!hotelCheckOut || hotelCheckOut <= nextIn) {
+                            setHotelCheckOut(addDaysToISODate(nextIn, 3));
+                          }
+                        }}
+                      />
+                      <EditorialDatePicker
+                        id="hero-hotel-checkout"
+                        variant="hero-cell"
+                        label="Check-Out"
+                        value={hotelCheckOut}
+                        minDate={addDaysToISODate(hotelCheckIn, 1)}
+                        durationBadge={`${hotelNights} ${hotelNights === 1 ? 'night' : 'nights'}`}
+                        onChange={setHotelCheckOut}
+                      />
                     </div>
 
                     {/* ROOMS & GUESTS */}
@@ -1131,27 +1022,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     </div>
 
                     {/* PREFERRED MONTH / DATE */}
-                    <div
-                      onClick={() => openNativePicker(tourDateRef)}
-                      className="md:col-span-4 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                        Preferred Date <Calendar className="w-3 h-3" />
-                      </span>
-                      <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                        {tourDateDisplay.shortDate}
-                      </span>
-                      <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
-                        {tourDateDisplay.weekday}
-                      </span>
-                      <input
-                        ref={tourDateRef}
-                        type="date"
-                        min={today}
+                    <div className="md:col-span-4 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors">
+                      <EditorialDatePicker
+                        id="hero-tour-date"
+                        variant="hero-cell"
+                        label="Preferred Date"
                         value={tourDate}
-                        onChange={(e) => setTourDate(e.target.value)}
-                        aria-label="Preferred Tour Date"
-                        className="sr-only"
+                        minDate={today}
+                        onChange={setTourDate}
                       />
                     </div>
 
@@ -1244,27 +1122,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     </div>
 
                     {/* ENTRY DATE */}
-                    <div
-                      onClick={() => openNativePicker(visaDateRef)}
-                      className="md:col-span-3 px-4 py-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#575652] dark:text-neutral-400">
-                        Entry Date <Calendar className="w-3 h-3" />
-                      </span>
-                      <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                        {visaDateDisplay.shortDate}
-                      </span>
-                      <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
-                        {visaDateDisplay.weekday}
-                      </span>
-                      <input
-                        ref={visaDateRef}
-                        type="date"
-                        min={today}
+                    <div className="md:col-span-3 rounded-[6px] border border-[#E2DFD7] dark:border-[#2B2A27] bg-white dark:bg-[#161615] hover:border-[#141517] dark:hover:border-neutral-500 transition-colors">
+                      <EditorialDatePicker
+                        id="hero-visa-date"
+                        variant="hero-cell"
+                        label="Entry Date"
                         value={visaEntryDate}
-                        onChange={(e) => setVisaEntryDate(e.target.value)}
-                        aria-label="Expected Entry Date"
-                        className="sr-only"
+                        minDate={today}
+                        onChange={setVisaEntryDate}
                       />
                     </div>
                   </motion.div>

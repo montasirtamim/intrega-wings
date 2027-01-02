@@ -20,7 +20,12 @@ import { getAirportByCode } from '../data/airports';
 import { getAllScheduledFlights } from '../data/intregaWingsFlights';
 import type { CabinClass, Flight, FlightSearchParams, TripType } from '../types';
 import { formatDuration, formatPrice } from '../utils/currency';
-import { clampToTodayOrLater, ensureValidEndDate } from '../utils/dateUtils';
+import {
+  clampToTodayOrLater,
+  ensureValidEndDate,
+  formatEditorialDate,
+  getDaysBetween,
+} from '../utils/dateUtils';
 
 type StopsFilter = 'ALL' | 'NON_STOP' | 'ONE_STOP';
 type SortMode = 'RECOMMENDED' | 'PRICE_ASC' | 'DURATION_ASC' | 'DEPARTURE_ASC';
@@ -748,8 +753,12 @@ export const FlightsPage: React.FC = () => {
                     : tripType === 'multi-city'
                       ? 'Multi City'
                       : 'One Way'}
-                  {departure ? ` • Dep: ${departure}` : ''}
-                  {tripType === 'round-trip' && returnDate ? ` • Ret: ${returnDate}` : ''}
+                  {departure
+                    ? ` • ${formatEditorialDate(departure).shortDate} (${formatEditorialDate(departure).weekday})`
+                    : ''}
+                  {tripType === 'round-trip' && returnDate
+                    ? ` → ${formatEditorialDate(returnDate).shortDate} (${Math.max(0, getDaysBetween(departure, returnDate))} ${getDaysBetween(departure, returnDate) === 1 ? 'night' : 'nights'})`
+                    : ''}
                   {' '}&bull; {totalPassengers} passenger{totalPassengers > 1 ? 's' : ''}
                   {' '}&bull; {cabinClass}
                 </p>
