@@ -21,6 +21,7 @@ import {
   OFFICIAL_PAYMENT_ACCOUNTS,
   USD_TO_BDT_RATE,
 } from '../services/paymentGatewayService';
+import { getLocalISODate } from '../utils/dateUtils';
 
 const STORAGE_KEY = 'intrega_gift_cards';
 const MIN_AMOUNT_BDT = 10000;
@@ -696,6 +697,7 @@ export const GiftCardsPage: React.FC = () => {
                           id="gc-scheduled-date"
                           type="date"
                           required
+                          min={getLocalISODate(0)}
                           value={scheduledDate}
                           onChange={(e) => setScheduledDate(e.target.value)}
                           className="w-full h-11 px-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#32322E] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141517] dark:text-[#F4F3EF] focus:outline-none focus:border-[#0F2942] dark:focus:border-[#8FA8C2]"

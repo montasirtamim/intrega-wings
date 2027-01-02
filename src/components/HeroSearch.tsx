@@ -28,6 +28,13 @@ import { getAirportByCode, searchAirports } from '../data/airports';
 import { HOTEL_FALLBACK_IMAGE, searchHotels } from '../data/hotels';
 import type { CabinClass, FlightSearchParams, MultiCityLeg, TripType } from '../types';
 import { formatPrice } from '../utils/currency';
+import {
+  addDaysToISODate,
+  clampToTodayOrLater,
+  ensureValidEndDate,
+  formatEditorialDate,
+  getLocalISODate,
+} from '../utils/dateUtils';
 
 type ServiceTab = 'flight' | 'hotel' | 'tour' | 'visa';
 
@@ -140,17 +147,6 @@ const VISA_COUNTRIES: Array<{
 ];
 
 const VISA_TYPES = ['Tourist', 'Business', 'Student'] as const;
-
-function formatEditorialDate(isoDate: string): { main: string; weekday: string } {
-  if (!isoDate) return { main: 'Select date', weekday: '' };
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return { main: isoDate, weekday: '' };
-  const day = parsed.getDate();
-  const month = parsed.toLocaleString('en-US', { month: 'short' });
-  const year = String(parsed.getFullYear()).slice(-2);
-  const weekday = parsed.toLocaleString('en-US', { weekday: 'long' });
-  return { main: `${day} ${month}'${year}`, weekday };
-}
 
 function nightsBetween(checkIn: string, checkOut: string): number {
   const a = new Date(`${checkIn}T00:00:00`).getTime();
@@ -294,17 +290,29 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   }, [urlParams]);
 
   // Flight state (default Dhaka -> Cox's Bazar or initialParams)
+  const today = getLocalISODate(0);
   const [tripType, setTripType] = useState<TripType>(initialParams.tripType || 'one-way');
   const [origin, setOrigin] = useState(initialParams.origin || 'DAC');
   const [destination, setDestination] = useState(initialParams.destination || 'CXB');
-  const [departureDate, setDepartureDate] = useState(initialParams.departureDate || '2026-12-28');
-  const [returnDate, setReturnDate] = useState(initialParams.returnDate || '2027-01-03');
-  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(
-    initialParams.multiCityLegs || [
-      { id: 'leg-1', origin: 'DAC', destination: 'DXB', departureDate: '2026-12-28' },
-      { id: 'leg-2', origin: 'DXB', destination: 'LHR', departureDate: '2027-01-04' },
-    ]
+  const [departureDate, setDepartureDate] = useState(() =>
+    clampToTodayOrLater(initialParams.departureDate, 0)
   );
+  const [returnDate, setReturnDate] = useState(() => {
+    const dep = clampToTodayOrLater(initialParams.departureDate, 0);
+    return ensureValidEndDate(dep, initialParams.returnDate, 7, true);
+  });
+  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() => {
+    if (initialParams.multiCityLegs && initialParams.multiCityLegs.length > 0) {
+      return initialParams.multiCityLegs.map((leg, idx) => ({
+        ...leg,
+        departureDate: clampToTodayOrLater(leg.departureDate, idx === 0 ? 0 : 7),
+      }));
+    }
+    return [
+      { id: 'leg-1', origin: 'DAC', destination: 'DXB', departureDate: getLocalISODate(0) },
+      { id: 'leg-2', origin: 'DXB', destination: 'LHR', departureDate: getLocalISODate(7) },
+    ];
+  });
   const [passengers, setPassengers] = useState(initialParams.passengers);
   const [cabinClass, setCabinClass] = useState<CabinClass>(initialParams.cabinClass || 'Economy');
   const [travelerOpen, setTravelerOpen] = useState(false);
@@ -312,8 +320,8 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 
   // Hotel state
   const [hotelCity, setHotelCity] = useState(HOTEL_DESTINATIONS[0].city);
-  const [hotelCheckIn, setHotelCheckIn] = useState('2026-12-28');
-  const [hotelCheckOut, setHotelCheckOut] = useState('2026-12-31');
+  const [hotelCheckIn, setHotelCheckIn] = useState(() => getLocalISODate(0));
+  const [hotelCheckOut, setHotelCheckOut] = useState(() => getLocalISODate(3));
   const [hotelRooms, setHotelRooms] = useState(1);
   const [hotelGuests, setHotelGuests] = useState(2);
   const [hotelGuestOpen, setHotelGuestOpen] = useState(false);
@@ -323,13 +331,13 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
 
   // Tour state
   const [tourDest, setTourDest] = useState(TOUR_DESTINATIONS[0].name);
-  const [tourDate, setTourDate] = useState('2027-01-10');
+  const [tourDate, setTourDate] = useState(() => getLocalISODate(7));
   const [tourTravelers, setTourTravelers] = useState(2);
 
   // Visa state
   const [visaCountry, setVisaCountry] = useState(VISA_COUNTRIES[0].country);
   const [visaType, setVisaType] = useState<(typeof VISA_TYPES)[number]>('Tourist');
-  const [visaEntryDate, setVisaEntryDate] = useState('2027-01-15');
+  const [visaEntryDate, setVisaEntryDate] = useState(() => getLocalISODate(14));
   const [visaResultOpen, setVisaResultOpen] = useState(false);
 
   const depInputRef = useRef<HTMLInputElement>(null);
@@ -385,9 +393,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     if (activeTab === 'flight') {
       const safeOrigin = (origin || 'DAC').trim().toUpperCase();
       const safeDestination = (destination || 'DXB').trim().toUpperCase();
-      const safeDeparture = departureDate || new Date().toISOString().slice(0, 10);
+      const safeDeparture = clampToTodayOrLater(departureDate, 0);
       const safeReturn =
-        tripType === 'round-trip' && returnDate ? returnDate : undefined;
+        tripType === 'round-trip'
+          ? ensureValidEndDate(safeDeparture, returnDate, 7, true)
+          : undefined;
       const safeCabin: CabinClass =
         cabinClass === 'Economy' ||
         cabinClass === 'Business' ||
@@ -660,7 +670,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                               <ChevronDown className="w-3 h-3" />
                             </span>
                             <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                              {depDisplay.main}
+                              {depDisplay.shortDate}
                             </span>
                             <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
                               {depDisplay.weekday}
@@ -668,8 +678,16 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                             <input
                               ref={depInputRef}
                               type="date"
+                              min={today}
                               value={departureDate}
-                              onChange={(e) => setDepartureDate(e.target.value)}
+                              onChange={(e) => {
+                                const nextDep = e.target.value;
+                                if (!nextDep) return;
+                                setDepartureDate(nextDep);
+                                if (!returnDate || returnDate < nextDep) {
+                                  setReturnDate(addDaysToISODate(nextDep, 7));
+                                }
+                              }}
                               aria-label="Departure Date"
                               className="sr-only"
                             />
@@ -692,7 +710,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                             {tripType === 'round-trip' ? (
                               <>
                                 <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                                  {retDisplay.main}
+                                  {retDisplay.shortDate}
                                 </span>
                                 <span className="block text-xs text-[#575652] dark:text-neutral-400 truncate mt-0.5">
                                   {retDisplay.weekday}
@@ -707,8 +725,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                               ref={retInputRef}
                               type="date"
                               value={returnDate}
-                              min={departureDate}
-                              onChange={(e) => setReturnDate(e.target.value)}
+                              min={departureDate || today}
+                              onChange={(e) => {
+                                const nextRet = e.target.value;
+                                if (!nextRet) return;
+                                setReturnDate(
+                                  nextRet < departureDate ? departureDate : nextRet
+                                );
+                              }}
                               aria-label="Return Date"
                               className="sr-only"
                             />
@@ -843,6 +867,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                 </span>
                                 <input
                                   type="date"
+                                  min={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
                                   value={leg.departureDate}
                                   onChange={(e) =>
                                     setMultiCityLegs((prev) =>
@@ -886,7 +911,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                   id: `leg-${Date.now()}`,
                                   origin: last?.destination || 'DXB',
                                   destination: 'SIN',
-                                  departureDate: '2027-01-10',
+                                  departureDate: addDaysToISODate(last?.departureDate || today, 4),
                                 },
                               ]);
                             }}
@@ -945,7 +970,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                           Check-In <ChevronDown className="w-3 h-3" />
                         </span>
                         <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                          {checkInDisplay.main}
+                          {checkInDisplay.shortDate}
                         </span>
                         <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
                           {checkInDisplay.weekday}
@@ -953,8 +978,16 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         <input
                           ref={hotelInRef}
                           type="date"
+                          min={today}
                           value={hotelCheckIn}
-                          onChange={(e) => setHotelCheckIn(e.target.value)}
+                          onChange={(e) => {
+                            const nextIn = e.target.value;
+                            if (!nextIn) return;
+                            setHotelCheckIn(nextIn);
+                            if (!hotelCheckOut || hotelCheckOut <= nextIn) {
+                              setHotelCheckOut(addDaysToISODate(nextIn, 3));
+                            }
+                          }}
                           aria-label="Check-in Date"
                           className="sr-only"
                         />
@@ -968,7 +1001,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                           Check-Out <ChevronDown className="w-3 h-3" />
                         </span>
                         <span className="block font-display text-base font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                          {checkOutDisplay.main}
+                          {checkOutDisplay.shortDate}
                         </span>
                         <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
                           {checkOutDisplay.weekday}
@@ -977,8 +1010,12 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                           ref={hotelOutRef}
                           type="date"
                           value={hotelCheckOut}
-                          min={hotelCheckIn}
-                          onChange={(e) => setHotelCheckOut(e.target.value)}
+                          min={addDaysToISODate(hotelCheckIn, 1)}
+                          onChange={(e) => {
+                            const nextOut = e.target.value;
+                            if (!nextOut) return;
+                            setHotelCheckOut(nextOut);
+                          }}
                           aria-label="Check-out Date"
                           className="sr-only"
                         />
@@ -1102,7 +1139,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         Preferred Date <Calendar className="w-3 h-3" />
                       </span>
                       <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                        {tourDateDisplay.main}
+                        {tourDateDisplay.shortDate}
                       </span>
                       <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
                         {tourDateDisplay.weekday}
@@ -1110,6 +1147,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                       <input
                         ref={tourDateRef}
                         type="date"
+                        min={today}
                         value={tourDate}
                         onChange={(e) => setTourDate(e.target.value)}
                         aria-label="Preferred Tour Date"
@@ -1214,7 +1252,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         Entry Date <Calendar className="w-3 h-3" />
                       </span>
                       <span className="block font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] tabular-nums mt-0.5">
-                        {visaDateDisplay.main}
+                        {visaDateDisplay.shortDate}
                       </span>
                       <span className="block text-xs text-[#575652] dark:text-neutral-400 mt-0.5">
                         {visaDateDisplay.weekday}
@@ -1222,6 +1260,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                       <input
                         ref={visaDateRef}
                         type="date"
+                        min={today}
                         value={visaEntryDate}
                         onChange={(e) => setVisaEntryDate(e.target.value)}
                         aria-label="Expected Entry Date"
@@ -1266,7 +1305,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     </p>
                     <h3 className="font-serif text-2xl font-medium text-[#141517] dark:text-[#F4F3EF] mt-1 tabular-nums">
                       {activeHotels.length} {activeHotels.length === 1 ? 'hotel' : 'hotels'} found &middot;{' '}
-                      {checkInDisplay.main} – {checkOutDisplay.main} ({hotelNights}{' '}
+                      {checkInDisplay.shortDate} – {checkOutDisplay.shortDate} ({hotelNights}{' '}
                       {hotelNights === 1 ? 'Night' : 'Nights'})
                     </h3>
                     <p className="text-xs text-[#575652] dark:text-neutral-400 mt-1 tabular-nums">
@@ -1523,7 +1562,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         Validity &amp; Target Entry
                       </p>
                       <p className="text-sm font-semibold text-[#141517] dark:text-[#F4F3EF] mt-1 tabular-nums">
-                        {selectedVisaInfo.validity} &middot; Entry {visaDateDisplay.main}
+                        {selectedVisaInfo.validity} &middot; Entry {visaDateDisplay.shortDate}
                       </p>
                     </div>
                   </div>

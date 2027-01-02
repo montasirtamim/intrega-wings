@@ -20,6 +20,7 @@ import { getAirportByCode } from '../data/airports';
 import { getAllScheduledFlights } from '../data/intregaWingsFlights';
 import type { CabinClass, Flight, FlightSearchParams, TripType } from '../types';
 import { formatDuration, formatPrice } from '../utils/currency';
+import { clampToTodayOrLater, ensureValidEndDate } from '../utils/dateUtils';
 
 type StopsFilter = 'ALL' | 'NON_STOP' | 'ONE_STOP';
 type SortMode = 'RECOMMENDED' | 'PRICE_ASC' | 'DURATION_ASC' | 'DEPARTURE_ASC';
@@ -163,9 +164,11 @@ export const FlightsPage: React.FC = () => {
     const searchFrom = (urlParams.get('from') || '').trim().toUpperCase();
     const searchTo = (urlParams.get('to') || '').trim().toUpperCase();
     const hasActiveSearch = Boolean(searchFrom || searchTo);
-    const departure =
+    const rawDeparture =
       urlParams.get('departure') || urlParams.get('dep') || ctxSearchParams.departureDate;
-    const returnDate = urlParams.get('return') || urlParams.get('ret') || '';
+    const departure = clampToTodayOrLater(rawDeparture, 0);
+    const rawReturn = urlParams.get('return') || urlParams.get('ret') || '';
+    const returnDate = rawReturn ? ensureValidEndDate(departure, rawReturn, 7, true) : '';
     const tripType = (urlParams.get('tripType') ||
       urlParams.get('trip') ||
       (returnDate ? 'round-trip' : ctxSearchParams.tripType)) as TripType;
@@ -229,7 +232,8 @@ export const FlightsPage: React.FC = () => {
       origin: searchFrom || ctxSearchParams.origin,
       destination: searchTo || ctxSearchParams.destination,
       departureDate: departure,
-      returnDate: returnDate || ctxSearchParams.returnDate,
+      returnDate:
+        returnDate || ensureValidEndDate(departure, ctxSearchParams.returnDate, 7, true),
       cabinClass,
       passengers: {
         adults: totalPassengers,

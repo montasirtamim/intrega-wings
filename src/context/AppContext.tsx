@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getAllScheduledFlights } from '../data/intregaWingsFlights';
 import { searchInternationalFlights } from '../services/flightApiService';
+import { getLocalISODate } from '../utils/dateUtils';
 import type {
   Booking,
   CurrencyCode,
@@ -14,8 +15,8 @@ export const DEFAULT_SEARCH_PARAMS: FlightSearchParams = {
   tripType: 'round-trip',
   origin: 'LHR',
   destination: 'DXB',
-  departureDate: '2026-12-15',
-  returnDate: '2026-12-22',
+  departureDate: getLocalISODate(0),
+  returnDate: getLocalISODate(7),
   passengers: { adults: 1, children: 0, infants: 0 },
   cabinClass: 'Business',
 };

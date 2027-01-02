@@ -1330,7 +1330,7 @@ export const BookingPage: React.FC = () => {
                             required
                             value={txIdInput}
                             onChange={(e) => setTxIdInput(e.target.value)}
-                            placeholder="e.g., BNP-20261125-8841 or 0x9f3a84..."
+                            placeholder="e.g., BNP-88419204 or 0x9f3a84..."
                             className="w-full px-3.5 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-white dark:bg-[#1C1C1A] text-sm font-mono text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"
                           />
                         </div>

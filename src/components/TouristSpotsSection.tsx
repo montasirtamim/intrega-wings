@@ -18,6 +18,7 @@ import {
 } from '../data/touristSpots';
 import type { CurrencyCode, TouristSpot } from '../types';
 import { formatPrice } from '../utils/currency';
+import { getLocalISODate } from '../utils/dateUtils';
 
 interface TouristSpotsSectionProps {
   currency: CurrencyCode;
@@ -35,7 +36,7 @@ const CATEGORIES = [
 export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ currency }) => {
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [selectedSpot, setSelectedSpot] = useState<TouristSpot | null>(null);
-  const [visitDate, setVisitDate] = useState('2026-12-18');
+  const [visitDate, setVisitDate] = useState(() => getLocalISODate(7));
   const [guests, setGuests] = useState(2);
   const [packageId, setPackageId] = useState('');
   const [guestEmail, setGuestEmail] = useState('');
@@ -270,6 +271,7 @@ export const TouristSpotsSection: React.FC<TouristSpotsSectionProps> = ({ curren
                       <Calendar className="w-4 h-4 text-[#0F2942] dark:text-[#8FA8C2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="date"
+                        min={getLocalISODate(0)}
                         value={visitDate}
                         onChange={(e) => setVisitDate(e.target.value)}
                         className="w-full pl-9 pr-3 py-2.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2]"

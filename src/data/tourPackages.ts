@@ -1,3 +1,5 @@
+import { getLocalISODate } from '../utils/dateUtils';
+
 export type TourCategory =
   | 'All Packages'
   | 'Hills & Peaks'
@@ -42,7 +44,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'CGP',
     flightNumber: 'IW-021',
     duration: '4 Days · 3 Nights',
-    nextDeparture: '2026-12-18',
+    nextDeparture: getLocalISODate(3),
     priceUsd: 295,
     businessUpgradeUsd: 110,
     image: `${import.meta.env.BASE_URL}images/spot-sajek-valley.jpg`,
@@ -95,7 +97,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'CXB',
     flightNumber: 'IW-011',
     duration: '4 Days · 3 Nights',
-    nextDeparture: '2026-12-20',
+    nextDeparture: getLocalISODate(5),
     priceUsd: 340,
     businessUpgradeUsd: 125,
     image: `${import.meta.env.BASE_URL}images/spot-coxs-bazar.jpg`,
@@ -148,7 +150,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'JSR',
     flightNumber: 'IW-041',
     duration: '3 Days · 2 Nights',
-    nextDeparture: '2026-12-22',
+    nextDeparture: getLocalISODate(7),
     priceUsd: 315,
     businessUpgradeUsd: 95,
     image: `${import.meta.env.BASE_URL}images/spot-sundarbans.jpg`,
@@ -195,7 +197,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'ZYL',
     flightNumber: 'IW-031',
     duration: '3 Days · 2 Nights',
-    nextDeparture: '2026-12-25',
+    nextDeparture: getLocalISODate(10),
     priceUsd: 265,
     businessUpgradeUsd: 90,
     image: `${import.meta.env.BASE_URL}images/spot-sylhet-tea.jpg`,
@@ -241,7 +243,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'DXB',
     flightNumber: 'IW-518',
     duration: '5 Days · 4 Nights',
-    nextDeparture: '2026-12-27',
+    nextDeparture: getLocalISODate(12),
     priceUsd: 890,
     businessUpgradeUsd: 420,
     image: `${import.meta.env.BASE_URL}images/spot-burj-khalifa.jpg`,
@@ -300,7 +302,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     destinationCode: 'HND',
     flightNumber: 'IW-204',
     duration: '6 Days · 5 Nights',
-    nextDeparture: '2027-01-06',
+    nextDeparture: getLocalISODate(16),
     priceUsd: 1480,
     businessUpgradeUsd: 680,
     image: `${import.meta.env.BASE_URL}images/spot-mount-fuji.jpg`,

@@ -14,6 +14,12 @@ import {
 } from 'lucide-react';
 import { getAirportByCode, searchAirports } from '../data/airports';
 import type { CabinClass, FlightSearchParams, MultiCityLeg, TripType } from '../types';
+import {
+  addDaysToISODate,
+  clampToTodayOrLater,
+  ensureValidEndDate,
+  getLocalISODate,
+} from '../utils/dateUtils';
 
 interface FlightSearchEngineProps {
   initialParams: FlightSearchParams;
@@ -146,30 +152,46 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
   onSearch,
   isSearching,
 }) => {
+  const today = getLocalISODate(0);
   const [tripType, setTripType] = useState<TripType>(initialParams.tripType);
   const [origin, setOrigin] = useState(initialParams.origin);
   const [destination, setDestination] = useState(initialParams.destination);
-  const [departureDate, setDepartureDate] = useState(initialParams.departureDate);
-  const [returnDate, setReturnDate] = useState(initialParams.returnDate || '2026-12-22');
-  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(
-    initialParams.multiCityLegs || [
-      { id: 'leg-1', origin: 'LHR', destination: 'DXB', departureDate: initialParams.departureDate },
-      { id: 'leg-2', origin: 'DXB', destination: 'HND', departureDate: '2026-12-19' },
-    ]
+  const [departureDate, setDepartureDate] = useState(() =>
+    clampToTodayOrLater(initialParams.departureDate, 0)
   );
+  const [returnDate, setReturnDate] = useState(() =>
+    ensureValidEndDate(
+      clampToTodayOrLater(initialParams.departureDate, 0),
+      initialParams.returnDate,
+      7,
+      true
+    )
+  );
+  const [multiCityLegs, setMultiCityLegs] = useState<MultiCityLeg[]>(() => {
+    const baseDep = clampToTodayOrLater(initialParams.departureDate, 0);
+    if (initialParams.multiCityLegs && initialParams.multiCityLegs.length > 0) {
+      return initialParams.multiCityLegs.map((leg, idx) => ({
+        ...leg,
+        departureDate: clampToTodayOrLater(leg.departureDate, idx === 0 ? 0 : 7),
+      }));
+    }
+    return [
+      { id: 'leg-1', origin: 'LHR', destination: 'DXB', departureDate: baseDep },
+      { id: 'leg-2', origin: 'DXB', destination: 'HND', departureDate: addDaysToISODate(baseDep, 4) },
+    ];
+  });
   const [passengers, setPassengers] = useState(initialParams.passengers);
   const [cabinClass, setCabinClass] = useState<CabinClass>(initialParams.cabinClass);
   const [paxOpen, setPaxOpen] = useState(false);
   const paxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const nextDep = clampToTodayOrLater(initialParams.departureDate, 0);
     setTripType(initialParams.tripType);
     setOrigin(initialParams.origin.trim().toUpperCase());
     setDestination(initialParams.destination.trim().toUpperCase());
-    setDepartureDate(initialParams.departureDate);
-    if (initialParams.returnDate) {
-      setReturnDate(initialParams.returnDate);
-    }
+    setDepartureDate(nextDep);
+    setReturnDate(ensureValidEndDate(nextDep, initialParams.returnDate, 7, true));
     setPassengers(initialParams.passengers);
     setCabinClass(initialParams.cabinClass);
   }, [
@@ -219,7 +241,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
         id: `leg-${Date.now()}`,
         origin: lastLeg.destination,
         destination: lastLeg.destination === 'SIN' ? 'ZRH' : 'SIN',
-        departureDate: '2026-12-24',
+        departureDate: addDaysToISODate(lastLeg?.departureDate || today, 4),
       },
     ]);
   };
@@ -232,12 +254,16 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setPaxOpen(false);
+    const safeDeparture = clampToTodayOrLater(departureDate, 0);
     onSearch({
       tripType: tripType || 'round-trip',
       origin: (origin || 'DAC').trim().toUpperCase(),
       destination: (destination || 'DXB').trim().toUpperCase(),
-      departureDate: departureDate || new Date().toISOString().slice(0, 10),
-      returnDate: tripType === 'round-trip' && returnDate ? returnDate : undefined,
+      departureDate: safeDeparture,
+      returnDate:
+        tripType === 'round-trip'
+          ? ensureValidEndDate(safeDeparture, returnDate, 7, true)
+          : undefined,
       multiCityLegs: tripType === 'multi-city' ? multiCityLegs : undefined,
       passengers: {
         adults: Math.max(1, Number(passengers?.adults) || 1),
@@ -365,8 +391,15 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                     id="flight-departure-date"
                     type="date"
                     required
+                    min={today}
                     value={departureDate}
-                    onChange={(e) => setDepartureDate(e.target.value)}
+                    onChange={(e) => {
+                      const nextDep = e.target.value;
+                      setDepartureDate(nextDep);
+                      if (nextDep && (!returnDate || returnDate < nextDep)) {
+                        setReturnDate(addDaysToISODate(nextDep, 7));
+                      }
+                    }}
                     className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
                   />
                 </div>
@@ -387,7 +420,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                       id="flight-return-date"
                       type="date"
                       required
-                      min={departureDate}
+                      min={departureDate || today}
                       value={returnDate}
                       onChange={(e) => setReturnDate(e.target.value)}
                       className="w-full pl-10 pr-3 py-3.5 rounded-[4px] border border-[#D4D2CA] dark:border-[#2B2A27] bg-[#F6F5F0] dark:bg-[#141413] text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#0F2942] dark:border-[#8FA8C2] tabular-nums"
@@ -435,6 +468,7 @@ export const FlightSearchEngine: React.FC<FlightSearchEngineProps> = ({
                     <input
                       type="date"
                       required
+                      min={idx === 0 ? today : multiCityLegs[idx - 1]?.departureDate || today}
                       value={leg.departureDate}
                       onChange={(e) =>
                         setMultiCityLegs((prev) =>
