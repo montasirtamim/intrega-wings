@@ -917,7 +917,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                         </span>
                         <select
                           value={hotelCity}
-                          onChange={(e) => setHotelCity(e.target.value)}
+                          onChange={(e) => {
+                            setHotelCity(e.target.value);
+                            setExpandedHotelId(null);
+                          }}
                           className="w-full bg-transparent font-display text-base sm:text-lg font-bold text-[#141517] dark:text-[#F4F3EF] mt-0.5 focus:outline-none cursor-pointer"
                         >
                           {HOTEL_DESTINATIONS.map((d) => (
@@ -1313,9 +1316,9 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                 decoding="async"
                                 onError={(e) => {
                                   const img = e.currentTarget;
-                                  if (img.src !== HOTEL_FALLBACK_IMAGE) {
-                                    img.src = HOTEL_FALLBACK_IMAGE;
-                                  }
+                                  if (img.dataset.fallbackApplied) return;
+                                  img.dataset.fallbackApplied = '1';
+                                  img.src = HOTEL_FALLBACK_IMAGE;
                                 }}
                                 className="w-full h-full aspect-[16/10] md:aspect-auto object-cover"
                               />
@@ -1416,9 +1419,9 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                                             decoding="async"
                                             onError={(e) => {
                                               const img = e.currentTarget;
-                                              if (img.src !== HOTEL_FALLBACK_IMAGE) {
-                                                img.src = HOTEL_FALLBACK_IMAGE;
-                                              }
+                                              if (img.dataset.fallbackApplied) return;
+                                              img.dataset.fallbackApplied = '1';
+                                              img.src = HOTEL_FALLBACK_IMAGE;
                                             }}
                                             className="w-full aspect-[16/10] object-cover"
                                           />

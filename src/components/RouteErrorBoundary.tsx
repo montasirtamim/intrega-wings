@@ -33,9 +33,19 @@ export class RouteErrorBoundary extends React.Component<Props, State> {
     const isChunkError = /dynamically imported module|Importing a module script failed|Loading chunk|ChunkLoadError/i.test(
       error.message,
     );
-    if (isChunkError && !sessionStorage.getItem(RELOAD_KEY)) {
-      sessionStorage.setItem(RELOAD_KEY, '1');
-      window.location.reload();
+    if (isChunkError) {
+      let alreadyReloaded = false;
+      try {
+        alreadyReloaded = Boolean(sessionStorage.getItem(RELOAD_KEY));
+        if (!alreadyReloaded) {
+          sessionStorage.setItem(RELOAD_KEY, '1');
+        }
+      } catch {
+        // ignore storage access errors
+      }
+      if (!alreadyReloaded) {
+        window.location.reload();
+      }
     }
   }
 
@@ -50,7 +60,11 @@ export class RouteErrorBoundary extends React.Component<Props, State> {
         <button
           type="button"
           onClick={() => {
-            sessionStorage.removeItem(RELOAD_KEY);
+            try {
+              sessionStorage.removeItem(RELOAD_KEY);
+            } catch {
+              // ignore storage access errors
+            }
             window.location.reload();
           }}
           className="h-10 px-5 rounded-[4px] text-sm font-medium bg-[#141517] text-white dark:bg-[#F4F3EF] dark:text-[#141517] cursor-pointer"

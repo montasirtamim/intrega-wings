@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -142,6 +142,7 @@ const FEATURED_CORRIDORS = [
 export const FlightsPage: React.FC = () => {
   const {
     searchParams: ctxSearchParams,
+    updateSearchParams,
     currency,
     setSelectedFlight,
     user,
@@ -287,11 +288,11 @@ export const FlightsPage: React.FC = () => {
     return Math.ceil(Math.max(...routeMatchedFlights.map((f) => f.priceUsd)) / 50) * 50;
   }, [routeMatchedFlights]);
 
-  const [maxPriceUsd, setMaxPriceUsd] = useState<number>(maxAvailablePriceUsd);
-
-  useEffect(() => {
-    setMaxPriceUsd(maxAvailablePriceUsd);
-  }, [maxAvailablePriceUsd]);
+  const [customMaxPriceUsd, setCustomMaxPriceUsd] = useState<number | null>(null);
+  const maxPriceUsd =
+    customMaxPriceUsd === null
+      ? maxAvailablePriceUsd
+      : Math.min(customMaxPriceUsd, maxAvailablePriceUsd);
 
   const handleSearchSubmit = (params: FlightSearchParams) => {
     const rawFrom =
@@ -325,6 +326,7 @@ export const FlightsPage: React.FC = () => {
     }
     setStopsFilter('ALL');
     setAirlineFilter('ALL');
+    setCustomMaxPriceUsd(null);
     setUrlParams(next);
   };
 
@@ -332,6 +334,7 @@ export const FlightsPage: React.FC = () => {
     setStopsFilter('ALL');
     setAirlineFilter('ALL');
     setSortMode('RECOMMENDED');
+    setCustomMaxPriceUsd(null);
     navigate('/flights');
   };
 
@@ -389,6 +392,7 @@ export const FlightsPage: React.FC = () => {
   const isSearching = false;
 
   const handleSelectFlight = (flight: Flight) => {
+    updateSearchParams(consoleParams);
     setSelectedFlight(flight);
     const targetBookingUrl = `/booking/${encodeURIComponent(flight.id)}`;
 
@@ -426,13 +430,13 @@ export const FlightsPage: React.FC = () => {
       aircraft: route.aircraft,
       origin: getAirportByCode(route.from),
       destination: getAirportByCode(route.to),
-      departureDate: ctxSearchParams.departureDate,
+      departureDate: consoleParams.departureDate,
       departureTime: route.departureTime,
       arrivalTime: route.arrivalTime,
       nextDayArrival: route.nextDayArrival,
       durationMinutes: route.durationMinutes,
       stops: 0,
-      cabinClass: ctxSearchParams.cabinClass,
+      cabinClass: consoleParams.cabinClass,
       priceUsd: route.fromUsd,
       seatsAvailable: 14,
       baggageAllowance: '30 kg Checked + 7 kg Cabin',
@@ -611,7 +615,7 @@ export const FlightsPage: React.FC = () => {
                 onClick={() => {
                   setStopsFilter('ALL');
                   setAirlineFilter('ALL');
-                  setMaxPriceUsd(maxAvailablePriceUsd);
+                  setCustomMaxPriceUsd(null);
                 }}
                 className="text-[11px] font-semibold text-slate-500 hover:text-[#141517] dark:hover:text-[#F4F3EF] cursor-pointer"
               >
@@ -664,7 +668,7 @@ export const FlightsPage: React.FC = () => {
                 max={Math.max(500, maxAvailablePriceUsd)}
                 step={25}
                 value={maxPriceUsd}
-                onChange={(e) => setMaxPriceUsd(Number(e.target.value))}
+                onChange={(e) => setCustomMaxPriceUsd(Number(e.target.value))}
                 className="w-full accent-[#0F2942] cursor-pointer"
               />
             </div>
@@ -816,7 +820,7 @@ export const FlightsPage: React.FC = () => {
                         onClick={() => {
                           setStopsFilter('ALL');
                           setAirlineFilter('ALL');
-                          setMaxPriceUsd(maxAvailablePriceUsd);
+                          setCustomMaxPriceUsd(null);
                         }}
                         className="h-10 px-5 rounded-[4px] bg-[#141517] text-[#F6F5F0] hover:bg-[#27292D] dark:bg-[#F6F5F0] dark:text-[#141517] dark:hover:bg-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                       >

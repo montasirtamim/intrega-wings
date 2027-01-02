@@ -257,7 +257,9 @@ export const BookingPage: React.FC = () => {
   );
   const [txIdInput, setTxIdInput] = useState(existingPendingBooking?.payment.txId || '');
   const [orderRef] = useState(
-    existingPendingBooking?.payment.orderReference || `IWORD-${Date.now().toString().slice(-6)}`
+    () =>
+      existingPendingBooking?.payment.orderReference ||
+      `IWORD-${Date.now().toString().slice(-6)}`
   );
   const [copied, setCopied] = useState(false);
   const [binanceLaunched, setBinanceLaunched] = useState(false);

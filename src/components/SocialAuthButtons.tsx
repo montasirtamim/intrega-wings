@@ -60,6 +60,8 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
         return;
       }
       onSuccess();
+    } catch {
+      onError?.('Authentication failed. Please try again.');
     } finally {
       setLoadingProvider(null);
     }
@@ -74,6 +76,8 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({
         return;
       }
       onSuccess();
+    } catch {
+      onError?.('Authentication failed. Please try again.');
     } finally {
       setLoadingProvider(null);
     }

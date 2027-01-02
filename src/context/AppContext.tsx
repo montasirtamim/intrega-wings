@@ -73,6 +73,7 @@ interface AppContextValue {
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
   searchParams: FlightSearchParams;
+  updateSearchParams: (params: FlightSearchParams) => void;
   flights: Flight[];
   isSearching: boolean;
   executeSearch: (params: FlightSearchParams) => Promise<void>;
@@ -115,7 +116,9 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 function getStoredAccounts(): StoredAccount[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.ACCOUNTS);
-    return raw ? (JSON.parse(raw) as StoredAccount[]) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as StoredAccount[]) : [];
   } catch {
     return [];
   }
@@ -153,7 +156,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedFlight, setSelectedFlightState] = useState<Flight | null>(() => {
     try {
       const raw = sessionStorage.getItem(STORAGE_KEYS.SELECTED_FLIGHT);
-      return raw ? (JSON.parse(raw) as Flight) : null;
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && typeof parsed.id === 'string'
+        ? (parsed as Flight)
+        : null;
     } catch {
       return null;
     }
@@ -162,7 +169,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [user, setUser] = useState<UserProfile | null>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
-      return raw ? (JSON.parse(raw) as UserProfile) : null;
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && typeof parsed.email === 'string'
+        ? (parsed as UserProfile)
+        : null;
     } catch {
       return null;
     }
@@ -173,8 +184,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem(STORAGE_KEYS.LEGACY_SHARED_BOOKINGS);
       const rawUser = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
       if (!rawUser) return [];
-      const currentUser = JSON.parse(rawUser) as UserProfile;
-      return currentUser?.email ? loadBookingsForUser(currentUser.email) : [];
+      const currentUser = JSON.parse(rawUser);
+      return currentUser && typeof currentUser === 'object' && typeof currentUser.email === 'string'
+        ? loadBookingsForUser(currentUser.email)
+        : [];
     } catch {
       return [];
     }
@@ -238,6 +251,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       // ignore
     }
+  }, []);
+
+  const updateSearchParams = useCallback((params: FlightSearchParams) => {
+    setSearchParams(params);
   }, []);
 
   const executeSearch = useCallback(async (params: FlightSearchParams) => {
@@ -514,12 +531,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [user]
   );
 
-  // Handle Google OAuth 2.0 implicit redirect callback (#access_token=...)
+  // Handle Google OAuth 2.0 implicit redirect callback (#access_token=... or #error=...)
   useEffect(() => {
     const hash = window.location.hash;
-    if (!hash || !hash.includes('access_token=')) return;
+    if (!hash) return;
 
     const hashParams = new URLSearchParams(hash.slice(1));
+    if (hashParams.get('error')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      showToast('Google sign-in was cancelled or could not be completed.');
+      return;
+    }
+
+    if (!hash.includes('access_token=')) return;
+
     const accessToken = hashParams.get('access_token');
     if (!accessToken) return;
 
@@ -708,6 +733,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currency,
         setCurrency,
         searchParams,
+        updateSearchParams,
         flights,
         isSearching,
         executeSearch,
